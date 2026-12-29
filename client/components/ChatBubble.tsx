@@ -8,12 +8,12 @@ import {
   FaPaperPlane,
   FaExclamationTriangle,
 } from "react-icons/fa";
-import { RiLoaderLine } from "react-icons/ri";
 import { useTranslations } from "next-intl";
 
 import ChatInput from "./inputs/ChatInput";
 import { useChatBot } from "@/context/ChatBotProvider";
 import Message from "./Message";
+import ChatMessageSkeleton from "@/components/skeletons/ChatMessageSkeleton";
 import { cn } from "@/utils/cn";
 import axios from "axios";
 
@@ -200,10 +200,9 @@ function ChatBubble() {
                 ))
               )}
               {loading && (
-                <div className="flex items-center gap-2 text-primary-400 text-xs py-2 animate-pulse">
-                  {LOADING_MESSAGES[loadingMessageIndex]}{" "}
-                  <RiLoaderLine fontSize={15} className="animate-spin" />
-                </div>
+                <ChatMessageSkeleton
+                  message={LOADING_MESSAGES[loadingMessageIndex]}
+                />
               )}
               {error && (
                 <div className="text-red-400 text-xs py-1">{error}</div>

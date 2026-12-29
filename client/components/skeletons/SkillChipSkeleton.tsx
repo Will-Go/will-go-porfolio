@@ -1,6 +1,11 @@
 import { motion } from "framer-motion";
+import Skeleton from "@/components/skeletons/Skeleton";
 
-const SkillChipSkeleton = ({ index = 0 }: { index?: number }) => {
+export interface SkillChipSkeletonProps {
+  index?: number;
+}
+
+const SkillChipSkeleton = ({ index = 0 }: SkillChipSkeletonProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -13,11 +18,8 @@ const SkillChipSkeleton = ({ index = 0 }: { index?: number }) => {
       className="w-full max-w-[140px]"
     >
       <div className="relative flex flex-col rounded-2xl items-center justify-center border-2 border-gray-200 dark:border-primary-800/60 p-4 bg-white/50 dark:bg-primary-950/50 backdrop-blur-sm">
-        {/* Name Skeleton */}
-        <div className="h-4 w-20 bg-gray-200 dark:bg-primary-800 rounded-md animate-pulse mb-2" />
-
-        {/* Duration Skeleton */}
-        <div className="h-3 w-12 bg-gray-100 dark:bg-primary-900 rounded-md animate-pulse" />
+        <Skeleton className="mb-2 h-4 w-20 bg-gray-200 dark:bg-primary-800" />
+        <Skeleton className="h-3 w-12 bg-gray-100 dark:bg-primary-900" />
       </div>
     </motion.div>
   );

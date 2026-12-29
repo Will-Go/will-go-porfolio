@@ -2,8 +2,9 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { FaExclamationTriangle, FaGithub, FaSpinner } from "react-icons/fa";
+import { FaExclamationTriangle, FaGithub } from "react-icons/fa";
 import ProjectsCarousel from "@/components/ProjectsCarousel";
+import ProjectsSectionSkeleton from "@/components/skeletons/ProjectsSectionSkeleton";
 import { getProjects } from "@/lib/api/projects";
 
 export function ProjectsPanel() {
@@ -19,11 +20,8 @@ export function ProjectsPanel() {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center gap-8 py-16">
-        <div className="flex items-center gap-3">
-          <FaSpinner className="animate-spin text-2xl text-accent-500" />
-          <span className="text-primary-300">{t("projects.loading")}</span>
-        </div>
+      <div className="flex w-full justify-center py-4">
+        <ProjectsSectionSkeleton label={t("projects.loading")} />
       </div>
     );
   }

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Download, RefreshCw } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import Skeleton from "@/components/skeletons/Skeleton";
 import { Button } from "@/components/ui/button";
 import CopyAction from "@/components/uuid-generator/CopyAction";
 import CountControl from "@/components/uuid-generator/CountControl";
@@ -111,8 +112,7 @@ export default function UuidGenerator() {
   useEffect(() => {
     const versionChanged = previousVersion.current !== version;
     previousVersion.current = version;
-    const delay =
-      isNameBasedVersion(version) && !versionChanged ? 160 : 0;
+    const delay = isNameBasedVersion(version) && !versionChanged ? 160 : 0;
     const handle = window.setTimeout(() => {
       void runGenerate(countRef.current);
     }, delay);
@@ -192,10 +192,7 @@ export default function UuidGenerator() {
 
   return (
     <main className="relative min-h-dvh p-6 md:p-24 selection:text-black selection:bg-slate-300 overflow-x-hidden animate-fade-in">
-      <div
-        aria-live="polite"
-        className="sr-only"
-      >
+      <div aria-live="polite" className="sr-only">
         {status}
       </div>
       <div className="max-w-4xl mx-auto space-y-8">
@@ -271,7 +268,7 @@ export default function UuidGenerator() {
                   {primaryFormatted}
                 </motion.span>
               ) : (
-                <span className="block h-8 max-w-xl mx-auto rounded-md bg-gray-200/80 dark:bg-primary-800/70 animate-pulse" />
+                <Skeleton className="mx-auto block h-8 max-w-xl rounded-md bg-gray-200/80 dark:bg-primary-800/70" />
               )}
               <span className="mt-3 block text-sm text-gray-500 dark:text-primary-500">
                 {heroCopied ? t("copied") : t("clickToCopy")}
@@ -393,7 +390,9 @@ export default function UuidGenerator() {
               value={countInput}
               onChange={handleCountInput}
               onStep={(delta) => {
-                const next = clampCount((Number.isFinite(count) ? count : 1) + delta);
+                const next = clampCount(
+                  (Number.isFinite(count) ? count : 1) + delta,
+                );
                 applyCount(next);
               }}
               onPreset={handlePreset}
@@ -475,7 +474,12 @@ export default function UuidGenerator() {
           </section>
         </Reveal>
 
-        <Reveal animationType="scale" delay={0.24} duration={0.5} easing="easeOut">
+        <Reveal
+          animationType="scale"
+          delay={0.24}
+          duration={0.5}
+          easing="easeOut"
+        >
           <section className="rounded-2xl border border-accent-500/15 dark:border-accent-500/20 bg-white/40 dark:bg-primary-900/40 p-6 md:p-8 space-y-4">
             <h2 className="text-lg font-semibold text-gray-800 dark:text-primary-200">
               {t("about.title", { label: t(`versionNames.${version}`) })}

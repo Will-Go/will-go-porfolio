@@ -11,7 +11,7 @@ import Experience from "@/components/Experience";
 import Presentation from "@/components/Presentation";
 import HeroMorphOrb from "@/components/HeroMorphOrb";
 import ChatBubble from "@/components/ChatBubble";
-import { FaSpinner } from "react-icons/fa";
+import SectionSkeleton from "@/components/skeletons/SectionSkeleton";
 import { cn } from "@/utils/cn";
 
 const sectionShellClass =
@@ -19,14 +19,6 @@ const sectionShellClass =
 
 const fadeShellClass =
   "flex h-full max-h-full w-full flex-col justify-center overflow-hidden max-md:py-20 md:py-0";
-
-function SectionSpinner() {
-  return (
-    <div className="flex flex-col items-center justify-center gap-3 px-4 py-2">
-      <FaSpinner className="animate-spin text-2xl text-accent-500" />
-    </div>
-  );
-}
 
 export default function HomeSections() {
   return (
@@ -83,7 +75,7 @@ export default function HomeSections() {
                 scale={0.9}
                 className="w-full"
               >
-                <Suspense fallback={<SectionSpinner />}>
+                <Suspense fallback={<SectionSkeleton />}>
                   <Projects />
                 </Suspense>
               </Reveal>
@@ -98,7 +90,7 @@ export default function HomeSections() {
                 distance={30}
                 className="w-full"
               >
-                <Suspense fallback={<SectionSpinner />}>
+                <Suspense fallback={<SectionSkeleton />}>
                   <Skills />
                 </Suspense>
               </Reveal>

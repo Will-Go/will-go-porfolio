@@ -3,10 +3,11 @@ import { useEffect, useState } from "react";
 import DescriptionReveal from "@/components/DescriptionReveal";
 import Reveal from "@/components/Reveal";
 import ProjectsCarousel from "@/components/ProjectsCarousel";
+import ProjectsSectionSkeleton from "@/components/skeletons/ProjectsSectionSkeleton";
 import { useTranslations } from "next-intl";
 
 //ICONS
-import { FaGithub, FaExclamationTriangle, FaSpinner } from "react-icons/fa";
+import { FaGithub, FaExclamationTriangle } from "react-icons/fa";
 
 //INTERFACE
 import Project, { IncomingProject } from "@/interfaces/IProject";
@@ -79,14 +80,7 @@ function Projects() {
   }, [t]);
 
   if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-3 px-4 py-2">
-        <div className="flex items-center gap-3">
-          <FaSpinner className="text-2xl text-accent-500 animate-spin" />
-          <span className="text-primary-300">{t("projects.loading")}</span>
-        </div>
-      </div>
-    );
+    return <ProjectsSectionSkeleton label={t("projects.loading")} />;
   }
   return (
     <div className="flex w-full max-w-none flex-col items-center px-4 md:px-8 md:pt-10">
