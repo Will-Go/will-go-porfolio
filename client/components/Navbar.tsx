@@ -11,8 +11,9 @@ import Typed from "typed.js";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
-import { THEMED_PANELS } from "@/components/three/constants";
+import { STATIONS, THEMED_PANELS } from "@/components/three/constants";
 import { usePanelStore } from "@/stores/usePanelStore";
+import { useStationStore } from "@/stores/useStationStore";
 import { useIntroStore } from "@/stores/useIntroStore";
 import { useViewModeStore } from "@/stores/useViewModeStore";
 import { useMobileMenuStore } from "@/stores/useMobileMenuStore";
@@ -63,7 +64,10 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
   const setIs3D = useViewModeStore((state) => state.setIs3D);
   const is3D = useViewModeStore((state) => state.is3D);
   const expandedPanel = usePanelStore((state) => state.expandedPanel);
+  const openPanel = usePanelStore((state) => state.openPanel);
+  const markVisited = useStationStore((state) => state.markVisited);
   const introComplete = useIntroStore((state) => state.introComplete);
+  const in3DHome = is3D && !isMobileOrTablet && pathname === "/";
   const setMenuOpen = useMobileMenuStore((state) => state.setIsOpen);
   const panelOpen = isMobileOrTablet
     ? false
@@ -167,12 +171,31 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
     [typedTitles],
   );
 
+  const openStation = (stationId: string) => {
+    document.exitPointerLock();
+    markVisited(stationId);
+    openPanel(stationId);
+    setIsOpen(false);
+  };
+
   const handleSectionClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
-    const sectionId = href.split("#")[1];
+    const sectionId = href === "/" ? "home" : href.split("#")[1];
     if (!sectionId) return;
+
+    if (
+      in3DHome &&
+      (sectionId === "home" ||
+        STATIONS.some((station) => station.id === sectionId))
+    ) {
+      e.preventDefault();
+      openStation(sectionId === "home" ? "welcome" : sectionId);
+      return;
+    }
+
+    if (sectionId === "home") return;
 
     setIs3D(false);
     setActiveSection(sectionId);
@@ -294,8 +317,14 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
           <Link
             className="group flex shrink-0 items-center overflow-hidden rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             aria-label={t("brandHome", { name: t("brand.name") })}
-            onClick={() => setIsOpen(false)}
+            onClick={(event) => {
+              setIsOpen(false);
+              if (!in3DHome) return;
+              event.preventDefault();
+              openStation("welcome");
+            }}
             href="/"
+            data-station={in3DHome ? "welcome" : undefined}
           >
             <div
               className={cn(
@@ -373,6 +402,14 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
               <Link
                 key={href}
                 href={href}
+                data-station={
+                  in3DHome && href.startsWith("/#")
+                    ? href.split("#")[1]
+                    : undefined
+                }
+                aria-haspopup={
+                  in3DHome && href.startsWith("/#") ? "dialog" : undefined
+                }
                 onClick={
                   href.startsWith("/#")
                     ? (e) => handleSectionClick(e, href)
@@ -532,10 +569,19 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
                     >
                       <Link
                         href={href}
+                        data-station={
+                          in3DHome && (href === "/" || href.startsWith("/#"))
+                            ? href === "/"
+                              ? "welcome"
+                              : href.split("#")[1]
+                            : undefined
+                        }
                         onClick={
-                          href.startsWith("/#")
+                          in3DHome && (href === "/" || href.startsWith("/#"))
                             ? (e) => handleSectionClick(e, href)
-                            : () => setIsOpen(false)
+                            : href.startsWith("/#")
+                              ? (e) => handleSectionClick(e, href)
+                              : () => setIsOpen(false)
                         }
                       >
                         <span

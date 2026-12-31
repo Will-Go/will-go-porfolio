@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import { Canvas, events } from "@react-three/fiber";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
+import { useTranslations } from "next-intl";
 import WilsonFloatingHead from "@/components/three/WilsonFloatingHead";
 import { PanelContent } from "./PanelContent";
 import { getPanelHeadPlacement } from "./panelHeadPlacement";
@@ -90,7 +91,7 @@ function FloatingHead({
       style={className ? undefined : HEAD_SIZE}
     >
       <Canvas
-        camera={{ position: [0, 0, 2.5], fov: 50 }}
+        camera={{ position: [0, -0.12, 3.15], fov: 50 }}
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true }}
         events={(state) => ({ ...events(state), enabled: false })}
@@ -111,6 +112,7 @@ export default function FloatingHeadOverlay({
   activePanelZone = null,
   locked,
 }: IFloatingHeadOverlayProps) {
+  const t = useTranslations();
   const placement = activePanelZone
     ? getPanelHeadPlacement(activePanelZone)
     : null;
@@ -118,26 +120,47 @@ export default function FloatingHeadOverlay({
   const anchorPosition = usePanelAnchorPosition(
     isPanelAnchored ? activePanelZone : null,
   );
+  const panelOpen = Boolean(activePanelZone);
+
+  const identity = (
+    <div
+      className={cn(
+        panelOpen
+          ? "sr-only"
+          : "mt-1 max-w-[min(16rem,calc(100vw-1.5rem))] text-center",
+      )}
+    >
+      <h1 className="font-display text-base leading-tight font-semibold tracking-tight text-white sm:text-lg">
+        {t("navigation.brand.name")}
+      </h1>
+      <p className="mt-0.5 text-xs text-gray-300 sm:text-sm">
+        {t("home.title")}
+      </p>
+    </div>
+  );
 
   if (isPanelAnchored) {
-    if (!anchorPosition) return null;
-
     return (
-      <div
-        className="fixed z-50 flex flex-col items-center pointer-events-none"
-        style={{
-          left: anchorPosition.left,
-          top: anchorPosition.top,
-          transform: `translate(-50%, calc(-100% - ${PANEL_HEAD_GAP}px))`,
-        }}
-      >
-        <FloatingHead locked={locked} variants={panelHeadVariants} />
-      </div>
+      <>
+        {identity}
+        {anchorPosition && (
+          <div
+            className="fixed z-50 flex flex-col items-center pointer-events-none"
+            style={{
+              left: anchorPosition.left,
+              top: anchorPosition.top,
+              transform: `translate(-50%, calc(-100% - ${PANEL_HEAD_GAP}px))`,
+            }}
+          >
+            <FloatingHead locked={locked} variants={panelHeadVariants} />
+          </div>
+        )}
+      </>
     );
   }
 
   return (
-    <div className="pointer-events-none fixed right-3 bottom-40 z-50 flex flex-col items-end md:right-8">
+    <div className="pointer-events-none fixed right-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex flex-col items-end md:right-8">
       <AnimatePresence>
         {showInWorldBubble && (
           <motion.div
@@ -156,13 +179,16 @@ export default function FloatingHeadOverlay({
         )}
       </AnimatePresence>
 
-      <ViewTransition name="Wilson-avatar">
-        <FloatingHead
-          locked={locked}
-          variants={viewportHeadVariants}
-          className="h-[112px] w-[80px] md:h-[200px] md:w-[140px]"
-        />
-      </ViewTransition>
+      <div className="flex flex-col items-center">
+        <ViewTransition name="Wilson-avatar">
+          <FloatingHead
+            locked={locked}
+            variants={viewportHeadVariants}
+            className="h-[112px] w-[80px] md:h-[200px] md:w-[140px]"
+          />
+        </ViewTransition>
+        {identity}
+      </div>
     </div>
   );
 }

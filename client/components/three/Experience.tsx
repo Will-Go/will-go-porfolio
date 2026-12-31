@@ -24,7 +24,6 @@ import Player from "./Player";
 import { PanelContent } from "./PanelContent";
 import FloatingHeadOverlay from "./FloatingHeadOverlay";
 import StartIntroOverlay from "./StartIntroOverlay";
-import StationNav from "./StationNav";
 import { ScrollDownHintIcon } from "./ScrollDownHintIcon";
 import { usePanelStore } from "@/stores/usePanelStore";
 import { useIntroStore } from "@/stores/useIntroStore";
@@ -117,9 +116,15 @@ export default function ThreeExperience({
       lastPanelRef.current = expandedPanel;
       closeButtonRef.current?.focus({ preventScroll: true });
     } else if (lastPanelRef.current) {
-      document
-        .querySelector<HTMLElement>(`[data-station="${lastPanelRef.current}"]`)
-        ?.focus({ preventScroll: true });
+      const stationControls = [
+        ...document.querySelectorAll<HTMLElement>(
+          `[data-station="${lastPanelRef.current}"]`,
+        ),
+      ];
+      const visibleControl = stationControls.find(
+        (control) => control.getClientRects().length > 0,
+      );
+      (visibleControl ?? stationControls[0])?.focus({ preventScroll: true });
       lastPanelRef.current = null;
     }
   }, [expandedPanel]);
@@ -222,15 +227,6 @@ export default function ThreeExperience({
         </Canvas>
       </div>
 
-      <StationNav
-        visited={visitedStationIds}
-        nextStationId={nextStationId}
-        hidden={panelOpen}
-        disabled={locked}
-        onSelect={onSectionClick}
-        onHover={onHoverChange}
-      />
-
       {/* Crosshair (visible when pointer is locked) */}
       {locked && (
         <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 pointer-events-none">
@@ -323,15 +319,15 @@ export default function ThreeExperience({
         )}
       </AnimatePresence>
 
-      {/* Controls hint (only when no panel is open) */}
+      {/* Below xl the hint stays left of the name under the head. On a phone it sits above the head. */}
       {introComplete && !locked && !expandedPanel && !prefersReducedMotion && (
-        <div className="pointer-events-none fixed bottom-36 left-1/2 z-40 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center gap-2">
+        <div className="pointer-events-none fixed bottom-[11.5rem] left-1/2 z-40 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center gap-2 md:bottom-8 md:left-4 md:right-[16.5rem] md:w-auto md:max-w-none md:translate-x-0 xl:left-1/2 xl:right-auto xl:w-max xl:max-w-[calc(100vw-2rem)] xl:-translate-x-1/2">
           <div className="flex items-center gap-2.5 text-sm text-white/90">
             <ScrollDownHintIcon />
             <span>{t("scrollDownToAdvance")}</span>
           </div>
 
-          <div className="hidden items-center gap-4 rounded-lg border border-white/15 bg-black/70 px-5 py-2.5 text-xs text-gray-300 backdrop-blur-md md:flex">
+          <div className="hidden max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-lg border border-white/15 bg-black/70 px-5 py-2.5 text-xs text-gray-300 backdrop-blur-md lg:flex">
             <span className="flex items-center gap-1.5">
               <kbd className="px-1.5 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-200 text-xs">
                 {t("clickKey")}
@@ -351,10 +347,10 @@ export default function ThreeExperience({
         </div>
       )}
 
-      {/* ESC hint when locked */}
+      {/* ESC hint when locked. Same clearance as the controls hint, so it stays off the name. */}
       {locked && (
-        <div className="pointer-events-none fixed bottom-36 left-1/2 z-40 -translate-x-1/2">
-          <div className="flex items-center gap-2 rounded-lg border border-accent-500/10 bg-black/70 px-3 py-1.5 text-xs whitespace-nowrap text-gray-300 backdrop-blur-sm">
+        <div className="pointer-events-none fixed bottom-[11.5rem] left-1/2 z-40 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 md:bottom-8 md:left-4 md:right-[16.5rem] md:flex md:w-auto md:max-w-none md:translate-x-0 md:justify-center xl:left-1/2 xl:right-auto xl:max-w-[calc(100vw-2rem)] xl:-translate-x-1/2">
+          <div className="flex max-w-full flex-wrap items-center justify-center gap-2 rounded-lg border border-accent-500/10 bg-black/70 px-3 py-1.5 text-center text-xs text-gray-300 backdrop-blur-sm">
             {t("press")}{" "}
             <kbd className="px-1 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-200">
               ESC

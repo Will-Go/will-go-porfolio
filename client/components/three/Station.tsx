@@ -197,14 +197,13 @@ export function Station({
         zIndexRange={[1400, 1400]}
         style={{ pointerEvents: "auto" }}
       >
-        {/* StationNav exposes the same actions to keyboard and screen readers. */}
         <Button
           type="button"
           variant={active ? "accent" : "outline"}
           size="xl"
           rounded="xl"
-          tabIndex={-1}
-          aria-hidden
+          data-station={station.id}
+          aria-haspopup="dialog"
           onClick={onClick}
           className={cn(
             "whitespace-nowrap text-white",
