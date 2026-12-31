@@ -10,6 +10,7 @@ import { Select } from "@/components/inputs/Select";
 import SkillChip from "@/components/SkillChip";
 import SkillChipSkeleton from "@/components/skeletons/SkillChipSkeleton";
 import SkillsDialog from "@/components/SkillsDialog";
+import { Button } from "@/components/ui/button";
 import { getSkills, TechSkill } from "@/lib/api/skills";
 
 const DISPLAY_LIMIT = 18;
@@ -44,9 +45,9 @@ export function SkillsPanel() {
       <div className="w-full max-w-4xl space-y-4 text-center">
         <div className="mb-6 flex items-center justify-center gap-3">
           <FaCode className="text-3xl text-accent-500" />
-          <h1 className="bg-linear-to-r from-gray-800 via-accent-500 to-gray-900 bg-clip-text text-3xl font-bold text-transparent md:text-4xl dark:from-primary-100 dark:via-accent-400 dark:to-primary-200">
+          <h2 className="bg-linear-to-r from-gray-800 via-accent-500 to-gray-900 bg-clip-text text-3xl font-bold text-transparent md:text-4xl dark:from-primary-100 dark:via-accent-400 dark:to-primary-200">
             {t("skills.title")}
-          </h1>
+          </h2>
         </div>
         <p className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-primary-300">
           {t("skills.subtitle")}
@@ -97,13 +98,15 @@ export function SkillsPanel() {
 
                 {filteredSkills.length > DISPLAY_LIMIT && (
                   <div className="mt-8 flex justify-center">
-                    <button
+                    <Button
                       type="button"
+                      variant="outline"
+                      size="xl"
+                      rounded="pill"
                       onClick={() => setIsDialogOpen(true)}
-                      className="cursor-pointer rounded-full border border-accent-500/30 bg-accent-500/10 px-6 py-2 font-medium text-accent-600 transition-all duration-300 hover:scale-105 hover:bg-accent-500/20 dark:text-accent-400"
                     >
                       {t("skills.seeMore")}
-                    </button>
+                    </Button>
                   </div>
                 )}
               </>

@@ -2,6 +2,8 @@
 
 import { supabase } from "@/lib/supabase/client";
 
+const SKILLS_TIMEOUT_MS = 10_000;
+
 export interface TechSkill {
   id: string;
   name: string;
@@ -14,7 +16,11 @@ export async function getSkills(orderBy?: {
   column: string;
   ascending: boolean;
 }): Promise<TechSkill[]> {
-  let query = supabase.from("skills").select("*");
+  // A request that never answers must still reach the error state.
+  let query = supabase
+    .from("skills")
+    .select("id, name, started_at, created_at, modified_at")
+    .abortSignal(AbortSignal.timeout(SKILLS_TIMEOUT_MS));
 
   if (orderBy) {
     query = query.order(orderBy.column, { ascending: orderBy.ascending });

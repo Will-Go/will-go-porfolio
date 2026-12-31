@@ -9,12 +9,14 @@ import {
   useRef,
 } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Canvas } from "@react-three/fiber";
 import { ACESFilmicToneMapping } from "three";
 import { cn } from "@/utils/cn";
 import { useTranslations } from "next-intl";
 import { FaTimes } from "react-icons/fa";
-import { EYE, STATIONS } from "./constants";
+import { Button } from "@/components/ui/button";
+import { EYE, STATIONS, THEMED_PANELS } from "./constants";
 import { Room } from "./Room";
 import { Station } from "./Station";
 import { PathTrail } from "./PathTrail";
@@ -22,6 +24,7 @@ import Player from "./Player";
 import { PanelContent } from "./PanelContent";
 import FloatingHeadOverlay from "./FloatingHeadOverlay";
 import StartIntroOverlay from "./StartIntroOverlay";
+import StationNav from "./StationNav";
 import { ScrollDownHintIcon } from "./ScrollDownHintIcon";
 import { usePanelStore } from "@/stores/usePanelStore";
 import { useIntroStore } from "@/stores/useIntroStore";
@@ -50,9 +53,16 @@ const TV_PANEL_EXIT_TRANSITION = {
   ease: [0.76, 0, 0.24, 1] as [number, number, number, number],
 };
 
-export default function ThreeExperience() {
+export interface ThreeExperienceProps {
+  onContextLost?: () => void;
+}
+
+export default function ThreeExperience({
+  onContextLost,
+}: ThreeExperienceProps) {
   const t = useTranslations("threeExperience");
   const tRoot = useTranslations();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [showWelcome, setShowWelcome] = useState(false);
   const [locked, setLocked] = useState(false);
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);
@@ -99,6 +109,20 @@ export default function ThreeExperience() {
   );
 
   const panelOpen = expandedPanel !== null;
+  const lastPanelRef = useRef<string | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (expandedPanel) {
+      lastPanelRef.current = expandedPanel;
+      closeButtonRef.current?.focus({ preventScroll: true });
+    } else if (lastPanelRef.current) {
+      document
+        .querySelector<HTMLElement>(`[data-station="${lastPanelRef.current}"]`)
+        ?.focus({ preventScroll: true });
+      lastPanelRef.current = null;
+    }
+  }, [expandedPanel]);
 
   useEffect(() => {
     setIntroComplete(false);
@@ -112,7 +136,8 @@ export default function ThreeExperience() {
   useEffect(() => {
     if (!panelOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closePanel();
+      // A nested dialog or select handles Escape first and prevents default.
+      if (event.key === "Escape" && !event.defaultPrevented) closePanel();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -133,6 +158,16 @@ export default function ThreeExperience() {
             powerPreference: "high-performance",
             toneMapping: ACESFilmicToneMapping,
             toneMappingExposure: 1.5,
+          }}
+          onCreated={({ gl }) => {
+            const canvas = gl.domElement;
+            const handleContextLost = (event: Event) => {
+              event.preventDefault();
+              // Unmounting the canvas also loses the context. That is not a failure.
+              if (!canvas.isConnected) return;
+              onContextLost?.();
+            };
+            canvas.addEventListener("webglcontextlost", handleContextLost);
           }}
         >
           <Suspense fallback={null}>
@@ -187,6 +222,15 @@ export default function ThreeExperience() {
         </Canvas>
       </div>
 
+      <StationNav
+        visited={visitedStationIds}
+        nextStationId={nextStationId}
+        hidden={panelOpen}
+        disabled={locked}
+        onSelect={onSectionClick}
+        onHover={onHoverChange}
+      />
+
       {/* Crosshair (visible when pointer is locked) */}
       {locked && (
         <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 pointer-events-none">
@@ -213,6 +257,11 @@ export default function ThreeExperience() {
         {panelOpen && expandedPanel && (
           <motion.div
             key={expandedPanel}
+            role="dialog"
+            aria-label={tRoot(
+              STATIONS.find((s) => s.id === expandedPanel)?.titleKey ??
+                "threeExperience.stations.label",
+            )}
             initial={{ clipPath: TV_PANEL_CLOSED }}
             animate={{
               clipPath: TV_PANEL_OPEN,
@@ -223,7 +272,10 @@ export default function ThreeExperience() {
               transition: TV_PANEL_EXIT_TRANSITION,
             }}
             className={cn(
-              "fixed inset-0 z-40 bg-black text-white",
+              "fixed inset-0 z-40",
+              THEMED_PANELS.has(expandedPanel)
+                ? "bg-gray-100 text-gray-900 dark:bg-black dark:text-white"
+                : "dark bg-black text-white",
               "will-change-[clip-path]",
             )}
           >
@@ -238,14 +290,18 @@ export default function ThreeExperience() {
                   expandedPanel !== "experience" && "min-h-dvh",
                 )}
               >
-                <button
+                <Button
+                  ref={closeButtonRef}
                   type="button"
+                  variant="outline"
+                  size="iconLg"
+                  rounded="full"
                   onClick={closePanel}
-                  className="fixed top-6 right-6 z-50 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/10 text-gray-400 transition-all duration-200 hover:bg-white/20 hover:text-white sm:top-8 sm:right-8"
-                  aria-label="Close"
+                  className="fixed top-6 right-6 z-50 sm:top-8 sm:right-8"
+                  aria-label={tRoot("common.close")}
                 >
                   <FaTimes className="text-sm" />
-                </button>
+                </Button>
                 <div
                   className={cn(
                     "mx-auto flex w-full flex-1 flex-col",
@@ -268,41 +324,39 @@ export default function ThreeExperience() {
       </AnimatePresence>
 
       {/* Controls hint (only when no panel is open) */}
-      {introComplete && !locked && !expandedPanel && (
-        <div className="fixed bottom-8 left-1/2 z-40 flex -translate-x-1/2 flex-col items-center gap-2 pointer-events-none">
+      {introComplete && !locked && !expandedPanel && !prefersReducedMotion && (
+        <div className="pointer-events-none fixed bottom-36 left-1/2 z-40 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center gap-2">
           <div className="flex items-center gap-2.5 text-sm text-white/90">
             <ScrollDownHintIcon />
             <span>{t("scrollDownToAdvance")}</span>
           </div>
 
-          <div className="flex items-center gap-4 rounded-full border border-accent-500/20 bg-black/40 px-5 py-2.5 text-xs text-gray-300 backdrop-blur-md">
+          <div className="hidden items-center gap-4 rounded-lg border border-white/15 bg-black/70 px-5 py-2.5 text-xs text-gray-300 backdrop-blur-md md:flex">
             <span className="flex items-center gap-1.5">
-              <kbd className="px-1.5 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-400 text-[10px]">
-                Click
+              <kbd className="px-1.5 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-200 text-xs">
+                {t("clickKey")}
               </kbd>
               {t("clickToLook")}
             </span>
             <span className="w-px h-3 bg-accent-500/20" />
             <span className="flex items-center gap-1.5">
-              <kbd className="px-1.5 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-400 text-[10px]">
+              <kbd className="px-1.5 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-200 text-xs">
                 WASD
               </kbd>
               {t("wasdToMove")}
             </span>
             <span className="w-px h-3 bg-accent-500/20" />
-            <span className="text-[10px] text-gray-500">
-              {t("clickPanelsToExplore")}
-            </span>
+            <span className="text-gray-300">{t("clickPanelsToExplore")}</span>
           </div>
         </div>
       )}
 
       {/* ESC hint when locked */}
       {locked && (
-        <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 pointer-events-none">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/30 backdrop-blur-sm border border-accent-500/10 text-[10px] text-gray-400">
+        <div className="pointer-events-none fixed bottom-36 left-1/2 z-40 -translate-x-1/2">
+          <div className="flex items-center gap-2 rounded-lg border border-accent-500/10 bg-black/70 px-3 py-1.5 text-xs whitespace-nowrap text-gray-300 backdrop-blur-sm">
             {t("press")}{" "}
-            <kbd className="px-1 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-400">
+            <kbd className="px-1 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-200">
               ESC
             </kbd>{" "}
             {t("releaseCursor")}

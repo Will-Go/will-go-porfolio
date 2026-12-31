@@ -2,9 +2,11 @@
 
 import * as React from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
-import { Check, ChevronDown } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { cn } from "@/utils/cn";
+
+import { Check, ChevronDown } from "lucide-react";
 
 const Select = SelectPrimitive.Root;
 
@@ -16,18 +18,19 @@ const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>
 >(({ className, children, ...props }, ref) => (
-  <SelectPrimitive.Trigger
-    ref={ref}
-    className={cn(
-      "flex h-9 w-full items-center justify-between rounded-lg border border-gray-200 dark:border-primary-800/40 bg-white dark:bg-primary-950/50 px-3 py-2 text-sm text-gray-800 dark:text-primary-200 ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
-      className,
-    )}
-    {...props}
-  >
-    {children}
-    <SelectPrimitive.Icon asChild>
-      <ChevronDown className="h-4 w-4 opacity-50" />
-    </SelectPrimitive.Icon>
+  <SelectPrimitive.Trigger ref={ref} asChild {...props}>
+    <Button
+      type="button"
+      variant="outline"
+      size="xl"
+      rounded="xl"
+      className={cn("w-full justify-between px-3 font-normal", className)}
+    >
+      {children}
+      <SelectPrimitive.Icon asChild>
+        <ChevronDown className="h-4 w-4 opacity-70" />
+      </SelectPrimitive.Icon>
+    </Button>
   </SelectPrimitive.Trigger>
 ));
 SelectTrigger.displayName = SelectPrimitive.Trigger.displayName;

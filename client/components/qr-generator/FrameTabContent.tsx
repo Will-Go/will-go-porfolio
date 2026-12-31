@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import FrameThumb from "@/components/qr-generator/FrameThumb";
-import { cn } from "@/utils/cn";
+import { Button } from "@/components/ui/button";
 import { QR_FRAMES } from "@/lib/qr/frames";
 import { useQrGeneratorStore } from "@/stores/useQrGeneratorStore";
 
@@ -14,22 +14,19 @@ export default function FrameTabContent() {
   return (
     <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
       {QR_FRAMES.map((item) => (
-        <button
+        <Button
           key={item.id}
           type="button"
+          variant={frame === item.id ? "accent" : "outline"}
+          rounded="xl"
           data-testid={`qr-frame-${item.id}`}
           aria-label={t(`frames.${item.id}`)}
           aria-pressed={frame === item.id}
           onClick={() => setFrame(item.id)}
-          className={cn(
-            "aspect-square rounded-xl border-2 p-1.5 bg-white dark:bg-primary-950/40 transition-colors",
-            frame === item.id
-              ? "border-accent-500"
-              : "border-sky-100 dark:border-primary-700 hover:border-accent-300",
-          )}
+          className="aspect-square h-auto w-full p-1.5"
         >
           <FrameThumb id={item.id} caption={t("scanMe")} />
-        </button>
+        </Button>
       ))}
     </div>
   );

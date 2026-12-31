@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import {
-  motion,
-  useAnimation,
-  useInView,
-  useReducedMotion,
-  type Variants,
-} from "framer-motion";
+import { motion, useAnimation, useInView, type Variants } from "framer-motion";
 import { cn } from "@/utils/cn";
 
 type DescriptionElement = "p" | "span" | "div";
@@ -47,7 +41,6 @@ function DescriptionReveal({
 }: IDescriptionRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const controls = useAnimation();
-  const prefersReducedMotion = useReducedMotion();
 
   const isInView = useInView(ref, {
     once,
@@ -56,16 +49,14 @@ function DescriptionReveal({
   });
 
   useEffect(() => {
-    if (prefersReducedMotion || isInView) {
+    if (isInView) {
       controls.start("visible");
     } else if (!once) {
       controls.start("hidden");
     }
-  }, [isInView, controls, once, prefersReducedMotion]);
+  }, [isInView, controls, once]);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
-
     const element = ref.current;
     if (!element) return;
 
@@ -79,7 +70,7 @@ function DescriptionReveal({
     if (isVisibleOnMount) {
       controls.start("visible");
     }
-  }, [controls, prefersReducedMotion]);
+  }, [controls]);
 
   const variants: Variants = {
     hidden: {
@@ -101,12 +92,14 @@ function DescriptionReveal({
   return (
     <div ref={ref} className={cn("overflow-hidden", className)}>
       <MotionTag
-        initial={prefersReducedMotion ? "visible" : "hidden"}
-        animate={prefersReducedMotion ? "visible" : controls}
+        data-motion-reveal
+        className="text-inherit [font-size:inherit] [line-height:inherit]"
+        initial="hidden"
+        animate={controls}
         variants={variants}
         transition={{
-          duration: prefersReducedMotion ? 0 : duration,
-          delay: prefersReducedMotion ? 0 : delay,
+          duration: duration,
+          delay: delay,
           ease: easing,
           type: "tween",
         }}

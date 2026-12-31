@@ -13,10 +13,22 @@ export async function POST(request: NextRequest) {
     );
   }
   try {
-    const { text } = await request.json();
+    const body = await request.json();
+    const text = typeof body?.text === "string" ? body.text.trim() : "";
+    if (!text) {
+      return NextResponse.json(
+        { error: "Message is required" },
+        { status: 400 },
+      );
+    }
+    const locale = body?.locale === "es" ? "es" : "en";
+    const language = locale === "es" ? "Spanish" : "English";
     const { data } = await axios.post(
       process?.env?.NEXT_PUBLIC_API_URL,
-      { text },
+      {
+        text: `${text}\n\nReply in ${language}.`,
+        locale,
+      },
       {
         headers: {
           "Content-Type": "application/json",

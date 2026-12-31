@@ -26,7 +26,7 @@ export default function ContentFields() {
           placeholder={t("placeholders.text")}
           className={cn(FIELD_CLASS, "resize-y min-h-30")}
         />
-        <p className="text-sm text-gray-400 dark:text-primary-500">
+        <p className="text-sm text-gray-600 dark:text-primary-300">
           {t("textCount", { count: form.text.length })}
         </p>
       </>
@@ -38,15 +38,17 @@ export default function ContentFields() {
       <label className={LABEL_CLASS} htmlFor="qr-url">
         {t("fields.websiteUrl")}
       </label>
-      <textarea
+      <input
         id="qr-url"
-        rows={3}
+        type="url"
+        inputMode="url"
+        autoComplete="url"
         value={form.url}
         onChange={(event) => patchForm("url", event.target.value)}
         placeholder={t("placeholders.websiteUrl")}
-        className={cn(FIELD_CLASS, "resize-none")}
+        className={cn(FIELD_CLASS, "min-h-11")}
       />
-      <p className="text-sm text-gray-400 dark:text-primary-500">
+      <p className="text-sm text-gray-600 dark:text-primary-300">
         {t("autoGenerate")}
       </p>
     </>

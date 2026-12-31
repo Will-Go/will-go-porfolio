@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const BLUR_LAYERS = 4;
-const EDGE_BLUR = 12;
-const EDGE_HEIGHT = 14;
+const EDGE_BLUR = 8;
+const EDGE_HEIGHT = 6;
 // Distance (in px) over which a band fades out as you reach that end of the page.
 const FADE_RANGE = 140;
 

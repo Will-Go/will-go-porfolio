@@ -7,6 +7,7 @@ import WilsonFloatingHead from "@/components/three/WilsonFloatingHead";
 import { PanelContent } from "./PanelContent";
 import { getPanelHeadPlacement } from "./panelHeadPlacement";
 import { usePanelAnchorPosition } from "./hook/usePanelAnchorPosition";
+import { cn } from "@/utils/cn";
 import { unstable_ViewTransition as ViewTransition } from "react";
 
 // Avoid scale on the head wrapper — CSS transform scale on a Canvas parent
@@ -73,9 +74,11 @@ interface IFloatingHeadOverlayProps {
 function FloatingHead({
   locked,
   variants,
+  className,
 }: {
   locked?: boolean;
   variants: Variants;
+  className?: string;
 }) {
   return (
     <motion.div
@@ -83,8 +86,8 @@ function FloatingHead({
       initial="initial"
       animate="animate"
       exit="exit"
-      className="relative z-0 shrink-0"
-      style={HEAD_SIZE}
+      className={cn("relative z-0 shrink-0", className)}
+      style={className ? undefined : HEAD_SIZE}
     >
       <Canvas
         camera={{ position: [0, 0, 2.5], fov: 50 }}
@@ -96,7 +99,7 @@ function FloatingHead({
         <Suspense fallback={null}>
           <ambientLight intensity={0.8} />
           <directionalLight position={[2, 3, 4]} intensity={1} />
-          <WilsonFloatingHead locked={locked} />
+          <WilsonFloatingHead locked={locked} mood="idle" />
         </Suspense>
       </Canvas>
     </motion.div>
@@ -134,7 +137,7 @@ export default function FloatingHeadOverlay({
   }
 
   return (
-    <div className="fixed bottom-6 right-12 z-50 flex flex-col items-end pointer-events-none">
+    <div className="pointer-events-none fixed right-3 bottom-40 z-50 flex flex-col items-end md:right-8">
       <AnimatePresence>
         {showInWorldBubble && (
           <motion.div
@@ -143,18 +146,22 @@ export default function FloatingHeadOverlay({
             initial="initial"
             animate="animate"
             exit="exit"
-            className="relative right-20 bottom-3 z-10 max-w-[400px] w-[80vw] pointer-events-auto overscroll-contain"
+            className="pointer-events-auto fixed inset-x-4 top-40 z-50 md:relative md:inset-auto md:right-16 md:bottom-2 md:w-[min(22rem,calc(100vw-5.5rem))] md:overscroll-contain"
           >
-            <div className="relative rounded-2xl border border-accent-500/20 bg-black/50 backdrop-blur-xl p-4 shadow-[0_0_40px_rgba(1,65,255,0.08)] text-white overscroll-contain">
+            <div className="relative max-h-[22vh] overflow-y-auto rounded-xl border border-white/15 bg-black/70 p-3 text-white backdrop-blur-md max-md:[&_.welcome-detail]:hidden md:max-h-none md:rounded-2xl md:border-accent-500/20 md:bg-black/50 md:p-4 md:shadow-[0_0_40px_rgba(1,65,255,0.08)] md:backdrop-blur-xl">
               <PanelContent zone="welcome" />
             </div>
-            <div className="absolute -bottom-2 right-8 w-3 h-3 bg-black/50 backdrop-blur-xl border-r border-b border-accent-500/20 rotate-45" />
+            <div className="absolute -bottom-2 right-8 hidden h-3 w-3 rotate-45 border-r border-b border-accent-500/20 bg-black/50 backdrop-blur-xl md:block" />
           </motion.div>
         )}
       </AnimatePresence>
 
       <ViewTransition name="Wilson-avatar">
-        <FloatingHead locked={locked} variants={viewportHeadVariants} />
+        <FloatingHead
+          locked={locked}
+          variants={viewportHeadVariants}
+          className="h-[112px] w-[80px] md:h-[200px] md:w-[140px]"
+        />
       </ViewTransition>
     </div>
   );

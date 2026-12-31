@@ -6,6 +6,7 @@ import { Html } from "@react-three/drei";
 import { MathUtils } from "three";
 import { useTranslations } from "next-intl";
 import type * as THREE from "three";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/utils/cn";
 import VoxelComputerTable from "./VoxelComputerTable";
 import { StationClickHint } from "./StationClickHint";
@@ -196,16 +197,19 @@ export function Station({
         zIndexRange={[1400, 1400]}
         style={{ pointerEvents: "auto" }}
       >
-        <button
+        {/* StationNav exposes the same actions to keyboard and screen readers. */}
+        <Button
           type="button"
+          variant={active ? "accent" : "outline"}
+          size="xl"
+          rounded="xl"
+          tabIndex={-1}
+          aria-hidden
           onClick={onClick}
           className={cn(
-            "flex items-center gap-2 px-4 py-2 rounded-xl backdrop-blur-md border text-white text-sm font-medium cursor-pointer active:scale-95 transition-all duration-300 whitespace-nowrap",
-            visited
-              ? "bg-green-500/20 border-green-500/50 hover:bg-green-500/25"
-              : active
-                ? "bg-accent-500/25 border-accent-500/60 scale-110 shadow-[0_0_20px_rgba(1,65,255,0.3)]"
-                : "bg-black/50 border-accent-500/30 hover:bg-accent-500/20 hover:border-accent-500/50 hover:scale-105",
+            "whitespace-nowrap text-white",
+            visited &&
+              "border-green-500/50 bg-green-500/20 hover:bg-green-500/25",
           )}
         >
           <span
@@ -225,7 +229,7 @@ export function Station({
             )}
           />
           {title}
-        </button>
+        </Button>
       </Html>
     </group>
   );

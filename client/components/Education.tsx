@@ -17,19 +17,19 @@ function Education() {
   const capabilities: string[] = t.raw("capabilities");
 
   return (
-    <div className="flex h-full min-h-0 w-full max-w-none flex-col items-center justify-center gap-3 px-4 md:px-8 md:pt-10">
-      <div className="relative z-10 flex w-full shrink-0 flex-col items-center gap-2 md:gap-3">
+    <div className="flex h-full min-h-0 w-full max-w-none flex-col items-center justify-center gap-3 md:px-8">
+      <div className="relative z-10 flex w-full shrink-0 flex-col items-center gap-2 text-center md:gap-3">
         <Reveal animationType="slideDown" duration={1} easing="backOut">
           <div className="max-w-4xl text-center">
             <div className="mb-2 flex items-center justify-center gap-2 md:mb-3 md:gap-3">
               <FaGraduationCap className="text-2xl text-accent-500 md:text-3xl" />
-              <h1 className="bg-gradient-to-r from-gray-800 via-accent-500 to-gray-900 bg-clip-text text-2xl font-bold text-transparent md:text-4xl dark:from-primary-100 dark:via-accent-400 dark:to-primary-200">
+              <h2 className="bg-gradient-to-r from-gray-800 via-accent-500 to-gray-900 bg-clip-text text-2xl font-bold text-transparent md:text-4xl dark:from-primary-100 dark:via-accent-400 dark:to-primary-200">
                 {t("title")}
-              </h1>
+              </h2>
             </div>
           </div>
         </Reveal>
-        <DescriptionReveal className="mx-auto max-w-2xl text-sm leading-relaxed text-gray-600 md:text-lg dark:text-primary-300">
+        <DescriptionReveal className="mx-auto max-w-2xl text-sm leading-relaxed text-gray-800 md:text-lg dark:text-primary-200">
           {t("subtitle")}
         </DescriptionReveal>
       </div>
@@ -55,17 +55,17 @@ function Education() {
                   <FaGraduationCap className="text-xl text-accent-500 md:text-2xl" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-accent-500 md:hidden">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-accent-600 md:hidden dark:text-accent-200">
                     {t("universityShort")}
                   </p>
                   <h2 className="mt-0.5 text-base font-bold leading-snug text-gray-900 md:mt-0 md:text-2xl dark:text-primary-100">
                     <span className="md:hidden">{t("degree")}</span>
                     <span className="hidden md:inline">{t("university")}</span>
                   </h2>
-                  <p className="mt-1 hidden text-base font-semibold text-accent-500 md:block">
+                  <p className="mt-1 hidden text-base font-semibold text-accent-600 md:block dark:text-accent-200">
                     {t("degree")}
                   </p>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-gray-500 md:hidden dark:text-primary-400">
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-gray-700 md:hidden dark:text-primary-300">
                     {t("university")}
                   </p>
                 </div>
@@ -79,7 +79,7 @@ function Education() {
                     <FaMapMarkerAlt className="shrink-0 text-accent-500" />
                     {t("location")}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-md border border-green-500/20 bg-green-500/10 px-2 py-1 text-[11px] font-semibold text-green-600 md:gap-1.5 md:rounded-lg md:px-3 md:py-1.5 md:text-xs dark:bg-green-500/20 dark:text-green-400">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-green-500/20 bg-green-500/10 px-2 py-1 text-[11px] font-semibold text-green-800 md:gap-1.5 md:rounded-lg md:px-3 md:py-1.5 md:text-xs dark:bg-green-500/20 dark:text-green-400">
                     <FaCheckCircle className="shrink-0 text-[9px] md:text-[10px]" />
                     {t("progress")}
                   </span>
@@ -95,7 +95,7 @@ function Education() {
               </div>
 
               <div>
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500 md:mb-3 md:text-xs dark:text-primary-400">
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-700 md:mb-3 md:text-xs dark:text-primary-300">
                   {t("focusLabel")}
                 </p>
                 <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap md:gap-2">
@@ -111,11 +111,11 @@ function Education() {
               </div>
 
               <div className="-mx-3.5 -mb-3.5 mt-1 border-t border-accent-500/10 bg-accent-500/5 px-3.5 py-3 md:-mx-8 md:-mb-8 md:mt-4 md:px-8 md:py-4 dark:border-accent-500/20 dark:bg-accent-500/10">
-                <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-accent-600 md:mb-0 md:hidden dark:text-accent-400">
+                <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-accent-600 md:mb-0 md:hidden dark:text-accent-200">
                   {t("capabilitiesLabel")}
                 </p>
                 <div className="flex flex-col gap-1.5 md:flex-row md:flex-wrap md:items-center md:gap-6">
-                  <span className="hidden text-xs font-semibold uppercase tracking-wider text-accent-600 md:inline dark:text-accent-400">
+                  <span className="hidden text-xs font-semibold uppercase tracking-wider text-accent-600 md:inline dark:text-accent-200">
                     {t("capabilitiesLabel")}
                   </span>
                   {capabilities.map((item) => (

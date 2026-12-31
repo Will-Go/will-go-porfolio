@@ -180,6 +180,7 @@ function Reveal({
     <motion.div
       className={cn("", className)}
       ref={ref}
+      data-motion-reveal
       initial="hidden"
       animate={controls}
       variants={customVariants}

@@ -10,27 +10,31 @@ import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import Presentation from "@/components/Presentation";
 import HeroMorphOrb from "@/components/HeroMorphOrb";
-import ChatBubble from "@/components/ChatBubble";
 import SectionSkeleton from "@/components/skeletons/SectionSkeleton";
 import { cn } from "@/utils/cn";
 
+// Sections grow with their content. The padding keeps content clear of the
+// fixed navbar above and, on phones, of the chat button below.
 const sectionShellClass =
-  "relative flex h-dvh w-full flex-col items-center justify-center overflow-hidden snap-start";
+  "relative flex min-h-dvh w-full flex-col items-center justify-center pt-16 pb-24 snap-start md:pt-24 md:pb-12";
 
-const fadeShellClass =
-  "flex h-full max-h-full w-full flex-col justify-center overflow-hidden max-md:py-20 md:py-0";
+const fadeShellClass = "flex w-full flex-col justify-center";
 
 export default function HomeSections() {
   return (
     <>
-      <ChatBubble />
-      <div className="relative animate-fade-in overflow-x-clip p-4 selection:bg-slate-300 selection:text-black md:p-8 ">
-        <HeroMorphOrb />
-        <div className="flex flex-col">
+      <div className="relative animate-fade-in overflow-x-clip px-4 pb-16 selection:bg-slate-300 selection:text-black md:px-8 md:pb-8">
+        <div
+          aria-hidden
+          className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+        >
+          <HeroMorphOrb />
+        </div>
+        <div className="relative flex flex-col">
           <section
             id="home"
             data-snap-section
-            className={cn(sectionShellClass, "overflow-hidden")}
+            className={cn(sectionShellClass, "max-md:pt-24")}
           >
             <FadeInOut
               distance={80}
@@ -62,17 +66,13 @@ export default function HomeSections() {
           <section
             id="projects"
             data-snap-section
-            className={cn(
-              sectionShellClass,
-              "relative left-1/2 max-w-[100vw] -translate-x-1/2",
-            )}
+            className={cn(sectionShellClass, "md:pt-20 md:pb-8")}
           >
             <FadeInOut distance={20} threshold={0.1} className={fadeShellClass}>
               <Reveal
-                animationType="scale"
-                duration={1}
-                easing="backOut"
-                scale={0.9}
+                animationType="fadeIn"
+                duration={0.6}
+                easing="easeOut"
                 className="w-full"
               >
                 <Suspense fallback={<SectionSkeleton />}>
@@ -116,22 +116,11 @@ export default function HomeSections() {
           <section
             id="experience"
             data-snap-section
-            className="relative flex min-h-dvh w-full flex-col items-center justify-center py-8 snap-start"
+            className="relative flex min-h-dvh w-full flex-col items-center justify-center pt-16 pb-8 snap-start md:pt-20"
           >
-            <FadeInOut
-              distance={20}
-              threshold={0.2}
-              className="relative w-full"
-            >
-              <Reveal
-                animationType="fadeUp"
-                duration={0.8}
-                easing="easeOut"
-                distance={80}
-              >
-                <Experience />
-              </Reveal>
-            </FadeInOut>
+            <div className="relative w-full">
+              <Experience />
+            </div>
           </section>
         </div>
       </div>

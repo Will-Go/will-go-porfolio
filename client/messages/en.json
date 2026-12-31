@@ -7,6 +7,11 @@
     "apps": "Apps",
 
     "contact": "Contact",
+    "language": "Language",
+    "brandHome": "{name}, home",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "toggleTheme": "Toggle theme",
     "brand": {
       "name": "Wilson Gong Wu",
       "title": "Software Engineer",
@@ -27,7 +32,30 @@
     "description": "I craft exceptional digital experiences through modern web applications. Passionate about clean code, innovative solutions, and turning ideas into reality.",
     "location": "Costa Rica",
     "viewWork": "View My Work",
-    "learnMore": "Learn More"
+    "learnMore": "Learn More",
+    "view3d": "3D View",
+    "switchTo3d": "Switch to 3D",
+    "webglUnavailable": "The 3D view needs graphics acceleration, and this browser has it turned off. Showing the standard view.",
+    "webglGuide": {
+      "title": "3D view unavailable",
+      "openDetails": "3D view unavailable. See how to turn on graphics acceleration",
+      "copySettings": "Copy settings address",
+      "copied": "Address copied",
+      "copyHint": "The browser will not open that page from here. The button copies the address so you can paste it.",
+      "copiedHint": "Address copied. Paste it in the address bar: {url}",
+      "copyFailed": "Could not copy. Type this address in the bar: {url}",
+      "noSettingsPage": "This browser has no settings page that can be opened from here.",
+      "reload": "Reload",
+      "stepsLabel": "How to turn it on",
+      "chromeStep1": "Paste {url} in the address bar and press Enter.",
+      "chromeStep2": "Turn on \"Use graphics acceleration when available\".",
+      "chromeStep3": "Restart the browser and reload this page.",
+      "firefoxStep1": "Paste {url} in the address bar and press Enter.",
+      "firefoxStep2": "Under Performance, turn on hardware acceleration.",
+      "firefoxStep3": "Restart Firefox and reload this page.",
+      "restartStep1": "Quit the browser completely and open it again.",
+      "restartStep2": "Reload this page."
+    }
   },
   "about": {
     "title": "About Me",
@@ -37,7 +65,7 @@
     "stats": {
       "years": "Years Exp.",
       "projects": "Projects",
-      "scope": "Full-Stack",
+      "scope": "Scope",
       "education": "Software Eng."
     }
   },
@@ -45,8 +73,16 @@
     "title": "Technical Skills",
     "subtitle": "A comprehensive toolkit of technologies and frameworks I use to build modern, scalable applications",
     "technologies": "{count} + Technologies",
+    "technologiesLoading": "Loading technologies",
+    "technologiesEmpty": "0 skills",
+    "technologiesFiltered": "{count, plural, one {# skill} other {# skills}}",
+    "technologiesUnavailable": "Skills unavailable",
     "searchPlaceholder": "Search skills...",
+    "searchLabel": "Search skills",
     "noSkills": "No skills found",
+    "clearSearch": "Clear search",
+    "error": "Could not load skills",
+    "retry": "Retry",
     "seeMore": "See more",
     "sortOrder": "Sort by",
     "sortOptions": {
@@ -100,10 +136,13 @@
     "title": "Featured Projects",
     "subtitle": "Explore my latest work and contributions to the open-source community",
     "loading": "Loading projects...",
-    "count": "{count} project{plural} from GitHub",
+    "count": "{count} project{plural}",
+    "fallbackCount": "{count} local project{plural} shown as fallback",
     "noProjects": "No projects found",
     "noProjectsSubtitle": "Projects will appear here once they're available",
-    "error": "Unable to load projects",
+    "error": "Could not load GitHub projects",
+    "errorDetail": "A local project is shown instead. Retry to load the GitHub list.",
+    "retry": "Retry",
     "created": "Created {date}",
     "categories": "Categor{plural}",
     "technologies": "Technolog{plural}",
@@ -112,14 +151,16 @@
       "category": "Category",
       "categories": "Categories",
       "technology": "Technology",
-      "technologies": "Technologies"
+      "technologies": "Technologies",
+      "noDescription": "No description"
     },
     "carousel": {
       "label": "Featured projects carousel",
       "previous": "Previous project",
       "next": "Next project",
       "goToProject": "Go to {name}",
-      "hint": "Drag or use arrows to explore"
+      "hint": "Drag or use arrows to explore",
+      "position": "{current} of {total}"
     }
   },
   "contact": {
@@ -157,6 +198,7 @@
     "brand": "Wilson Gong Wu",
     "tagline": "Software Engineer crafting digital experiences",
     "madeWith": "Made with",
+    "and": "and",
     "poweredBy": "Powered by",
     "quickLinks": "Quick Links",
     "connect": "Let's Connect",
@@ -165,9 +207,16 @@
     "builtWith": "Built with Next.js, TypeScript & Tailwind CSS"
   },
   "common": {
+    "skipToContent": "Skip to content",
+    "close": "Close",
+    "copy": "Copy to clipboard",
+    "copied": "Copied",
+    "copyItem": "Copy {label}",
     "seeMore": "see more...",
     "seeLess": "see less...",
-    "visitCompany": "Visit Company",
+    "visitCompany": "Visit company website",
+    "companyWebsite": "{name} website",
+    "companyLogo": "{name} logo",
     "technologiesUsed": "Technologies Used",
     "keyAchievements": "Key Achievements",
     "programProgress": "Program Progress",
@@ -181,12 +230,28 @@
   },
   "chat": {
     "title": "Chat with Wilson",
+    "subtitle": "Ask about my work",
+    "online": "Online",
+    "offline": "Unavailable",
+    "openButton": "Open chat",
     "closeButton": "Close chat",
-    "outOfService": "Chat is out of service!",
+    "outOfService": "Chat is unavailable right now.",
+    "outOfServiceHint": "You can still reach me from the contact page.",
+    "contactInstead": "Contact Wilson",
     "startChat": "Send a message to start chatting!",
+    "emptyTitle": "Hi, I'm Wilson",
+    "emptyBody": "Ask about my projects, stack, or experience. I usually reply in a moment.",
+    "promptsLabel": "Suggested questions",
+    "prompts": {
+      "work": "What have you built?",
+      "stack": "What's your stack?",
+      "available": "Are you available for work?"
+    },
     "technicalIssue": "Sorry, I think there are technical issues.",
     "connectionError": "There was a problem connecting to the chat service.",
     "connectionErrorMessage": "Sorry, there was a problem connecting to the chat service.",
+    "retry": "Try again",
+    "typing": "Wilson is typing",
     "loadingMessages": {
       "typing": "Wilson is typing",
       "thinking": "Wilson is thinking",
@@ -196,9 +261,36 @@
       "contemplating": "Wilson is contemplating"
     },
     "sendButton": "Send message",
+    "pokeHead": "Poke Wilson",
+    "asleepBubble": "Zzz...",
+    "listeningBubble": "I'm listening...",
+    "mood": {
+      "encouraging": "Ready to chat",
+      "smile": "Happy to help",
+      "laugh": "Laughing",
+      "talking": "Talking",
+      "listening": "Listening",
+      "surprised": "Surprised",
+      "sad": "Unavailable",
+      "serious": "Listening closely",
+      "worried": "Something went wrong",
+      "skeptical": "Curious",
+      "asleep": "Dozing off",
+      "sneeze": "Achoo!",
+      "shout": "Hey!",
+      "idle": "Calm"
+    },
+    "poke": {
+      "surprised": "Whoa!",
+      "laugh": "Haha!",
+      "sneeze": "Achoo!",
+      "skeptical": "Really?",
+      "shout": "Hey!"
+    },
     "input": {
       "placeholder": "Type a message...",
-      "secretCode": "if you have the secret code, click here"
+      "label": "Chat message",
+      "secretCode": "Secret code"
     }
   },
   "notFound": {
@@ -221,7 +313,9 @@
     "invalidCode": "Invalid code",
     "error": "An error occurred. Please try again.",
     "tryThis": "try this",
-    "back": "Back"
+    "back": "Back",
+    "showCode": "Show access code",
+    "hideCode": "Hide access code"
   },
   "protected": {
     "congratulations": "🎉 Congratulations!",
@@ -234,6 +328,20 @@
     "logoutExit": "Logout & Exit"
   },
   "threeExperience": {
+    "stations": {
+      "label": "Stations",
+      "visited": "{name}, visited",
+      "welcome": "Welcome",
+      "about": "About",
+      "projects": "Projects",
+      "skills": "Skills",
+      "education": "Education",
+      "experience": "Experience",
+      "next": "Next",
+      "complete": "All stations visited",
+      "progress": "{done} of {total}"
+    },
+    "clickKey": "Click",
     "clickToLook": "to look",
     "wasdToMove": "to move",
     "scrollToTravel": "to travel between stations",
@@ -243,7 +351,9 @@
     "press": "Press",
     "releaseCursor": "to release cursor & click the computers",
     "welcome": {
-      "title": "Welcome"
+      "title": "Welcome",
+      "greeting": "{welcome}!",
+      "intro": "{role} based in {location}."
     }
   },
   "appsContent": {
@@ -265,7 +375,8 @@
       "title": "QR Code Generator",
       "description": "Create styled QR codes for websites and plain text, then download them as PNG, JPG, or SVG."
     },
-    "openTool": "Open Tool"
+    "openTool": "Open Tool",
+    "backToApps": "All tools"
   },
   "loremTool": {
     "title": "Lorem Ipsum Generator",
@@ -301,6 +412,7 @@
     "validJson": "Valid JSON",
     "successMessage": "Your JSON has been successfully formatted and validated.",
     "inputTitle": "Input",
+    "inputPlaceholder": "Paste JSON here, for example a project name and a year",
     "outputTitle": "Output",
     "characters": "{count} characters",
     "treeView": "Tree View",

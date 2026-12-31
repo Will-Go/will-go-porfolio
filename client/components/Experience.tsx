@@ -9,24 +9,22 @@ function Experience() {
   const tExperience = useTranslations("experience");
 
   return (
-    <div className="flex flex-col items-center justify-center gap-8 px-4 py-8">
+    <div className="flex flex-col items-center justify-center gap-6 px-0 py-4 md:px-4 md:py-8">
       <Reveal animationType="slideDown" duration={1} easing="backOut">
         <div className="max-w-4xl text-center">
-          <div className="mb-6 flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center gap-3">
             <FaBriefcase className="text-3xl text-accent-500" />
-            <h1 className="bg-linear-to-r from-gray-800 via-accent-500 to-gray-900 bg-clip-text text-3xl font-bold text-transparent md:text-4xl dark:from-primary-100 dark:via-accent-400 dark:to-primary-200">
+            <h2 className="bg-linear-to-r from-gray-800 via-accent-500 to-gray-900 bg-clip-text text-3xl font-bold text-transparent md:text-4xl dark:from-primary-100 dark:via-accent-400 dark:to-primary-200">
               {tExperience("title")}
-            </h1>
+            </h2>
           </div>
         </div>
       </Reveal>
-      <DescriptionReveal className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-primary-300">
+      <DescriptionReveal className="mx-auto max-w-2xl text-center text-base leading-relaxed md:text-lg text-gray-800 dark:text-primary-200">
         {tExperience("subtitle")}
       </DescriptionReveal>
 
-      <Reveal animationType="fadeUp" delay={0.3} duration={1} easing="easeOut">
-        <ExperienceTimeline />
-      </Reveal>
+      <ExperienceTimeline />
     </div>
   );
 }

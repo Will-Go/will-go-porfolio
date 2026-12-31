@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useState } from "react";
+import { createContext, useCallback, useContext, useState } from "react";
 import axios from "axios";
 import { Message } from "@/interfaces/IMessage";
 
@@ -56,14 +56,14 @@ function ChatBotProvider({
     }
   };
 
-  const toggleChat = () => {
-    //THIS WILL TRIGGER ONCE, IF THE CHAT IS FALSE THEN DO NOT ENTER IN THE CONDITION
-    if (!isOpen && isChatUp) {
+  const toggleChat = useCallback(() => {
+    // Re-check on every open so a recovered service becomes usable again.
+    if (!isOpen) {
       checkChatStatus();
     }
 
     setIsOpen((prev) => !prev);
-  };
+  }, [isOpen]);
 
   return (
     <ChatBotContext.Provider

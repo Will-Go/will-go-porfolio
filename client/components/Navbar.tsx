@@ -5,12 +5,17 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLenis } from "lenis/react";
+import { scrollToSection } from "@/utils/sectionSnap";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import Typed from "typed.js";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Button } from "@/components/ui/button";
+import { THEMED_PANELS } from "@/components/three/constants";
 import { usePanelStore } from "@/stores/usePanelStore";
 import { useIntroStore } from "@/stores/useIntroStore";
 import { useViewModeStore } from "@/stores/useViewModeStore";
+import { useMobileMenuStore } from "@/stores/useMobileMenuStore";
 import { cn } from "@/utils/cn";
 import {
   FaBars,
@@ -24,7 +29,7 @@ import {
 import { RxCross2 } from "react-icons/rx";
 
 const navLinkClass =
-  "relative px-3 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/40";
+  "relative min-h-11 px-2.5 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200 rounded-full focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-3 focus-visible:outline-focus";
 
 const NAV_SPRING = {
   type: "spring" as const,
@@ -47,6 +52,8 @@ interface INavbarProps {
 export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isNarrow, setIsNarrow] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [activeSection, setActiveSection] = useState("home");
   const titulo = useRef<HTMLSpanElement>(null);
   const lenis = useLenis();
@@ -57,10 +64,10 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
   const is3D = useViewModeStore((state) => state.is3D);
   const expandedPanel = usePanelStore((state) => state.expandedPanel);
   const introComplete = useIntroStore((state) => state.introComplete);
-  // const panelOpen = expandedPanel !== null || (is3D && !introComplete);
+  const setMenuOpen = useMobileMenuStore((state) => state.setIsOpen);
   const panelOpen = isMobileOrTablet
     ? false
-    : expandedPanel !== null || (is3D && !introComplete);
+    : pathname === "/" && (expandedPanel !== null || (is3D && !introComplete));
 
   const isActive = useCallback(
     (href: string) => {
@@ -88,6 +95,19 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
       lenis?.off("scroll", updateScrolled);
     };
   }, [lenis]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const updateNarrow = () => {
+      setIsNarrow(media.matches);
+      if (!media.matches) setIsOpen(false);
+    };
+    updateNarrow();
+    media.addEventListener("change", updateNarrow);
+    return () => {
+      media.removeEventListener("change", updateNarrow);
+    };
+  }, []);
 
   useEffect(() => {
     const sectionIds = ["home", "about", "projects", "experience"];
@@ -118,7 +138,8 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
     }
 
     return () => observer.disconnect();
-  }, []);
+    // The 2D sections mount after the navbar when leaving the 3D view.
+  }, [is3D]);
 
   const links = [
     { text: t("home"), href: "/", icon: <FaHome /> },
@@ -162,23 +183,28 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           if (lenis) {
-            lenis.scrollTo(`#${sectionId}`, {
-              duration: 1.2,
-              easing: (t: number) => 1 - (1 - t) ** 3,
-            });
+            scrollToSection(lenis, sectionId);
             return;
           }
 
-          document
-            .getElementById(sectionId)
-            ?.scrollIntoView({ behavior: "smooth" });
+          document.getElementById(sectionId)?.scrollIntoView({
+            behavior: prefersReducedMotion ? "instant" : "smooth",
+          });
         });
       });
     }
   };
 
   useEffect(() => {
-    const typed = new Typed(titulo.current, {
+    const brandNode = titulo.current;
+    if (!brandNode) return;
+
+    if (prefersReducedMotion) {
+      brandNode.textContent = t("brand.name");
+      return;
+    }
+
+    const typed = new Typed(brandNode, {
       strings: typedTitles,
       typeSpeed: 50,
       backSpeed: 50,
@@ -188,22 +214,29 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
 
     return () => {
       typed.destroy();
+      brandNode.textContent = t("brand.name");
     };
-  }, [typedTitles]);
+  }, [typedTitles, prefersReducedMotion, t]);
 
   useEffect(() => {
+    setMenuOpen(isOpen);
     if (isOpen) {
+      const previous = document.body.style.overflow;
       document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
+      return () => {
+        document.body.style.overflow = previous;
+        setMenuOpen(false);
+      };
     }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen]);
+  }, [isOpen, setMenuOpen]);
 
+  // The 3D room is always dark, so the bar over it keeps its dark styling.
+  const overThemedPanel =
+    expandedPanel !== null && THEMED_PANELS.has(expandedPanel);
+  const overDarkScene =
+    is3D && !isMobileOrTablet && pathname === "/" && !overThemedPanel;
   const isCompactNav = scrolled || isOpen;
-  const isMobileScrolledCompact = scrolled && !isOpen && !panelOpen;
+  const isMobileScrolledCompact = isNarrow && scrolled && !isOpen && !panelOpen;
 
   return (
     <>
@@ -226,12 +259,16 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
         }}
         className={cn(
           "fixed left-1/2 z-50 -translate-x-1/2 rounded-full",
+          overDarkScene && "dark",
           isMobileScrolledCompact
             ? "top-2 py-0"
             : cn("py-2", isCompactNav || panelOpen ? "top-3" : "top-5"),
           panelOpen ? "overflow-hidden" : "overflow-visible",
           panelOpen
-            ? "border-0 bg-black shadow-none ring-0 backdrop-blur-none dark:bg-black"
+            ? cn(
+                "border-0 shadow-none ring-0 backdrop-blur-none dark:bg-black",
+                overThemedPanel ? "bg-transparent" : "bg-black",
+              )
             : isMobileScrolledCompact
               ? "border-0 bg-transparent shadow-none ring-0 backdrop-blur-none"
               : cn(
@@ -250,32 +287,40 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
             panelOpen
               ? "justify-center px-2 py-2"
               : isMobileScrolledCompact
-                ? "h-8 justify-between gap-2 px-2 py-0"
-                : "h-9 justify-between px-4 py-2.5",
+                ? "h-11 justify-between gap-2 px-2 py-0"
+                : "h-11 justify-between px-4 py-2.5",
           )}
         >
-          {/* Brand */}
           <Link
-            className="group flex shrink-0 items-center overflow-hidden rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/40"
+            className="group flex shrink-0 items-center overflow-hidden rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            aria-label={t("brandHome", { name: t("brand.name") })}
             onClick={() => setIsOpen(false)}
             href="/"
           >
             <div
               className={cn(
                 "flex shrink-0 items-center justify-center rounded-full border transition-colors duration-200",
-                isMobileScrolledCompact ? "h-7 w-7" : "h-8 w-8",
+                isMobileScrolledCompact ? "h-11 w-11" : "h-11 w-11",
                 panelOpen
-                  ? "border-white/20 bg-white/10 group-hover:border-white/40 group-hover:bg-white/20"
+                  ? cn(
+                      "dark:border-white/20 dark:bg-white/10 dark:group-hover:border-white/40 dark:group-hover:bg-white/20",
+                      overThemedPanel
+                        ? "border-gray-300 bg-white group-hover:bg-gray-200"
+                        : "border-white/20 bg-white/10 group-hover:border-white/40 group-hover:bg-white/20",
+                    )
                   : isMobileScrolledCompact
                     ? "border-white/25 bg-white/15 group-hover:border-accent-400/50 group-hover:bg-accent-500/80 dark:border-white/15 dark:bg-white/10 dark:group-hover:bg-accent-400/80"
                     : "border-white/30 bg-white/25 group-hover:border-accent-400/50 group-hover:bg-accent-500/80 dark:border-white/15 dark:bg-white/10 dark:group-hover:bg-accent-400/80",
               )}
             >
               <FaCode
+                aria-hidden
                 className={cn(
                   "text-xs transition-colors duration-200",
                   panelOpen
-                    ? "text-white group-hover:text-white"
+                    ? overThemedPanel
+                      ? "text-gray-900 dark:text-white"
+                      : "text-white group-hover:text-white"
                     : "text-primary-900 group-hover:text-white dark:text-primary-50 dark:group-hover:text-primary-950",
                 )}
               />
@@ -292,7 +337,8 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
                 marginLeft: panelOpen || isMobileScrolledCompact ? 0 : 10,
               }}
               transition={NAV_CONTENT_SPRING}
-              className="hidden overflow-hidden sm:block"
+              aria-hidden
+              className="hidden overflow-hidden sm:block md:hidden lg:block"
             >
               <span
                 ref={titulo}
@@ -308,7 +354,6 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
             </motion.div>
           </Link>
 
-          {/* Desktop navigation — pinned to center column */}
           <motion.div
             layout="size"
             initial={false}
@@ -335,10 +380,10 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
                 }
                 className={cn(
                   navLinkClass,
-                  "whitespace-nowrap",
+                  "inline-flex items-center whitespace-nowrap",
                   isActive(href)
                     ? "text-primary-900 dark:text-primary-50"
-                    : "text-primary-500 hover:text-primary-800 dark:text-primary-400 dark:hover:text-primary-100",
+                    : "text-primary-800 hover:text-primary-950 dark:text-primary-200 dark:hover:text-primary-50",
                 )}
               >
                 <span className="relative z-10">{text}</span>
@@ -353,12 +398,11 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
             ))}
           </motion.div>
 
-          {/* Actions */}
           <motion.div
             layout="size"
             initial={false}
             animate={{
-              maxWidth: panelOpen ? 0 : isMobileScrolledCompact ? 36 : 420,
+              maxWidth: panelOpen ? 0 : isMobileScrolledCompact ? 44 : 420,
               opacity: panelOpen ? 0 : 1,
               marginLeft: panelOpen ? 0 : isMobileScrolledCompact ? 0 : 8,
             }}
@@ -372,37 +416,41 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
             {!isMobileScrolledCompact && (
               <div className="hidden items-center sm:flex">
                 <LanguageSwitcher />
-                {!is3D && (
-                  <>
-                    <span
-                      aria-hidden
-                      className="mx-1.5 h-3.5 w-px bg-white/30 dark:bg-white/15"
-                    />
-                    <ThemeToggle />
-                  </>
-                )}
+                <span
+                  aria-hidden
+                  className="mx-1.5 h-3.5 w-px bg-white/30 dark:bg-white/15"
+                />
+                <ThemeToggle />
               </div>
             )}
 
             {!isMobileScrolledCompact && (
-              <Link
-                href="/contact"
-                onClick={() => setIs3D(false)}
-                className="hidden rounded-full bg-accent-500/90 px-4 py-2 text-[13px] font-semibold tracking-wide text-white shadow-sm shadow-accent-500/20 backdrop-blur-sm transition-colors duration-200 hover:bg-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/50 lg:inline-flex"
+              <Button
+                asChild
+                variant="accent"
+                size="xl"
+                rounded="pill"
+                className="hidden px-4 text-[13px] font-semibold tracking-wide md:inline-flex"
               >
-                {t("contact")}
-              </Link>
+                <Link href="/contact" onClick={() => setIs3D(false)}>
+                  {t("contact")}
+                </Link>
+              </Button>
             )}
 
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="iconLg"
+              rounded="full"
               onClick={() => setIsOpen(!isOpen)}
               className={cn(
-                "inline-flex items-center justify-center rounded-full text-primary-800 transition-colors hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/40 dark:text-primary-100 dark:hover:bg-white/10",
-                isMobileScrolledCompact ? "h-8 w-8" : "h-9 w-9 md:hidden",
+                isMobileScrolledCompact
+                  ? "inline-flex"
+                  : "inline-flex md:hidden",
               )}
               aria-expanded={isOpen}
-              aria-label="Toggle menu"
+              aria-label={isOpen ? t("closeMenu") : t("openMenu")}
             >
               <AnimatePresence mode="wait" initial={false}>
                 {isOpen ? (
@@ -429,12 +477,11 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
                   </motion.span>
                 )}
               </AnimatePresence>
-            </button>
+            </Button>
           </motion.div>
         </div>
       </motion.nav>
 
-      {/* Full-screen mobile menu — separate from the pill so it doesn't morph */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -442,11 +489,14 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex h-dvh flex-col md:hidden"
+            className={cn(
+              "fixed inset-0 z-40 flex h-dvh flex-col md:hidden",
+              overDarkScene && "dark",
+            )}
           >
             <div
               aria-hidden
-              className="absolute inset-0 bg-white/25 backdrop-blur-2xl backdrop-saturate-150 dark:bg-black/60"
+              className="absolute inset-0 bg-white/80 backdrop-blur-2xl backdrop-saturate-150 dark:bg-black/80"
             />
 
             <motion.div
@@ -458,7 +508,7 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
                 ease: [0.22, 1, 0.36, 1],
                 delay: 0.05,
               }}
-              className="relative flex min-h-0 flex-1 flex-col px-6 pb-8 pt-24"
+              className="relative flex min-h-0 flex-1 flex-col px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-24"
             >
               <ul className="flex flex-1 flex-col justify-center gap-1">
                 {links.map(({ text, href, icon }, index) => (
@@ -473,35 +523,37 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
                       ease: [0.22, 1, 0.36, 1],
                     }}
                   >
-                    <Link
-                      href={href}
-                      onClick={
-                        href.startsWith("/#")
-                          ? (e) => handleSectionClick(e, href)
-                          : () => setIsOpen(false)
-                      }
-                      className={cn(
-                        "flex items-center gap-4 rounded-2xl px-3 py-4 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/40",
-                        isActive(href)
-                          ? "bg-white/25 text-accent-600 dark:bg-white/10 dark:text-accent-400"
-                          : "text-primary-800 hover:bg-white/20 dark:text-primary-100 dark:hover:bg-white/10",
-                      )}
+                    <Button
+                      asChild
+                      variant={isActive(href) ? "accent" : "outline"}
+                      size="xl"
+                      rounded="xl"
+                      className="h-auto min-h-11 w-full justify-start gap-4 px-3 py-3 text-base"
                     >
-                      <span
-                        className={cn(
-                          "flex h-10 w-10 items-center justify-center rounded-full text-base",
-                          isActive(href)
-                            ? "bg-accent-500/15 text-accent-600 dark:text-accent-400"
-                            : "bg-white/25 text-primary-700 dark:bg-white/10 dark:text-primary-200",
-                        )}
+                      <Link
+                        href={href}
+                        onClick={
+                          href.startsWith("/#")
+                            ? (e) => handleSectionClick(e, href)
+                            : () => setIsOpen(false)
+                        }
                       >
-                        {icon}
-                      </span>
-                      {text}
-                      {isActive(href) && (
-                        <span className="ml-auto h-2 w-2 rounded-full bg-accent-500" />
-                      )}
-                    </Link>
+                        <span
+                          className={cn(
+                            "flex h-11 w-11 items-center justify-center rounded-full text-base",
+                            isActive(href)
+                              ? "bg-white/20 text-white"
+                              : "bg-white/25 text-primary-700 dark:bg-white/10 dark:text-primary-200",
+                          )}
+                        >
+                          {icon}
+                        </span>
+                        {text}
+                        {isActive(href) && (
+                          <span className="ml-auto h-2 w-2 rounded-full bg-white" />
+                        )}
+                      </Link>
+                    </Button>
                   </motion.li>
                 ))}
               </ul>
@@ -519,23 +571,17 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
               >
                 <div className="flex items-center gap-1">
                   <LanguageSwitcher />
-                  {!is3D && (
-                    <>
-                      <span
-                        aria-hidden
-                        className="mx-1 h-3.5 w-px bg-white/30 dark:bg-white/15"
-                      />
-                      <ThemeToggle />
-                    </>
-                  )}
+                  <span
+                    aria-hidden
+                    className="mx-1 h-3.5 w-px bg-white/30 dark:bg-white/15"
+                  />
+                  <ThemeToggle />
                 </div>
-                <Link
-                  href="/contact"
-                  onClick={() => setIsOpen(false)}
-                  className="rounded-full bg-accent-500/90 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-accent-500/20 transition-colors hover:bg-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/50"
-                >
-                  {t("contact")}
-                </Link>
+                <Button asChild variant="accent" size="xl" rounded="pill">
+                  <Link href="/contact" onClick={() => setIsOpen(false)}>
+                    {t("contact")}
+                  </Link>
+                </Button>
               </motion.div>
             </motion.div>
           </motion.div>

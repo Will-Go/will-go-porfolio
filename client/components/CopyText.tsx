@@ -1,9 +1,11 @@
 "use client";
+
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Tooltip } from "@/components/ui/tooltip";
-import { IoCopy, IoCheckmark } from "react-icons/io5";
 import { cn } from "@/utils/cn";
+import { IoCheckmark, IoCopy } from "react-icons/io5";
 
 interface CopyTextProps {
   text: string;
@@ -13,10 +15,13 @@ interface CopyTextProps {
 
 export default function CopyText({
   text,
-  tooltipText = "Copy to clipboard",
+  tooltipText,
   className,
 }: CopyTextProps) {
+  const t = useTranslations("common");
   const [isCopied, setIsCopied] = useState(false);
+  const copyLabel = tooltipText ?? t("copy");
+  const copiedLabel = t("copied");
 
   const handleCopy = async (
     e: React.MouseEvent<HTMLButtonElement>,
@@ -31,13 +36,15 @@ export default function CopyText({
   };
 
   return (
-    <Tooltip content={isCopied ? "Copied!" : tooltipText}>
+    <Tooltip content={isCopied ? copiedLabel : copyLabel}>
       <Button
-        size="icon"
+        size="iconLg"
         variant="outline"
+        rounded="full"
+        aria-label={isCopied ? copiedLabel : copyLabel}
         onClick={handleCopy}
         className={cn(
-          "transition-colors duration-200 !p-1",
+          "transition-colors duration-200",
           isCopied
             ? "text-green-500 hover:text-green-600 dark:text-green-400 dark:hover:text-green-500"
             : "text-gray-500 dark:text-primary-400 hover:text-accent-600 dark:hover:text-accent-400",
@@ -45,9 +52,9 @@ export default function CopyText({
         )}
       >
         {isCopied ? (
-          <IoCheckmark className="h-2 w-2" />
+          <IoCheckmark className="size-4" />
         ) : (
-          <IoCopy className="h-2 w-2" />
+          <IoCopy className="size-4" />
         )}
       </Button>
     </Tooltip>

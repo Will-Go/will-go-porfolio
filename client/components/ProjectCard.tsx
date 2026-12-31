@@ -8,6 +8,7 @@ import { formatDate } from "@/utils/dateFormatter";
 import type Project from "@/interfaces/IProject";
 import { firstLetterCap } from "@/utils/firstLetterCap";
 import { useTranslations, useLocale } from "next-intl";
+import { CATEGORY_LABELS_ES } from "@/content/projectTranslations";
 import { cn } from "@/utils/cn";
 
 import {
@@ -17,6 +18,15 @@ import {
   FaCode,
   FaTags,
 } from "react-icons/fa";
+
+const MAX_TECHNOLOGIES = 6;
+
+const titleClass =
+  "line-clamp-3 text-base leading-snug font-bold tracking-tight break-words text-gray-900 dark:text-primary-100";
+const linkClass =
+  "group/link inline-flex min-h-11 items-center gap-2.5 rounded-sm transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+const groupLabelClass =
+  "flex items-center gap-1.5 text-xs font-semibold tracking-wide text-gray-700 uppercase dark:text-primary-200";
 
 export interface ProjectCardProps extends Project, MotionProps {
   index: number;
@@ -28,6 +38,7 @@ export default function ProjectCard({
   isActive = false,
   name,
   description,
+  descriptionEs,
   categories,
   technologies,
   repoUrl,
@@ -38,49 +49,25 @@ export default function ProjectCard({
   const t = useTranslations();
   const locale = useLocale();
   const projectNumber = String(index + 1).padStart(2, "0");
-
-  const titleLink = repoUrl ? (
-    <Link
-      href={repoUrl}
-      target="_blank"
-      className="group/link inline-flex items-start gap-2.5 transition-colors duration-300 hover:text-accent-300"
-    >
-      <FaGithub className="mt-1 shrink-0 text-accent-500" />
-      <span className="line-clamp-2 text-base font-bold tracking-tight text-gray-900 group-hover/link:text-accent-500 dark:text-primary-100 dark:group-hover/link:text-accent-300">
-        {name}
-      </span>
-      <FaExternalLinkAlt className="mt-1.5 shrink-0 text-xs opacity-50 transition-all duration-300 group-hover/link:translate-x-0.5 group-hover/link:opacity-100" />
-    </Link>
-  ) : url ? (
-    <Link
-      href={url}
-      target="_blank"
-      className="group/link inline-flex items-start gap-2.5 transition-colors duration-300 hover:text-accent-300"
-    >
-      <span className="line-clamp-2 text-base font-bold tracking-tight text-gray-900 group-hover/link:text-accent-500 dark:text-primary-100 dark:group-hover/link:text-accent-300">
-        {name}
-      </span>
-      <FaExternalLinkAlt className="mt-1.5 shrink-0 text-xs opacity-50 transition-all duration-300 group-hover/link:translate-x-0.5 group-hover/link:opacity-100" />
-    </Link>
-  ) : (
-    <h2 className="line-clamp-2 text-base font-bold tracking-tight text-gray-900 dark:text-primary-100">
-      {name}
-    </h2>
-  );
+  const isSpanish = locale === "es";
+  const displayDescription =
+    isSpanish && descriptionEs ? descriptionEs : description;
+  const href = repoUrl || url;
 
   return (
     <Card
       className={cn(
-        "group relative flex h-full max-h-full min-h-0 w-full flex-col overflow-hidden border transition-all duration-500",
+        "group relative flex h-full w-full flex-col overflow-hidden border p-0 transition-colors duration-500",
         isActive
-          ? "border-accent-500/50 bg-white shadow-[0_24px_60px_-20px_rgba(1,65,255,0.35)] dark:border-accent-500/40 dark:bg-primary-900/90 dark:shadow-[0_24px_60px_-20px_rgba(1,65,255,0.25)]"
-          : "border-gray-200/80 bg-white/95 hover:border-accent-500/30 dark:border-primary-700/40 dark:bg-primary-900/70",
+          ? "border-accent-500/50 bg-white shadow-[0_24px_60px_-20px_rgba(1,65,255,0.35)] dark:border-accent-500/40 dark:bg-primary-900 dark:shadow-[0_24px_60px_-20px_rgba(1,65,255,0.25)]"
+          : "cursor-pointer border-gray-200/80 bg-white/95 hover:border-accent-500/30 dark:border-primary-700/40 dark:bg-primary-900/70",
       )}
       {...motionProps}
     >
       <div
+        aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500",
+          "pointer-events-none absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-500",
           isActive && "opacity-100",
         )}
       >
@@ -88,15 +75,46 @@ export default function ProjectCard({
         <div className="absolute -bottom-8 -left-8 h-24 w-24 rounded-full bg-accent-500/10 blur-2xl" />
       </div>
 
-      <div className="relative flex h-full flex-col p-4 sm:p-5">
-        <div className="mb-3 flex items-start justify-between gap-2">
-          <div className="min-w-0 flex-1 space-y-2">{titleLink}</div>
+      <div className="relative flex flex-1 flex-col px-4 py-3 sm:px-5 sm:py-4">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="flex min-h-11 min-w-0 flex-1 items-center not-italic">
+            {href ? (
+              <Link
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={isActive ? undefined : -1}
+                className={linkClass}
+              >
+                {repoUrl && (
+                  <FaGithub
+                    aria-hidden
+                    className="shrink-0 text-accent-500 dark:text-accent-300"
+                  />
+                )}
+                <span
+                  className={cn(
+                    titleClass,
+                    "group-hover/link:text-accent-600 dark:group-hover/link:text-accent-200",
+                  )}
+                >
+                  {name}
+                </span>
+                <FaExternalLinkAlt
+                  aria-hidden
+                  className="shrink-0 text-xs opacity-60 transition-all duration-300 group-hover/link:translate-x-0.5 group-hover/link:opacity-100"
+                />
+              </Link>
+            ) : (
+              <span className={titleClass}>{name}</span>
+            )}
+          </h3>
           <span
             className={cn(
-              "shrink-0 font-mono text-xs tracking-[0.25em] transition-colors duration-300",
+              "shrink-0 font-mono text-xs tracking-[0.2em] transition-colors duration-300",
               isActive
-                ? "text-accent-500"
-                : "text-gray-300 dark:text-primary-600",
+                ? "text-accent-600 dark:text-accent-200"
+                : "text-gray-500 dark:text-primary-400",
             )}
           >
             {projectNumber}
@@ -104,8 +122,11 @@ export default function ProjectCard({
         </div>
 
         {created_at && (
-          <div className="mb-3 flex items-center gap-2 text-[11px] text-gray-500 dark:text-primary-400">
-            <FaCalendarAlt className="shrink-0 text-accent-500" />
+          <div className="mt-1 mb-2 flex items-center gap-2 text-xs text-gray-600 dark:text-primary-300">
+            <FaCalendarAlt
+              aria-hidden
+              className="shrink-0 text-accent-500 dark:text-accent-300"
+            />
             <span>
               {t("projects.projectCard.created")}{" "}
               {formatDate(created_at, locale)}
@@ -113,15 +134,29 @@ export default function ProjectCard({
           </div>
         )}
 
-        <div className="mb-4 text-xs leading-relaxed text-gray-600 dark:text-primary-300">
-          <TextDisplayer text={description} numClamp={isActive ? 3 : 2} />
+        <div data-project-description className="mb-3">
+          {displayDescription ? (
+            <TextDisplayer
+              text={displayDescription}
+              numClamp={3}
+              disabled={!isActive}
+              className="text-sm leading-5 text-gray-700 dark:text-primary-200"
+            />
+          ) : (
+            <p className="text-sm text-gray-600 dark:text-primary-300">
+              {t("projects.projectCard.noDescription")}
+            </p>
+          )}
         </div>
 
-        <div className="mt-auto space-y-3">
+        <div className="mt-auto space-y-2.5">
           {categories.length > 0 && (
-            <div className="space-y-2">
-              <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wide text-gray-700 uppercase dark:text-primary-200">
-                <FaTags className="text-accent-500" />
+            <div data-project-categories className="space-y-1.5">
+              <div className={groupLabelClass}>
+                <FaTags
+                  aria-hidden
+                  className="text-accent-500 dark:text-accent-300"
+                />
                 <span>
                   {categories.length === 1
                     ? t("projects.projectCard.category")
@@ -132,9 +167,10 @@ export default function ProjectCard({
                 {categories.map((category, i) => (
                   <span
                     key={i}
-                    className="inline-flex items-center rounded-full border border-blue-200/80 bg-blue-50/90 px-2 py-0.5 text-[10px] font-medium text-blue-700 transition-colors duration-300 dark:border-blue-700/50 dark:bg-blue-950/40 dark:text-blue-200"
+                    className="inline-flex items-center rounded-full border border-blue-200/80 bg-blue-50/90 px-2 py-0.5 text-xs font-medium text-blue-800 transition-colors duration-300 dark:border-blue-700/50 dark:bg-blue-950/40 dark:text-blue-200"
                   >
-                    {firstLetterCap(category)}
+                    {(isSpanish && CATEGORY_LABELS_ES[category]) ||
+                      firstLetterCap(category)}
                   </span>
                 ))}
               </div>
@@ -142,9 +178,12 @@ export default function ProjectCard({
           )}
 
           {technologies.length > 0 && (
-            <div className="space-y-2">
-              <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wide text-gray-700 uppercase dark:text-primary-200">
-                <FaCode className="text-accent-500" />
+            <div data-project-technologies className="space-y-1.5">
+              <div className={groupLabelClass}>
+                <FaCode
+                  aria-hidden
+                  className="text-accent-500 dark:text-accent-300"
+                />
                 <span>
                   {technologies.length === 1
                     ? t("projects.projectCard.technology")
@@ -153,18 +192,18 @@ export default function ProjectCard({
               </div>
               <div className="flex flex-wrap gap-1">
                 {technologies
-                  .slice(0, isActive ? 6 : 4)
+                  .slice(0, MAX_TECHNOLOGIES)
                   .map((technology, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center rounded-full border border-gray-200/80 bg-gray-50/90 px-2 py-0.5 text-[10px] font-medium text-gray-700 transition-colors duration-300 dark:border-primary-700/50 dark:bg-primary-950/50 dark:text-primary-200"
+                      className="inline-flex items-center rounded-full border border-gray-200/80 bg-gray-50/90 px-2 py-0.5 text-xs font-medium text-gray-700 transition-colors duration-300 dark:border-primary-700/50 dark:bg-primary-950/50 dark:text-primary-200"
                     >
                       {firstLetterCap(technology)}
                     </span>
                   ))}
-                {!isActive && technologies.length > 4 && (
-                  <span className="inline-flex items-center rounded-full px-1.5 py-0.5 text-[10px] font-medium text-gray-400 dark:text-primary-500">
-                    +{technologies.length - 4}
+                {technologies.length > MAX_TECHNOLOGIES && (
+                  <span className="inline-flex items-center px-1 py-0.5 text-xs font-medium text-gray-600 dark:text-primary-300">
+                    +{technologies.length - MAX_TECHNOLOGIES}
                   </span>
                 )}
               </div>
@@ -172,6 +211,7 @@ export default function ProjectCard({
           )}
 
           <div
+            aria-hidden
             className={cn(
               "h-0.5 w-full origin-left scale-x-0 rounded-full bg-linear-to-r from-accent-500 to-accent-600 transition-transform duration-500",
               isActive ? "scale-x-100" : "group-hover:scale-x-100",

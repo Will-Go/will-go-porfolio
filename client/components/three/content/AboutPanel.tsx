@@ -24,14 +24,14 @@ export function AboutPanel() {
         {t("about.intro")}
       </p>
       <div>
-        <p className="text-[10px] font-semibold text-accent-500 uppercase tracking-wider mb-2">
+        <p className="text-xs font-semibold text-accent-200 uppercase tracking-wider mb-2">
           {t("about.coreStack")}
         </p>
         <div className="flex flex-wrap gap-1.5">
           {CORE.map((s) => (
             <span
               key={s}
-              className="px-2 py-0.5 text-[11px] bg-accent-500/10 border border-accent-500/20 rounded-full text-accent-400"
+              className="px-2 py-0.5 text-xs bg-accent-500/10 border border-accent-500/20 rounded-full text-accent-200"
             >
               {s}
             </span>
@@ -50,7 +50,7 @@ export function AboutPanel() {
             className="text-center p-2 rounded-lg bg-white/5 border border-white/5"
           >
             <p className="text-lg font-bold text-white">{s.v}</p>
-            <p className="text-[10px] text-gray-400">{s.l}</p>
+            <p className="text-xs text-gray-400">{s.l}</p>
           </div>
         ))}
       </div>

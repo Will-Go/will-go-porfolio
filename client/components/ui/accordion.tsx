@@ -1,10 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { ChevronDownIcon } from "lucide-react";
 import { Accordion as AccordionPrimitive } from "radix-ui";
 
+import { Button } from "@/components/ui/button";
 import { cn } from "@/utils/cn";
+
+import { ChevronDownIcon } from "lucide-react";
 
 function Accordion({
   ...props
@@ -33,15 +35,23 @@ function AccordionTrigger({
   return (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
+        asChild
         data-slot="accordion-trigger"
-        className={cn(
-          "flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180",
-          className,
-        )}
         {...props}
       >
-        {children}
-        <ChevronDownIcon className="pointer-events-none size-4 shrink-0 translate-y-0.5 text-muted-foreground transition-transform duration-200" />
+        <Button
+          type="button"
+          variant="outline"
+          size="xl"
+          rounded="xl"
+          className={cn(
+            "h-auto min-h-11 w-full justify-between px-4 py-3 text-left whitespace-normal [&[data-state=open]>svg]:rotate-180",
+            className,
+          )}
+        >
+          {children}
+          <ChevronDownIcon className="pointer-events-none size-4 shrink-0 text-muted-foreground transition-transform duration-200" />
+        </Button>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

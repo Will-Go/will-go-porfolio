@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { LoremIpsum } from "lorem-ipsum";
-import Card from "@/components/Card";
+import AppPageHeader from "@/components/apps/AppPageHeader";
+import { APP_PAGE, APP_SURFACE_PAD } from "@/components/apps/appStyles";
 import CopyText from "@/components/CopyText";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
@@ -82,18 +83,11 @@ export default function LoremPage() {
   };
 
   return (
-    <main className="relative min-h-screen p-6 md:p-24 selection:text-black selection:bg-slate-300 overflow-x-hidden animate-fade-in">
+    <div className={APP_PAGE}>
       <div className="max-w-4xl mx-auto space-y-8">
         {/* Header Section */}
         <Reveal animationType="slideDown" duration={0.8} easing="backOut">
-          <div className="text-center space-y-4">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-gray-900 via-accent-500 to-gray-800 dark:from-primary-100 dark:via-accent-400 dark:to-primary-200 bg-clip-text text-transparent">
-              {t("title")}
-            </h1>
-            <p className="text-lg text-gray-600 dark:text-primary-400 max-w-2xl mx-auto">
-              {t("subtitle")}
-            </p>
-          </div>
+          <AppPageHeader title={t("title")} description={t("subtitle")} />
         </Reveal>
 
         {/* Control Panel */}
@@ -103,7 +97,7 @@ export default function LoremPage() {
           duration={0.8}
           easing="easeOut"
         >
-          <Card className="p-6 md:p-8">
+          <div className={APP_SURFACE_PAD}>
             <div className="space-y-4">
               <div className="flex flex-col  sm:flex-row gap-4 items-center sm:items-end">
                 <div className="flex-1 w-full">
@@ -138,14 +132,17 @@ export default function LoremPage() {
                   )}
                 </div>
                 <Button
+                  variant="accent"
+                  size="xl"
+                  rounded="xl"
                   onClick={handleGenerate}
-                  className="w-full h-full sm:w-auto px-8 py-3 bg-gradient-to-r from-accent-500 to-accent-600 text-white font-semibold rounded-lg hover:from-accent-600 hover:to-accent-700 transition-all duration-200 transform hover:scale-105"
+                  className="w-full sm:w-auto"
                 >
                   {t("generateButton")}
                 </Button>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-primary-800">
+              <div className="flex items-center justify-between border-t border-gray-200 pt-2 dark:border-white/10">
                 <p className="text-sm text-gray-500 dark:text-primary-400">
                   {t("currentCount")}{" "}
                   <span className="font-semibold text-accent-600 dark:text-accent-400">
@@ -155,7 +152,7 @@ export default function LoremPage() {
                 </p>
               </div>
             </div>
-          </Card>
+          </div>
         </Reveal>
 
         {/* Generated Text Display */}
@@ -165,7 +162,7 @@ export default function LoremPage() {
           duration={0.8}
           easing="easeOut"
         >
-          <Card className="p-6 md:p-8">
+          <div className={APP_SURFACE_PAD}>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-semibold text-gray-800 dark:text-primary-200">
@@ -187,7 +184,7 @@ export default function LoremPage() {
                 </div>
               </div>
 
-              <div className="min-h-[200px] p-4 bg-gray-50 dark:bg-primary-900/30 border border-gray-100 dark:border-primary-800 rounded-lg">
+              <div className="min-h-[200px] rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-black/20">
                 <p className="text-gray-700 dark:text-primary-300 leading-relaxed whitespace-pre-wrap break-words">
                   {generatedText || t("placeholderText")}
                 </p>
@@ -206,7 +203,7 @@ export default function LoremPage() {
                 </span>
               </div>
             </div>
-          </Card>
+          </div>
         </Reveal>
 
         {/* Info Section */}
@@ -216,18 +213,18 @@ export default function LoremPage() {
           duration={0.8}
           easing="backOut"
         >
-          <Card className="p-6 md:p-8 bg-white/40 dark:bg-primary-900/40 border-accent-500/10 dark:border-accent-500/20 shadow-sm">
-            <div className="text-center space-y-3">
+          <div className={APP_SURFACE_PAD}>
+            <div className="space-y-3">
               <h3 className="text-lg font-semibold text-gray-800 dark:text-primary-200">
                 {t("whatIsTitle")}
               </h3>
-              <p className="text-gray-600 dark:text-primary-400 text-sm leading-relaxed max-w-2xl mx-auto">
+              <p className="max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-primary-400">
                 {t("whatIsDescription")}
               </p>
             </div>
-          </Card>
+          </div>
         </Reveal>
       </div>
-    </main>
+    </div>
   );
 }

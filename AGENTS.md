@@ -83,6 +83,20 @@ export interface IProject {
 - Named exports for utilities and hooks
 - Props de componente: siempre `interface <Componente>Props` exportada, nunca el tipo inline en la firma de la función.
 
+### Buttons
+
+Every button-like interactive control uses the shared `Button` from `@/components/ui/button` (`client/components/ui/button.tsx`). Do not add a raw `<button>`, a one-off styled control, or a local copy of the shared 3D button styles.
+
+Use the existing axes on that component:
+
+- `variant`: `default`, `accent`, `destructive`, `outline`, `secondary`, `ghost`, `link`
+- `size`: `default`, `sm`, `lg`, `xl`, `icon`, `iconLg`
+- `rounded`: `sm`, `default`, `lg`, `xl`, `pill`, `full`
+
+If a case needs a look that none of those options cover, modify `client/components/ui/button.tsx` so the new style lives on the shared component (a new variant, size, rounded value, or shared class). Then use that option at the call site. Do not invent a local button style in a page or feature component.
+
+Use `asChild` when the control is a link or another element that must keep the shared button look. Plain text navigation links, form fields, and switches stay as those controls.
+
 ### Imports Organization
 
 Organize imports in this order:
@@ -181,6 +195,7 @@ The `@/*` alias maps to the project root (`client/`):
 ### UI Components
 
 - **shadcn/ui** pattern in `components/ui/` (button, dialog, select, etc.)
+- **Button**: all button-like click actions use `@/components/ui/button`. Missing styles are added to that shared component, not recreated at the call site
 - **Radix UI** primitives for accessible components
 - **Framer Motion** for animations
 - **Embla Carousel** for project carousels
@@ -205,15 +220,16 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 
 ## Key Files
 
-| File                          | Purpose                          |
-| ----------------------------- | -------------------------------- |
-| `middleware.ts`               | JWT protection, locale detection |
-| `context/ChatBotProvider.tsx` | Chatbot state management         |
-| `utils/cn.ts`                 | Tailwind class composition       |
-| `i18n/config.ts`              | Locale configuration             |
-| `i18n/request.ts`             | Server-side i18n                 |
-| `lib/supabase/client.ts`      | Browser Supabase client          |
-| `lib/supabase/server.ts`      | Server Supabase client           |
+| File                          | Purpose                                          |
+| ----------------------------- | ------------------------------------------------ |
+| `middleware.ts`               | JWT protection, locale detection                 |
+| `context/ChatBotProvider.tsx` | Chatbot state management                         |
+| `components/ui/button.tsx`    | Shared button; extend it for new button styles   |
+| `utils/cn.ts`                 | Tailwind class composition                       |
+| `i18n/config.ts`              | Locale configuration                             |
+| `i18n/request.ts`             | Server-side i18n                                 |
+| `lib/supabase/client.ts`      | Browser Supabase client                          |
+| `lib/supabase/server.ts`      | Server Supabase client                           |
 
 ## Important Notes
 
@@ -222,3 +238,4 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 - All UI components are localized - update both translation files
 - Protected routes require valid JWT token with `authenticated: true` payload
 - Use barrel exports (`index.ts`) where applicable for cleaner imports
+- Button-like interactive controls use the shared `Button`. If a needed style does not exist, extend `client/components/ui/button.tsx` for that context

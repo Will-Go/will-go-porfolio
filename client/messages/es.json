@@ -7,6 +7,11 @@
     "apps": "Apps",
 
     "contact": "Contacto",
+    "language": "Idioma",
+    "brandHome": "{name}, inicio",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "toggleTheme": "Cambiar tema",
     "brand": {
       "name": "Wilson Gong Wu",
       "title": "Ingeniero de Software",
@@ -27,7 +32,30 @@
     "description": "Creo experiencias digitales excepcionales a través de aplicaciones web modernas. Apasionado por el código limpio, soluciones innovadoras y convertir ideas en realidad.",
     "location": "Costa Rica",
     "viewWork": "Ver Mi Trabajo",
-    "learnMore": "Conocer Más"
+    "learnMore": "Conocer Más",
+    "view3d": "Vista 3D",
+    "switchTo3d": "Cambiar a 3D",
+    "webglUnavailable": "La vista 3D necesita aceleración gráfica, y este navegador la tiene desactivada. Se muestra la vista estándar.",
+    "webglGuide": {
+      "title": "Vista 3D no disponible",
+      "openDetails": "Vista 3D no disponible. Ver cómo activar la aceleración gráfica",
+      "copySettings": "Copiar dirección de ajustes",
+      "copied": "Dirección copiada",
+      "copyHint": "El navegador no deja abrir esa página desde aquí. El botón copia la dirección para que la pegues.",
+      "copiedHint": "Dirección copiada. Pégala en la barra de direcciones: {url}",
+      "copyFailed": "No se pudo copiar. Escribe esta dirección en la barra: {url}",
+      "noSettingsPage": "Este navegador no tiene una página de ajustes que se pueda abrir desde aquí.",
+      "reload": "Recargar",
+      "stepsLabel": "Cómo activarla",
+      "chromeStep1": "Pega {url} en la barra de direcciones y pulsa Enter.",
+      "chromeStep2": "Activa «Use graphics acceleration when available» o «Usar aceleración gráfica cuando esté disponible».",
+      "chromeStep3": "Reinicia el navegador y recarga esta página.",
+      "firefoxStep1": "Pega {url} en la barra de direcciones y pulsa Enter.",
+      "firefoxStep2": "En Rendimiento, activa la aceleración por hardware.",
+      "firefoxStep3": "Reinicia Firefox y recarga esta página.",
+      "restartStep1": "Cierra el navegador por completo y vuelve a abrirlo.",
+      "restartStep2": "Recarga esta página."
+    }
   },
   "about": {
     "title": "Acerca de Mí",
@@ -37,7 +65,7 @@
     "stats": {
       "years": "Años Exp.",
       "projects": "Proyectos",
-      "scope": "Full-Stack",
+      "scope": "Alcance",
       "education": "Ing. Software"
     }
   },
@@ -45,8 +73,16 @@
     "title": "Habilidades Técnicas",
     "subtitle": "Un conjunto completo de tecnologías y frameworks que uso para construir aplicaciones modernas y escalables",
     "technologies": "{count} + Tecnologías",
+    "technologiesLoading": "Cargando tecnologías",
+    "technologiesEmpty": "0 habilidades",
+    "technologiesFiltered": "{count, plural, one {# habilidad} other {# habilidades}}",
+    "technologiesUnavailable": "Habilidades no disponibles",
     "searchPlaceholder": "Buscar habilidades...",
+    "searchLabel": "Buscar habilidades",
     "noSkills": "No se encontraron habilidades",
+    "clearSearch": "Limpiar búsqueda",
+    "error": "No se pudieron cargar las habilidades",
+    "retry": "Reintentar",
     "seeMore": "Ver más",
     "sortOrder": "Ordenar por",
     "sortOptions": {
@@ -100,10 +136,13 @@
     "title": "Proyectos Destacados",
     "subtitle": "Explora mi trabajo más reciente y contribuciones a la comunidad de código abierto",
     "loading": "Cargando proyectos...",
-    "count": "{count} proyecto{plural} de GitHub",
+    "count": "{count} proyecto{plural}",
+    "fallbackCount": "{count} proyecto{plural} local de respaldo",
     "noProjects": "No se encontraron proyectos",
     "noProjectsSubtitle": "Los proyectos aparecerán aquí una vez que estén disponibles",
-    "error": "No se pudieron cargar los proyectos",
+    "error": "No se pudieron cargar los proyectos de GitHub",
+    "errorDetail": "Se muestra un proyecto local de respaldo. Reintenta para cargar la lista de GitHub.",
+    "retry": "Reintentar",
     "created": "Creado {date}",
     "categories": "Categoría{plural}",
     "technologies": "Tecnología{plural}",
@@ -112,14 +151,16 @@
       "category": "Categoría",
       "categories": "Categorías",
       "technology": "Tecnología",
-      "technologies": "Tecnologías"
+      "technologies": "Tecnologías",
+      "noDescription": "Sin descripción"
     },
     "carousel": {
       "label": "Carrusel de proyectos destacados",
       "previous": "Proyecto anterior",
       "next": "Proyecto siguiente",
       "goToProject": "Ir a {name}",
-      "hint": "Arrastra o usa las flechas para explorar"
+      "hint": "Arrastra o usa las flechas para explorar",
+      "position": "{current} de {total}"
     }
   },
   "contact": {
@@ -157,6 +198,7 @@
     "brand": "Wilson Gong Wu",
     "tagline": "Ingeniero de Software creando experiencias digitales",
     "madeWith": "Hecho con",
+    "and": "y",
     "poweredBy": "Potenciado por",
     "quickLinks": "Enlaces Rápidos",
     "connect": "Conectemos",
@@ -165,9 +207,16 @@
     "builtWith": "Construido con Next.js, TypeScript y Tailwind CSS"
   },
   "common": {
+    "skipToContent": "Saltar al contenido",
+    "close": "Cerrar",
+    "copy": "Copiar al portapapeles",
+    "copied": "Copiado",
+    "copyItem": "Copiar {label}",
     "seeMore": "ver más...",
     "seeLess": "ver menos...",
-    "visitCompany": "Visitar Empresa",
+    "visitCompany": "Visitar sitio de la empresa",
+    "companyWebsite": "Sitio de {name}",
+    "companyLogo": "Logo de {name}",
     "technologiesUsed": "Tecnologías Utilizadas",
     "keyAchievements": "Logros Clave",
     "programProgress": "Progreso del Programa",
@@ -181,12 +230,28 @@
   },
   "chat": {
     "title": "Chatear con Wilson",
+    "subtitle": "Pregunta por mi trabajo",
+    "online": "En línea",
+    "offline": "No disponible",
+    "openButton": "Abrir chat",
     "closeButton": "Cerrar chat",
-    "outOfService": "¡El chat está fuera de servicio!",
+    "outOfService": "El chat no está disponible ahora.",
+    "outOfServiceHint": "Igual puedes escribirme desde la página de contacto.",
+    "contactInstead": "Contactar a Wilson",
     "startChat": "¡Envía un mensaje para comenzar a chatear!",
+    "emptyTitle": "Hola, soy Wilson",
+    "emptyBody": "Pregunta por mis proyectos, stack o experiencia. Suelo responder en un momento.",
+    "promptsLabel": "Preguntas sugeridas",
+    "prompts": {
+      "work": "¿Qué has construido?",
+      "stack": "¿Cuál es tu stack?",
+      "available": "¿Estás disponible para trabajar?"
+    },
     "technicalIssue": "Lo siento, parece que hay problemas técnicos.",
     "connectionError": "Hubo un problema al conectar con el servicio de chat.",
     "connectionErrorMessage": "Lo siento, hubo un problema al conectar con el servicio de chat.",
+    "retry": "Reintentar",
+    "typing": "Wilson está escribiendo",
     "loadingMessages": {
       "typing": "Wilson está escribiendo",
       "thinking": "Wilson está pensando",
@@ -196,9 +261,36 @@
       "contemplating": "Wilson está contemplando"
     },
     "sendButton": "Enviar mensaje",
+    "pokeHead": "Toca a Wilson",
+    "asleepBubble": "Zzz...",
+    "listeningBubble": "Te escucho...",
+    "mood": {
+      "encouraging": "Listo para charlar",
+      "smile": "Encantado de ayudar",
+      "laugh": "Riendo",
+      "talking": "Hablando",
+      "listening": "Escuchando",
+      "surprised": "Sorprendido",
+      "sad": "No disponible",
+      "serious": "Escuchando con atención",
+      "worried": "Algo salió mal",
+      "skeptical": "Curioso",
+      "asleep": "Quedándose dormido",
+      "sneeze": "¡Achís!",
+      "shout": "¡Ey!",
+      "idle": "Tranquilo"
+    },
+    "poke": {
+      "surprised": "¡Uy!",
+      "laugh": "¡Jaja!",
+      "sneeze": "¡Achís!",
+      "skeptical": "¿En serio?",
+      "shout": "¡Ey!"
+    },
     "input": {
       "placeholder": "Escribe un mensaje...",
-      "secretCode": "si tienes el código secreto, haz clic aquí"
+      "label": "Mensaje del chat",
+      "secretCode": "Código secreto"
     }
   },
   "notFound": {
@@ -221,7 +313,9 @@
     "invalidCode": "Código inválido",
     "error": "Ocurrió un error. Por favor intenta de nuevo.",
     "tryThis": "prueba esto",
-    "back": "Atrás"
+    "back": "Atrás",
+    "showCode": "Mostrar código de acceso",
+    "hideCode": "Ocultar código de acceso"
   },
   "protected": {
     "congratulations": "🎉 ¡Felicitaciones!",
@@ -234,6 +328,20 @@
     "logoutExit": "Cerrar Sesión y Salir"
   },
   "threeExperience": {
+    "stations": {
+      "label": "Estaciones",
+      "visited": "{name}, visitada",
+      "welcome": "Bienvenida",
+      "about": "Acerca de mí",
+      "projects": "Proyectos",
+      "skills": "Habilidades",
+      "education": "Educación",
+      "experience": "Experiencia",
+      "next": "Siguiente",
+      "complete": "Todas las estaciones visitadas",
+      "progress": "{done} de {total}"
+    },
+    "clickKey": "Clic",
     "clickToLook": "para mirar",
     "wasdToMove": "para moverte",
     "scrollToTravel": "para viajar entre estaciones",
@@ -243,7 +351,9 @@
     "press": "Presiona",
     "releaseCursor": "para soltar el cursor y hacer clic en las computadoras",
     "welcome": {
-      "title": "Bienvenido"
+      "title": "Bienvenido",
+      "greeting": "¡{welcome}!",
+      "intro": "{role} en {location}."
     }
   },
   "appsContent": {
@@ -265,7 +375,8 @@
       "title": "Generador de códigos QR",
       "description": "Crea códigos QR con estilo para sitios web y texto, y descárgalos como PNG, JPG o SVG."
     },
-    "openTool": "Abrir Herramienta"
+    "openTool": "Abrir Herramienta",
+    "backToApps": "Todas las herramientas"
   },
   "loremTool": {
     "title": "Generador Lorem Ipsum",
@@ -301,6 +412,7 @@
     "validJson": "JSON Válido",
     "successMessage": "Tu JSON ha sido formateado y validado con éxito.",
     "inputTitle": "Entrada",
+    "inputPlaceholder": "Pega JSON aquí, por ejemplo un nombre de proyecto y un año",
     "outputTitle": "Salida",
     "characters": "{count} caracteres",
     "treeView": "Vista de Árbol",

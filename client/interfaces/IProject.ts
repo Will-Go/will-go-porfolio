@@ -107,6 +107,7 @@ export interface IncomingProject {
 export default interface Project {
   name: string;
   description: string;
+  descriptionEs?: string;
   categories: string[];
   technologies: string[];
   repoUrl?: string;

@@ -1,6 +1,3 @@
-import { RiLoaderLine } from "react-icons/ri";
-import Skeleton from "@/components/skeletons/Skeleton";
-
 export interface ChatMessageSkeletonProps {
   message?: string;
 }
@@ -10,22 +7,21 @@ const ChatMessageSkeleton = ({ message }: ChatMessageSkeletonProps) => {
     <div
       role="status"
       aria-live="polite"
-      className="flex w-full flex-col items-start gap-1.5 py-2"
+      className="mt-3 flex w-full items-end gap-2"
     >
-      <div
-        aria-hidden="true"
-        className="flex w-2/3 max-w-[280px] flex-col gap-2 rounded-2xl rounded-bl-sm border border-gray-200 bg-white/95 p-3 dark:border-primary-800/60 dark:bg-primary-900/70"
-      >
-        <Skeleton className="h-3 w-full" />
-        <Skeleton className="h-3 w-5/6" />
-        <Skeleton className="h-3 w-2/3" />
+      <div className="h-7 w-7 shrink-0" aria-hidden="true" />
+      <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-gray-200 bg-white px-3.5 py-2.5 dark:border-primary-800 dark:bg-primary-900">
+        <span className="flex items-center gap-1" aria-hidden="true">
+          <span className="h-1.5 w-1.5 rounded-full bg-gray-400 motion-safe:animate-bounce dark:bg-primary-400 [animation-delay:-0.2s]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-gray-400 motion-safe:animate-bounce dark:bg-primary-400 [animation-delay:-0.1s]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-gray-400 motion-safe:animate-bounce dark:bg-primary-400" />
+        </span>
+        {message && (
+          <span className="text-xs text-gray-600 dark:text-primary-300">
+            {message}
+          </span>
+        )}
       </div>
-      {message && (
-        <div className="flex items-center gap-2 px-1 text-xs text-primary-400">
-          <span>{message}</span>
-          <RiLoaderLine fontSize={15} className="animate-spin" />
-        </div>
-      )}
       <span className="sr-only">{message}</span>
     </div>
   );

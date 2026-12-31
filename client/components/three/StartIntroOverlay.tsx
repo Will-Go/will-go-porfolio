@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useIntroStore } from "@/stores/useIntroStore";
 
 const COLS = 24;
@@ -28,6 +29,7 @@ interface ITileCell {
 
 export default function StartIntroOverlay() {
   const setIntroComplete = useIntroStore((s) => s.setIntroComplete);
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [visible, setVisible] = useState(true);
 
   const tiles = useMemo<ITileCell[]>(() => {
@@ -56,6 +58,12 @@ export default function StartIntroOverlay() {
     STAGGER_SPREAD + DISSOLVE_DURATION + BG_FADE_DELAY + BG_FADE_DURATION;
 
   useEffect(() => {
+    if (prefersReducedMotion) {
+      setVisible(false);
+      setIntroComplete(true);
+      return;
+    }
+
     const timer = window.setTimeout(
       () => {
         setVisible(false);
@@ -65,13 +73,13 @@ export default function StartIntroOverlay() {
     );
 
     return () => window.clearTimeout(timer);
-  }, [setIntroComplete, totalDuration]);
+  }, [prefersReducedMotion, setIntroComplete, totalDuration]);
 
-  if (!visible) return null;
+  if (!visible || prefersReducedMotion) return null;
 
   return (
     <motion.div
-      className="fixed inset-0 z-100 overflow-hidden bg-black pointer-events-none"
+      className="fixed inset-0 z-100 overflow-hidden bg-black pointer-events-none motion-reduce:hidden"
       initial={{ opacity: 1 }}
       animate={{ opacity: 0 }}
       transition={{

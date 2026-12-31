@@ -1,7 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { cn } from "@/utils/cn";
 import {
   DEFAULT_UUID_FORMAT,
   isGuidStyle,
@@ -55,8 +55,11 @@ export default function FormatToggles({
         <p className="text-sm font-semibold tracking-[0.14em] uppercase text-gray-500 dark:text-primary-400">
           {labels.title}
         </p>
-        <button
+        <Button
           type="button"
+          variant={guidActive ? "accent" : "outline"}
+          size="xl"
+          rounded="pill"
           aria-pressed={guidActive}
           onClick={() =>
             onChange(
@@ -70,18 +73,10 @@ export default function FormatToggles({
                   },
             )
           }
-          className={cn(
-            "min-h-11 px-3 rounded-full text-xs font-semibold cursor-pointer touch-manipulation",
-            "transition-[transform,background-color,color,border-color] duration-150",
-            "ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] border",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500",
-            guidActive
-              ? "bg-accent-500 text-white border-accent-500"
-              : "bg-gray-100 dark:bg-primary-900 text-gray-700 dark:text-primary-300 border-gray-200 dark:border-primary-800",
-          )}
+          className="px-3 text-xs font-semibold touch-manipulation"
         >
           {labels.guidPreset}
-        </button>
+        </Button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
@@ -120,22 +115,18 @@ export default function FormatToggles({
             ).map(([id, optionLabel]) => {
               const active = separator === id;
               return (
-                <button
+                <Button
                   key={id}
                   type="button"
+                  variant={active ? "accent" : "outline"}
+                  size="xl"
+                  rounded="pill"
                   aria-pressed={active}
                   onClick={() => onSeparatorChange(id)}
-                  className={cn(
-                    "min-h-11 px-4 rounded-xl text-sm font-medium cursor-pointer touch-manipulation border",
-                    "transition-[transform,background-color,color] duration-150 active:scale-[0.97]",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500",
-                    active
-                      ? "bg-white dark:bg-primary-800 border-accent-500 text-accent-600 dark:text-accent-400"
-                      : "bg-gray-100 dark:bg-primary-900 border-gray-200 dark:border-primary-800 text-gray-700 dark:text-primary-300",
-                  )}
+                  className="touch-manipulation"
                 >
                   {optionLabel}
-                </button>
+                </Button>
               );
             })}
           </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { cn } from "@/utils/cn";
+import { Button } from "@/components/ui/button";
 
 export interface LogoChoiceProps {
   selected: boolean;
@@ -19,20 +19,17 @@ export default function LogoChoice({
   children,
 }: LogoChoiceProps) {
   return (
-    <button
+    <Button
       type="button"
+      variant={selected ? "accent" : "outline"}
+      rounded="xl"
       data-testid={testId}
       onClick={onClick}
       aria-label={label}
       aria-pressed={selected}
-      className={cn(
-        "size-16 rounded-xl border-2 flex items-center justify-center bg-gray-50 dark:bg-primary-950/40",
-        selected
-          ? "border-accent-500"
-          : "border-gray-200 dark:border-primary-700 hover:border-accent-300",
-      )}
+      className="size-16"
     >
       {children}
-    </button>
+    </Button>
   );
 }

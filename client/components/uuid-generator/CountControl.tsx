@@ -1,6 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/utils/cn";
 import { MAX_UUID_COUNT, MIN_UUID_COUNT } from "@/lib/uuid";
 
@@ -43,22 +44,18 @@ export default function CountControl({
         {labels.label}
       </label>
       <div className="flex items-center gap-2">
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="iconLg"
+          rounded="xl"
           aria-label={labels.decrease}
           disabled={disabled || numericValue <= MIN_UUID_COUNT}
           onClick={() => onStep(-1)}
-          className={cn(
-            "size-11 rounded-xl border border-gray-200 dark:border-primary-700",
-            "flex items-center justify-center cursor-pointer touch-manipulation",
-            "transition-[transform,background-color] duration-150 active:scale-[0.97]",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500",
-            "disabled:opacity-40 disabled:cursor-not-allowed",
-            "bg-gray-50 dark:bg-primary-900 text-gray-800 dark:text-primary-100",
-          )}
+          className="touch-manipulation"
         >
           <Minus className="size-4" aria-hidden="true" />
-        </button>
+        </Button>
         <input
           id="uuid-count"
           type="text"
@@ -85,22 +82,18 @@ export default function CountControl({
               : "border-gray-200 dark:border-primary-700",
           )}
         />
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="iconLg"
+          rounded="xl"
           aria-label={labels.increase}
           disabled={disabled || numericValue >= MAX_UUID_COUNT}
           onClick={() => onStep(1)}
-          className={cn(
-            "size-11 rounded-xl border border-gray-200 dark:border-primary-700",
-            "flex items-center justify-center cursor-pointer touch-manipulation",
-            "transition-[transform,background-color] duration-150 active:scale-[0.97]",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500",
-            "disabled:opacity-40 disabled:cursor-not-allowed",
-            "bg-gray-50 dark:bg-primary-900 text-gray-800 dark:text-primary-100",
-          )}
+          className="touch-manipulation"
         >
           <Plus className="size-4" aria-hidden="true" />
-        </button>
+        </Button>
       </div>
       <p
         id="uuid-count-helper"
@@ -117,23 +110,18 @@ export default function CountControl({
         {PRESETS.map((preset) => {
           const active = numericValue === preset;
           return (
-            <button
+            <Button
               key={preset}
               type="button"
+              variant={active ? "accent" : "outline"}
+              size="xl"
+              rounded="pill"
               disabled={disabled}
               onClick={() => onPreset(preset)}
-              className={cn(
-                "min-h-11 px-3 rounded-xl text-sm font-medium cursor-pointer touch-manipulation border",
-                "transition-[transform,background-color,color] duration-150 active:scale-[0.97]",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500",
-                "disabled:opacity-40 disabled:cursor-not-allowed",
-                active
-                  ? "bg-accent-500 text-white border-accent-500"
-                  : "bg-gray-100 dark:bg-primary-900 text-gray-700 dark:text-primary-300 border-gray-200 dark:border-primary-800",
-              )}
+              className="px-3 touch-manipulation"
             >
               {preset}
-            </button>
+            </Button>
           );
         })}
       </div>

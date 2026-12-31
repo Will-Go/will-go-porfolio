@@ -2,11 +2,14 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { FaMoon, FaSun } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
 
 export function ThemeToggle() {
   const { setTheme, theme } = useTheme();
+  const t = useTranslations("navigation");
   const [mounted, setMounted] = useState(false);
 
   // useEffect only runs on the client, so now we can safely show the UI
@@ -21,10 +24,14 @@ export function ThemeToggle() {
   }
 
   return (
-    <button
+    <Button
+      type="button"
+      variant="outline"
+      size="iconLg"
+      rounded="xl"
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="relative p-2.5 rounded-xl text-primary-300 hover:text-accent-400 hover:bg-accent-500/10 transition-all duration-300 border border-transparent hover:border-accent-500/20"
-      aria-label="Toggle theme"
+      className="relative text-primary-800 dark:text-primary-200"
+      aria-label={t("toggleTheme")}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
@@ -41,6 +48,6 @@ export function ThemeToggle() {
           )}
         </motion.div>
       </AnimatePresence>
-    </button>
+    </Button>
   );
 }

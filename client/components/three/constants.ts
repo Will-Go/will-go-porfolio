@@ -83,3 +83,6 @@ export function getStationBoxColliders(): IStationBoxCollider[] {
 // Welcome zone — anchored to the welcome station so the floating-head bubble
 // still triggers when the player approaches the start of the path.
 export const WELCOME_ZONE = { x: 0, z: 16, r: 5 };
+
+/** Panels built from the 2D components, which follow the site theme. */
+export const THEMED_PANELS = new Set(["projects", "skills", "experience"]);

@@ -1,7 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import Card from "@/components/Card";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import AppPageHeader from "@/components/apps/AppPageHeader";
+import {
+  APP_PAGE,
+  APP_SURFACE,
+  APP_SURFACE_PAD,
+} from "@/components/apps/appStyles";
 import CopyText from "@/components/CopyText";
 import Reveal from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
@@ -15,8 +21,8 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/utils/cn";
-import { useTranslations } from "next-intl";
 
 const lineNumberClass =
   "pr-4 border-r border-neutral-200 dark:border-neutral-800 select-none text-neutral-500 dark:text-neutral-400 tabular-nums";
@@ -67,9 +73,11 @@ function lineCount(value: unknown): number {
 
 function primitiveToken(value: unknown): ValueToken {
   if (value === null) return { text: "null", tone: "null" };
-  if (typeof value === "string") return { text: JSON.stringify(value), tone: "string" };
+  if (typeof value === "string")
+    return { text: JSON.stringify(value), tone: "string" };
   if (typeof value === "number") return { text: String(value), tone: "number" };
-  if (typeof value === "boolean") return { text: String(value), tone: "boolean" };
+  if (typeof value === "boolean")
+    return { text: String(value), tone: "boolean" };
   return { text: String(value), tone: "plain" };
 }
 
@@ -90,7 +98,10 @@ function branchEntries(value: object, path: string) {
 
 // Line numbers belong to the fully expanded document. A collapsed branch is one
 // `{ ... }` row on its opening line; the lines inside it disappear from the gutter.
-function buildJsonRows(value: unknown, collapsed: ReadonlySet<string>): JsonRow[] {
+function buildJsonRows(
+  value: unknown,
+  collapsed: ReadonlySet<string>,
+): JsonRow[] {
   const rows: JsonRow[] = [];
   const cursor = { n: 0 };
 
@@ -167,7 +178,13 @@ function buildJsonRows(value: unknown, collapsed: ReadonlySet<string>): JsonRow[
     });
 
     entries.forEach((entry, index) => {
-      emit(entry.child, entry.path, depth + 1, entry.key, index < entries.length - 1);
+      emit(
+        entry.child,
+        entry.path,
+        depth + 1,
+        entry.key,
+        index < entries.length - 1,
+      );
     });
     cursor.n += 1;
     rows.push({
@@ -250,7 +267,11 @@ function JsonCodeLine({ row, onToggle }: JsonCodeLineProps) {
         </>
       )}
       {row.value && (
-        <span className={tokenClass[row.value.tone === "plain" ? "key" : row.value.tone]}>
+        <span
+          className={
+            tokenClass[row.value.tone === "plain" ? "key" : row.value.tone]
+          }
+        >
           {row.value.text}
         </span>
       )}
@@ -283,15 +304,21 @@ function JsonCodeLine({ row, onToggle }: JsonCodeLineProps) {
   }
 
   return (
-    <button
+    <Button
       type="button"
-      className={cn(className, tokenClass.punct, "cursor-pointer")}
+      variant="ghost"
+      rounded="sm"
+      className={cn(
+        className,
+        tokenClass.punct,
+        "h-6 justify-start rounded-none border-0 px-0 shadow-none hover:translate-y-0 active:translate-y-0",
+      )}
       style={{ paddingLeft: row.depth * 16 }}
       aria-expanded={row.expanded}
       onClick={() => onToggle(row.togglePath as string)}
     >
       {content}
-    </button>
+    </Button>
   );
 }
 
@@ -305,6 +332,16 @@ export default function JsonFormatterPage() {
   const [collapsedPaths, setCollapsedPaths] = useState<Set<string>>(
     () => new Set(),
   );
+  const outputRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    if (!formatted || window.innerWidth >= 1024) return;
+    outputRef.current?.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  }, [formatted, prefersReducedMotion]);
 
   const acceptParsed = (parsed: object) => {
     setCollapsedPaths(new Set());
@@ -343,7 +380,7 @@ export default function JsonFormatterPage() {
       setInput(JSON.stringify(parsed));
       acceptParsed(parsed);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Invalid JSON");
+      setError(e instanceof Error ? e.message : t("invalidJson"));
     }
   };
 
@@ -353,7 +390,7 @@ export default function JsonFormatterPage() {
       setInput(JSON.stringify(parsed, null, indent));
       acceptParsed(parsed);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Invalid JSON");
+      setError(e instanceof Error ? e.message : t("invalidJson"));
     }
   };
 
@@ -365,32 +402,46 @@ export default function JsonFormatterPage() {
   };
 
   return (
-    <main className="relative min-h-screen p-6 md:p-12 lg:p-24 selection:text-black selection:bg-slate-300 overflow-x-hidden animate-fade-in">
+    <div className={APP_PAGE}>
       <Reveal>
         <div className="max-w-7xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-center bg-gradient-to-r from-gray-900 via-accent-500 to-gray-800 dark:from-primary-100 dark:via-accent-400 dark:to-primary-200 bg-clip-text text-transparent">
-            {t("title")}
-          </h1>
-          <p className="text-center text-gray-600 dark:text-primary-400 mb-8">
-            {t("subtitle")}
-          </p>
+          <div className="mb-8">
+            <AppPageHeader title={t("title")} description={t("subtitle")} />
+          </div>
 
           {/* Controls */}
-          <Card className="mb-6 p-4">
+          <div className={cn(APP_SURFACE_PAD, "mb-6")}>
             <div className="flex flex-wrap gap-3 items-center justify-center">
               <Button
+                variant="accent"
+                size="xl"
+                rounded="xl"
                 onClick={handleFormat}
-                className="bg-accent-600 hover:bg-accent-700 text-white"
               >
                 {t("formatButton")}
               </Button>
-              <Button onClick={handleBeautify} variant="outline">
+              <Button
+                onClick={handleBeautify}
+                variant="outline"
+                size="xl"
+                rounded="xl"
+              >
                 {t("beautifyButton")}
               </Button>
-              <Button onClick={handleMinify} variant="outline">
+              <Button
+                onClick={handleMinify}
+                variant="outline"
+                size="xl"
+                rounded="xl"
+              >
                 {t("minifyButton")}
               </Button>
-              <Button onClick={handleClear} variant="outline">
+              <Button
+                onClick={handleClear}
+                variant="outline"
+                size="xl"
+                rounded="xl"
+              >
                 {t("clearButton")}
               </Button>
               <div className="flex items-center gap-2">
@@ -401,7 +452,7 @@ export default function JsonFormatterPage() {
                   value={indent.toString()}
                   onValueChange={(value) => setIndent(Number(value))}
                 >
-                  <SelectTrigger className="w-[130px]">
+                  <SelectTrigger className="min-h-11 w-[130px]">
                     <SelectValue placeholder={t("indentPlaceholder")} />
                   </SelectTrigger>
                   <SelectContent>
@@ -418,14 +469,14 @@ export default function JsonFormatterPage() {
                 </Select>
               </div>
             </div>
-          </Card>
+          </div>
 
           {/* Error Display */}
           {error && (
             <Reveal>
               <Alert variant="destructive" className="mb-6">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Invalid JSON</AlertTitle>
+                <AlertTitle>{t("invalidJson")}</AlertTitle>
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             </Reveal>
@@ -446,8 +497,13 @@ export default function JsonFormatterPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Input Panel */}
             <Reveal>
-              <Card className="flex flex-col h-[600px]">
-                <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-primary-800">
+              <div
+                className={cn(
+                  APP_SURFACE,
+                  "flex h-[min(42vh,22rem)] flex-col lg:h-[600px]",
+                )}
+              >
+                <div className="flex items-center justify-between border-b border-gray-200 p-4 dark:border-white/10">
                   <h2 className="text-xl font-semibold text-gray-800 dark:text-primary-100">
                     {t("inputTitle")}
                   </h2>
@@ -458,7 +514,7 @@ export default function JsonFormatterPage() {
                 <textarea
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder='Paste your JSON here... e.g., {"name": "John", "age": 30}'
+                  placeholder={t("inputPlaceholder")}
                   className={cn(
                     "flex-1 p-4 bg-neutral-50 dark:bg-primary-950 text-neutral-950 dark:text-neutral-50",
                     "font-mono text-sm resize-none",
@@ -466,27 +522,38 @@ export default function JsonFormatterPage() {
                     "placeholder:text-neutral-500 dark:placeholder:text-neutral-400",
                   )}
                 />
-              </Card>
+              </div>
             </Reveal>
 
             {/* Output Panel */}
             <Reveal delay={0.2}>
-              <Card className="flex flex-col h-[600px]">
-                <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-primary-800">
+              <div
+                ref={outputRef}
+                className={cn(
+                  APP_SURFACE,
+                  "flex h-[min(42vh,22rem)] scroll-mt-24 flex-col lg:h-[600px]",
+                )}
+              >
+                <div className="flex items-center justify-between border-b border-gray-200 p-4 dark:border-white/10">
                   <h2 className="text-xl font-semibold text-gray-800 dark:text-primary-100">
                     {t("outputTitle")}
                   </h2>
                   <div className="flex items-center gap-3">
                     {formatted && (
-                      <div className="flex items-center gap-2">
+                      <label className="flex min-h-11 cursor-pointer items-center gap-2">
                         <span className="text-sm text-gray-600 dark:text-primary-400">
                           {showTreeView ? t("treeView") : t("textView")}
                         </span>
-                        <Switch
-                          checked={showTreeView}
-                          onCheckedChange={setShowTreeView}
-                        />
-                      </div>
+                        <span className="flex min-h-11 min-w-11 items-center justify-center">
+                          <Switch
+                            checked={showTreeView}
+                            onCheckedChange={setShowTreeView}
+                            aria-label={
+                              showTreeView ? t("treeView") : t("textView")
+                            }
+                          />
+                        </span>
+                      </label>
                     )}
                     {formatted && (
                       <CopyText
@@ -542,13 +609,13 @@ export default function JsonFormatterPage() {
                     </div>
                   )}
                 </div>
-              </Card>
+              </div>
             </Reveal>
           </div>
 
           {/* Info Section */}
           <Reveal delay={0.4}>
-            <Card className="mt-6 p-6">
+            <div className={cn(APP_SURFACE_PAD, "mt-6")}>
               <h3 className="text-lg font-semibold mb-3 text-gray-800 dark:text-primary-200">
                 {t("featuresTitle")}
               </h3>
@@ -578,10 +645,10 @@ export default function JsonFormatterPage() {
                   {t("features.stats")}
                 </li>
               </ul>
-            </Card>
+            </div>
           </Reveal>
         </div>
       </Reveal>
-    </main>
+    </div>
   );
 }

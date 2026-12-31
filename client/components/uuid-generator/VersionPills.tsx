@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { Button } from "@/components/ui/button";
 import { UUID_VERSIONS, type UuidVersionId } from "@/lib/uuid";
 import { cn } from "@/utils/cn";
 
@@ -34,12 +35,15 @@ export default function VersionPills({
       {UUID_VERSIONS.map((item, index) => {
         const active = item.id === value;
         return (
-          <button
+          <Button
             key={item.id}
             ref={(node) => {
               buttonRefs.current[index] = node;
             }}
             type="button"
+            variant={active ? "accent" : "outline"}
+            size="xl"
+            rounded="pill"
             role="radio"
             aria-checked={active}
             tabIndex={active ? 0 : -1}
@@ -56,18 +60,11 @@ export default function VersionPills({
               }
             }}
             className={cn(
-              "snap-start shrink-0 min-h-11 px-4 rounded-full text-sm font-semibold",
-              "cursor-pointer touch-manipulation border",
-              "transition-[transform,background-color,color,border-color] duration-150",
-              "ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500",
-              active
-                ? "bg-accent-500 text-white border-accent-500 shadow-sm"
-                : "bg-gray-100 dark:bg-primary-900 text-gray-700 dark:text-primary-300 border-gray-200 dark:border-primary-800 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-gray-200 dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary-800",
+              "snap-start shrink-0 touch-manipulation font-semibold",
             )}
           >
             {getName(item.id)}
-          </button>
+          </Button>
         );
       })}
     </div>

@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, Download, RefreshCw } from "lucide-react";
+import { Download, RefreshCw } from "lucide-react";
+import AppPageHeader from "@/components/apps/AppPageHeader";
+import { APP_PAGE, APP_SURFACE_PAD } from "@/components/apps/appStyles";
 import Reveal from "@/components/Reveal";
 import Skeleton from "@/components/skeletons/Skeleton";
 import { Button } from "@/components/ui/button";
@@ -191,29 +192,16 @@ export default function UuidGenerator() {
   }
 
   return (
-    <main className="relative min-h-dvh p-6 md:p-24 selection:text-black selection:bg-slate-300 overflow-x-hidden animate-fade-in">
+    <div className={APP_PAGE}>
       <div aria-live="polite" className="sr-only">
         {status}
       </div>
       <div className="max-w-4xl mx-auto space-y-8">
         <Reveal animationType="slideDown" duration={0.6} easing="easeOut">
-          <div className="space-y-4">
-            <Link
-              href="/apps"
-              className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-gray-600 dark:text-primary-400 [@media(hover:hover)_and_(pointer:fine)]:hover:text-accent-500 transition-colors duration-150"
-            >
-              <ArrowLeft className="size-4" aria-hidden="true" />
-              {t("backToApps")}
-            </Link>
-            <div className="text-center space-y-3">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-gray-900 via-accent-500 to-gray-800 dark:from-primary-100 dark:via-accent-400 dark:to-primary-200 bg-clip-text text-transparent">
-                {t("title")}
-              </h1>
-              <p className="text-lg text-gray-600 dark:text-primary-400 max-w-2xl mx-auto">
-                {t(`hints.${version}`)}
-              </p>
-            </div>
-          </div>
+          <AppPageHeader
+            title={t("title")}
+            description={t(`hints.${version}`)}
+          />
         </Reveal>
 
         <Reveal animationType="fadeUp" delay={0.08} duration={0.5}>
@@ -226,25 +214,20 @@ export default function UuidGenerator() {
         </Reveal>
 
         <Reveal animationType="fadeUp" delay={0.12} duration={0.5}>
-          <section className="rounded-2xl border border-gray-200 dark:border-primary-800 bg-white dark:bg-primary-900/60 p-5 md:p-8 shadow-sm space-y-5">
+          <section className={cn(APP_SURFACE_PAD, "space-y-5")}>
             <p className="text-center text-sm font-medium text-gray-500 dark:text-primary-400">
               {t("yourUuid", { label: t(`versionNames.${version}`) })}
             </p>
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="xl"
+              rounded="xl"
               data-testid="uuid-hero"
               onClick={() => void copyHero()}
               disabled={!primaryFormatted}
               aria-label={heroCopied ? t("copied") : t("clickToCopy")}
-              className={cn(
-                "w-full min-h-[5.5rem] rounded-2xl px-4 py-6 text-center cursor-pointer touch-manipulation",
-                "bg-gray-50 dark:bg-primary-950/50 border border-gray-200 dark:border-primary-800",
-                "transition-[transform,border-color,background-color] duration-150",
-                "ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.99]",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500",
-                "disabled:cursor-default",
-                "[@media(hover:hover)_and_(pointer:fine)]:hover:border-accent-500/50",
-              )}
+              className="h-auto min-h-[5.5rem] w-full flex-col whitespace-normal px-4 py-6 text-center touch-manipulation"
             >
               {primaryFormatted ? (
                 <motion.span
@@ -273,7 +256,7 @@ export default function UuidGenerator() {
               <span className="mt-3 block text-sm text-gray-500 dark:text-primary-500">
                 {heroCopied ? t("copied") : t("clickToCopy")}
               </span>
-            </button>
+            </Button>
 
             <div className="flex flex-wrap items-center justify-center gap-2">
               <CopyAction
@@ -285,18 +268,14 @@ export default function UuidGenerator() {
               <Button
                 type="button"
                 variant="outline"
+                size="xl"
+                rounded="xl"
                 onClick={handleGenerate}
                 disabled={isConstantVersion(version)}
                 title={
                   isConstantVersion(version) ? t("constantHint") : undefined
                 }
-                className={cn(
-                  "h-11 rounded-xl px-4 cursor-pointer touch-manipulation",
-                  "border border-gray-200 dark:border-primary-700",
-                  "bg-white dark:bg-primary-900 text-gray-800 dark:text-primary-100",
-                  "transition-[transform,background-color] duration-150 active:scale-[0.97]",
-                  "disabled:opacity-40 disabled:cursor-not-allowed",
-                )}
+                className="touch-manipulation"
               >
                 <RefreshCw className="size-4" aria-hidden="true" />
                 {t("generate")}
@@ -304,14 +283,11 @@ export default function UuidGenerator() {
               <Button
                 type="button"
                 variant="outline"
+                size="xl"
+                rounded="xl"
                 onClick={downloadTxt}
                 disabled={formatted.length === 0}
-                className={cn(
-                  "h-11 rounded-xl px-4 cursor-pointer touch-manipulation",
-                  "border border-gray-200 dark:border-primary-700",
-                  "bg-white dark:bg-primary-900 text-gray-800 dark:text-primary-100",
-                  "transition-[transform,background-color] duration-150 active:scale-[0.97]",
-                )}
+                className="touch-manipulation"
               >
                 <Download className="size-4" aria-hidden="true" />
                 {t("download")}
@@ -334,7 +310,7 @@ export default function UuidGenerator() {
 
         {isNameBasedVersion(version) && (
           <Reveal animationType="fadeUp" duration={0.45}>
-            <section className="rounded-2xl border border-gray-200 dark:border-primary-800 bg-white dark:bg-primary-900/60 p-5 md:p-8 shadow-sm">
+            <section className={APP_SURFACE_PAD}>
               <NameBasedFields
                 namespacePreset={namespacePreset}
                 onNamespacePresetChange={setNamespacePreset}
@@ -367,7 +343,7 @@ export default function UuidGenerator() {
         )}
 
         <Reveal animationType="fadeUp" delay={0.16} duration={0.5}>
-          <section className="rounded-2xl border border-gray-200 dark:border-primary-800 bg-white dark:bg-primary-900/60 p-5 md:p-8 shadow-sm space-y-8">
+          <section className={cn(APP_SURFACE_PAD, "space-y-8")}>
             <FormatToggles
               value={format}
               onChange={setFormat}
@@ -413,7 +389,7 @@ export default function UuidGenerator() {
 
         {formatted.length > 1 && (
           <Reveal animationType="fadeUp" duration={0.45}>
-            <section className="rounded-2xl border border-gray-200 dark:border-primary-800 bg-white dark:bg-primary-900/60 p-5 md:p-8 shadow-sm space-y-4">
+            <section className={cn(APP_SURFACE_PAD, "space-y-4")}>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-semibold text-gray-800 dark:text-primary-100">
                   {t("bulk.title")}
@@ -441,7 +417,7 @@ export default function UuidGenerator() {
         )}
 
         <Reveal animationType="fadeUp" delay={0.2} duration={0.5}>
-          <section className="rounded-2xl border border-gray-200 dark:border-primary-800 bg-white dark:bg-primary-900/60 p-5 md:p-8 shadow-sm">
+          <section className={APP_SURFACE_PAD}>
             <UuidInspector
               decoded={inspectorSource}
               pasteValue={decodeInput}
@@ -480,7 +456,7 @@ export default function UuidGenerator() {
           duration={0.5}
           easing="easeOut"
         >
-          <section className="rounded-2xl border border-accent-500/15 dark:border-accent-500/20 bg-white/40 dark:bg-primary-900/40 p-6 md:p-8 space-y-4">
+          <section className={cn(APP_SURFACE_PAD, "space-y-4")}>
             <h2 className="text-lg font-semibold text-gray-800 dark:text-primary-200">
               {t("about.title", { label: t(`versionNames.${version}`) })}
             </h2>
@@ -511,6 +487,6 @@ export default function UuidGenerator() {
           </section>
         </Reveal>
       </div>
-    </main>
+    </div>
   );
 }

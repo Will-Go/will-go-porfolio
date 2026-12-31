@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import ColorField from "@/components/qr-generator/ColorField";
 import ShapeThumb from "@/components/qr-generator/ShapeThumb";
-import { cn } from "@/utils/cn";
+import { Button } from "@/components/ui/button";
 import { contrastRatio, QR_SHAPE_PRESETS } from "@/lib/qr/styling";
 import { useQrGeneratorStore } from "@/stores/useQrGeneratorStore";
 
@@ -25,22 +25,19 @@ export default function StyleTabContent() {
     <div className="space-y-5">
       <div className="flex flex-wrap gap-3">
         {QR_SHAPE_PRESETS.map((preset) => (
-          <button
+          <Button
             key={preset.id}
             type="button"
+            variant={shapeId === preset.id ? "accent" : "outline"}
+            rounded="xl"
             data-testid={`qr-shape-${preset.id}`}
             aria-label={t(`shapes.${preset.id}`)}
             aria-pressed={shapeId === preset.id}
             onClick={() => setShapeId(preset.id)}
-            className={cn(
-              "size-16 rounded-xl border-2 p-1.5 bg-white",
-              shapeId === preset.id
-                ? "border-accent-500"
-                : "border-sky-100 dark:border-slate-600 hover:border-accent-300",
-            )}
+            className="size-16 p-1.5"
           >
             <ShapeThumb preset={preset} color={fgColor} />
-          </button>
+          </Button>
         ))}
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

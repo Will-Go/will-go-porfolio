@@ -10,10 +10,18 @@ export function WelcomePanel() {
     <PanelHeadAnchor zone="welcome">
       <div className="text-left space-y-2">
         <p className="text-sm text-gray-100 leading-relaxed">
-          <span className="text-accent-400">{t("home.welcome")}!</span>{" "}
-          {t("home.name")}. {t("home.title")} based in {t("home.location")}.
+          <span className="text-accent-200">
+            {t("threeExperience.welcome.greeting", {
+              welcome: t("home.welcome"),
+            })}
+          </span>{" "}
+          {t("home.name")}.{" "}
+          {t("threeExperience.welcome.intro", {
+            role: t("home.title"),
+            location: t("home.location"),
+          })}
         </p>
-        <p className="text-xs text-gray-400 leading-relaxed">
+        <p className="welcome-detail text-xs text-gray-300 leading-relaxed">
           {t("home.description", { location: t("home.location") })}
         </p>
       </div>

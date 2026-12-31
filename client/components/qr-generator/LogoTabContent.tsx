@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import LogoChoice from "@/components/qr-generator/LogoChoice";
 import { useQrGeneratorStore } from "@/stores/useQrGeneratorStore";
+import { Button } from "@/components/ui/button";
 import { FaBan, FaUpload } from "react-icons/fa";
 
 export default function LogoTabContent() {
@@ -83,15 +84,17 @@ export default function LogoTabContent() {
           className="sr-only"
           onChange={handleLogoUpload}
         />
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="xl"
+          rounded="pill"
           data-testid="qr-logo-upload"
           onClick={() => fileRef.current?.click()}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-accent-600 dark:text-accent-400 hover:underline"
         >
           <FaUpload />
           {t("uploadLogo")}
-        </button>
+        </Button>
         <p className="mt-2 text-sm text-gray-500 dark:text-primary-500">
           {t("uploadHint")}
         </p>

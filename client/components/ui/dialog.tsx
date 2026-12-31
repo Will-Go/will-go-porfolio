@@ -3,6 +3,7 @@
 import * as React from "react";
 import { XIcon } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/utils/cn";
 import { Button } from "@/components/ui/button";
@@ -37,6 +38,7 @@ function DialogOverlay({
 }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
   return (
     <DialogPrimitive.Overlay
+      data-lenis-prevent
       data-slot="dialog-overlay"
       className={cn(
         "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/50",
@@ -67,6 +69,7 @@ function DialogContent({
     | "6xl"
     | "full";
 }) {
+  const t = useTranslations("common");
   const sizeClasses = {
     sm: "sm:max-w-sm",
     default: "sm:max-w-lg",
@@ -84,6 +87,7 @@ function DialogContent({
     <DialogPortal data-slot="dialog-portal">
       <DialogOverlay />
       <DialogPrimitive.Content
+        data-lenis-prevent
         data-slot="dialog-content"
         className={cn(
           "bg-background data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 flex flex-col w-full translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border border-primary-500 dark:border-primary-800 p-6 shadow-lg duration-200 outline-none max-h-[90vh]",
@@ -94,12 +98,18 @@ function DialogContent({
       >
         {children}
         {showCloseButton && (
-          <DialogPrimitive.Close
-            data-slot="dialog-close"
-            className=" cursor-pointer data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
-          >
-            <XIcon />
-            <span className="sr-only">Close</span>
+          <DialogPrimitive.Close asChild>
+            <Button
+              type="button"
+              variant="outline"
+              size="iconLg"
+              rounded="full"
+              data-slot="dialog-close"
+              className="absolute top-1 right-1"
+            >
+              <XIcon />
+              <span className="sr-only">{t("close")}</span>
+            </Button>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>
@@ -125,6 +135,8 @@ function DialogFooter({
 }: React.ComponentProps<"div"> & {
   showCloseButton?: boolean;
 }) {
+  const t = useTranslations("common");
+
   return (
     <div
       data-slot="dialog-footer"
@@ -137,7 +149,9 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close asChild>
-          <Button variant="outline">Close</Button>
+          <Button variant="outline" size="xl" rounded="xl">
+            {t("close")}
+          </Button>
         </DialogPrimitive.Close>
       )}
     </div>

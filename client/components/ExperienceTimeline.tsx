@@ -64,6 +64,7 @@ export default function ExperienceTimeline({
       <div ref={timelineRef} className="relative pb-8">
         <div className="absolute top-0 bottom-0 left-1/2 hidden w-0.5 -translate-x-1/2 bg-gray-200 md:block dark:bg-primary-800" />
         <motion.div
+          data-motion-reveal
           className="absolute top-0 left-1/2 hidden h-full w-0.5 origin-top -translate-x-1/2 bg-linear-to-b from-accent-500 via-accent-600 to-accent-400 md:block"
           style={{ scaleY: lineScaleY, opacity: lineOpacity }}
         />
@@ -122,8 +123,6 @@ function TimelineItem({
   cardScrollStart,
 }: ITimelineItemProps) {
   const isLeft = index % 2 === 0;
-  const animStart = cardScrollStart - 0.04;
-  const animEnd = cardScrollStart + 0.12;
 
   const dotScale = useTransform(
     scrollYProgress,
@@ -136,49 +135,25 @@ function TimelineItem({
     [0, 1],
   );
 
-  const cardX = useTransform(
-    scrollYProgress,
-    [animStart, animEnd],
-    [isLeft ? -160 : 160, 0],
-  );
-  const cardOpacity = useTransform(
-    scrollYProgress,
-    [animStart, animEnd],
-    [0.25, 1],
-  );
-  const cardRotate = useTransform(
-    scrollYProgress,
-    [animStart, animEnd],
-    [isLeft ? -4 : 4, 0],
-  );
-
   return (
     <div className="relative">
       <motion.div
+        data-motion-reveal
         className="absolute top-8 left-1/2 z-20 hidden h-5 w-5 -translate-x-1/2 rounded-full border-4 border-gray-50 bg-accent-400 shadow-lg shadow-accent-500/30 md:block dark:border-primary-950"
-        style={{
-          scale: dotScale,
-          opacity: dotOpacity,
-        }}
+        style={{ scale: dotScale, opacity: dotOpacity }}
       />
 
       <div className="md:grid md:grid-cols-2 md:items-center md:gap-8">
         {isLeft ? (
-          <motion.div
-            className="md:pr-4"
-            style={{ x: cardX, opacity: cardOpacity, rotate: cardRotate }}
-          >
+          <div className="md:pr-4">
             <ExperienceCard index={index} {...experience} isLeft={true} />
-          </motion.div>
+          </div>
         ) : (
           <>
             <div />
-            <motion.div
-              className="md:pl-4"
-              style={{ x: cardX, opacity: cardOpacity, rotate: cardRotate }}
-            >
+            <div className="md:pl-4">
               <ExperienceCard index={index} {...experience} isLeft={false} />
-            </motion.div>
+            </div>
           </>
         )}
       </div>

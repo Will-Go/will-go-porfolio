@@ -8,7 +8,7 @@ html {
   font-family: var(--font-inter), sans-serif;
 }
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: var(--font-inter), sans-serif;
@@ -102,12 +102,6 @@ html {
   width: min(52vw, 440px);
   height: min(52vw, 800px);
   transform-origin: center center;
-}
-
-.hero-morph-orb--static {
-  right: -4%;
-  left: auto;
-  transform: translateY(-50%);
 }
 
 .hero-morph-orb__glow {
@@ -249,14 +243,38 @@ html {
     @apply text-lg font-bold font-display;
   }
   h3 {
-    @apply text-lg font-bold font-display text-zinc-400 italic;
+    @apply text-lg font-bold font-display text-zinc-700 italic dark:text-zinc-400;
   }
 
   hr {
     @apply h-[1.5px] my-16 border-t-0  bg-linear-to-r from-transparent via-zinc-300 to-transparent;
   }
   p {
-    @apply text-zinc-400 text-sm;
+    @apply text-sm text-zinc-700 dark:text-zinc-400;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0141ff;
+    outline-offset: 3px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #99adff;
+  }
+
+  #main-content:focus {
+    outline: none;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -6rem;
+    z-index: 100;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
   }
 }
 
@@ -268,6 +286,7 @@ html {
 }
 
 :root {
+  --focus: #0141ff;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -303,6 +322,7 @@ html {
 }
 
 .dark {
+  --focus: #99adff;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -337,6 +357,7 @@ html {
 }
 
 @theme inline {
+  --color-focus: var(--focus);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -455,5 +476,29 @@ html {
   }
   to {
     opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-in,
+  .hero-morph-orb__glow {
+    animation: none;
+  }
+
+  /* Overrides the inline styles Framer Motion writes, before hydration. */
+  [data-motion-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .hero-morph-orb {
+    right: -4%;
+    left: auto;
+    transform: translateY(-50%) !important;
   }
 }

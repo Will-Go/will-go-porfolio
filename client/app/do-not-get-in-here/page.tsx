@@ -3,6 +3,7 @@ import React from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import { FaSignOutAlt, FaCrown, FaLinkedin } from "react-icons/fa";
 import axios from "axios";
 
@@ -69,31 +70,27 @@ export default function ProtectedPage() {
               <p className="text-primary-400 text-sm sm:text-base mb-6">
                 {t("connectDescription")}
               </p>
-              <motion.a
-                href="https://www.linkedin.com/in/wilsongw60/"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-500/80 to-blue-600/80 text-white font-semibold rounded-xl hover:from-blue-600/80 hover:to-blue-700/80 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-primary-900 transition-all duration-200"
-              >
-                <FaLinkedin className="text-xl" />
-                {t("connectLinkedIn")}
-              </motion.a>
+              <Button asChild variant="accent" size="xl" rounded="xl">
+                <motion.a
+                  href="https://www.linkedin.com/in/wilsongw60/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaLinkedin className="text-xl" />
+                  {t("connectLinkedIn")}
+                </motion.a>
+              </Button>
             </div>
           </motion.div>
 
           {/* Actions */}
           <div className="flex justify-end mt-6 sm:mt-8">
-            <motion.button
-              onClick={handleLogout}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 bg-gradient-to-r from-red-500/80 to-red-600/80 text-white font-semibold rounded-lg sm:rounded-xl hover:from-red-600/80 hover:to-red-700/80 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-primary-900 transition-all duration-200 text-sm sm:text-base"
-            >
-              <FaSignOutAlt className="text-sm sm:text-base" />
-              {t("logoutExit")}
-            </motion.button>
+            <Button asChild variant="destructive" size="xl" rounded="xl">
+              <motion.button type="button" onClick={handleLogout}>
+                <FaSignOutAlt className="text-sm sm:text-base" />
+                {t("logoutExit")}
+              </motion.button>
+            </Button>
           </div>
         </div>
       </motion.div>

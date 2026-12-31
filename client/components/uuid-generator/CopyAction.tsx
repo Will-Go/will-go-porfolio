@@ -38,19 +38,19 @@ export default function CopyAction({
   return (
     <Button
       type="button"
-      variant="ghost"
+      variant={
+        variant === "primary"
+          ? "accent"
+          : variant === "ghost"
+            ? "ghost"
+            : "outline"
+      }
+      size="xl"
+      rounded="xl"
       disabled={disabled || !text}
       onClick={handleCopy}
       className={cn(
-        "h-11 min-w-11 rounded-xl px-4 cursor-pointer touch-manipulation",
-        "transition-[transform,background-color,color,border-color] duration-150",
-        "ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]",
-        variant === "primary" &&
-          "bg-accent-500 hover:bg-accent-600 text-white border-transparent",
-        variant === "outline" &&
-          "border border-gray-200 dark:border-primary-700 text-gray-800 dark:text-primary-100",
-        variant === "ghost" &&
-          "border-transparent text-gray-600 dark:text-primary-300 hover:bg-gray-100 dark:hover:bg-primary-800",
+        "min-w-11 touch-manipulation",
         copied && "text-emerald-600 dark:text-emerald-400",
         className,
       )}

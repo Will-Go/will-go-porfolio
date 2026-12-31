@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import axios from "axios";
 import CopyText from "@/components/CopyText";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import { FaLock, FaEye, FaEyeSlash, FaArrowLeft } from "react-icons/fa";
 
 export default function AuthTokenPage() {
@@ -99,16 +100,24 @@ export default function AuthTokenPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br bg-primary dark:bg-transparent! from-primary-950 via-primary-900 to-accent-900/40 flex items-center justify-center p-4 sm:p-6">
       {/* Back Button */}
-      <motion.button
-        onClick={handleBack}
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.4 }}
-        className="fixed top-4 left-4 sm:top-6 sm:left-6 z-10 flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2 bg-primary-900/80 hover:bg-primary-800/80 border border-primary-700/60 rounded-xl text-primary-200 hover:text-accent-400 transition-all duration-200 backdrop-blur-sm"
+      <Button
+        asChild
+        variant="outline"
+        size="xl"
+        rounded="xl"
+        className="fixed top-4 left-4 z-10 sm:top-6 sm:left-6"
       >
-        <FaArrowLeft className="text-xs sm:text-sm" />
-        <span className="text-xs sm:text-sm font-medium">{t("back")}</span>
-      </motion.button>{" "}
+        <motion.button
+          type="button"
+          onClick={handleBack}
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+          <FaArrowLeft className="text-xs sm:text-sm" />
+          <span className="text-xs sm:text-sm font-medium">{t("back")}</span>
+        </motion.button>
+      </Button>{" "}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -162,40 +171,48 @@ export default function AuthTokenPage() {
                   placeholder={t("placeholder")}
                   disabled={loading}
                 />
-                <button
+                <Button
                   type="button"
+                  variant="outline"
+                  size="icon"
+                  rounded="full"
                   onClick={() => setShowCode(!showCode)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-primary-400 hover:text-accent-400 transition-colors text-sm sm:text-base"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 text-primary-400"
                   disabled={loading}
+                  aria-label={showCode ? t("hideCode") : t("showCode")}
                 >
                   {showCode ? <FaEyeSlash /> : <FaEye />}
-                </button>
+                </Button>
               </div>
             </div>{" "}
             {/* Submit Button */}
-            <motion.button
-              type="submit"
-              disabled={loading || countdown > 0}
-              whileHover={{ scale: loading || countdown > 0 ? 1 : 1.02 }}
-              whileTap={{ scale: loading || countdown > 0 ? 1 : 0.98 }}
-              className="w-full py-2.5 sm:py-3 px-4 bg-gradient-to-r from-accent-500 to-accent-600 text-white font-semibold rounded-lg sm:rounded-xl hover:from-accent-600 hover:to-accent-700 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 focus:ring-offset-primary-900 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:from-accent-500 disabled:hover:to-accent-600 text-sm sm:text-base"
+            <Button
+              asChild
+              variant="accent"
+              size="xl"
+              rounded="xl"
+              className="w-full"
             >
-              {loading ? (
-                <div className="flex items-center justify-center">
-                  <div className="w-4 h-4 sm:w-5 sm:h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
-                  <span className="text-sm sm:text-base">{t("verifying")}</span>
-                </div>
-              ) : countdown > 0 ? (
-                <span className="text-sm sm:text-base">
-                  {t("wait", {
-                    count: countdown,
-                    plural: countdown > 1 ? "s" : "",
-                  })}
-                </span>
-              ) : (
-                <span className="text-sm sm:text-base">{t("submit")}</span>
-              )}
-            </motion.button>
+              <motion.button type="submit" disabled={loading || countdown > 0}>
+                {loading ? (
+                  <div className="flex items-center justify-center">
+                    <div className="w-4 h-4 sm:w-5 sm:h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                    <span className="text-sm sm:text-base">
+                      {t("verifying")}
+                    </span>
+                  </div>
+                ) : countdown > 0 ? (
+                  <span className="text-sm sm:text-base">
+                    {t("wait", {
+                      count: countdown,
+                      plural: countdown > 1 ? "s" : "",
+                    })}
+                  </span>
+                ) : (
+                  <span className="text-sm sm:text-base">{t("submit")}</span>
+                )}
+              </motion.button>
+            </Button>
           </form>
           {/* Footer */}
           <div className="mt-6 sm:mt-8 text-center">

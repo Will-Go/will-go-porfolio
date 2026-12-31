@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { cancelFrame, frame, useReducedMotion } from "framer-motion";
+import { cancelFrame, frame } from "framer-motion";
 import { ReactLenis } from "lenis/react";
 import type { LenisRef } from "lenis/react";
-import Snap from "lenis/snap";
+import { SectionSnap } from "@/utils/sectionSnap";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { usePanelStore } from "@/stores/usePanelStore";
 import { useViewModeStore } from "@/stores/useViewModeStore";
 import "lenis/dist/lenis.css";
@@ -15,8 +16,8 @@ interface LenisWrapperProps {
 
 function LenisWrapper({ children }: LenisWrapperProps) {
   const lenisRef = useRef<LenisRef>(null);
-  const snapRef = useRef<Snap | null>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const snapRef = useRef<SectionSnap | null>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
   const is3D = useViewModeStore((state) => state.is3D);
   const expandedPanel = usePanelStore((state) => state.expandedPanel);
   const shouldStopLenis = is3D || expandedPanel !== null;
@@ -63,7 +64,7 @@ function LenisWrapper({ children }: LenisWrapperProps) {
   useEffect(() => {
     if (prefersReducedMotion || shouldStopLenis) return;
 
-    let snapInstance: Snap | null = null;
+    let snapInstance: SectionSnap | null = null;
 
     const setupSnap = () => {
       const lenis = lenisRef.current?.lenis;
@@ -73,7 +74,7 @@ function LenisWrapper({ children }: LenisWrapperProps) {
 
       if (!lenis || sections.length === 0 || snapInstance) return false;
 
-      snapInstance = new Snap(lenis, {
+      snapInstance = new SectionSnap(lenis, {
         type: "proximity",
         distanceThreshold: "25%",
         debounce: 150,
@@ -123,22 +124,23 @@ function LenisWrapper({ children }: LenisWrapperProps) {
     };
   }, []);
 
-  if (prefersReducedMotion) {
-    return children;
-  }
-
+  // Lenis sits beside the page so toggling it never remounts the children.
+  // useLenis() still finds it through the root store.
   return (
-    <ReactLenis
-      root
-      ref={lenisRef}
-      options={{
-        autoRaf: false,
-        lerp: 0.08,
-        smoothWheel: true,
-      }}
-    >
+    <>
+      {!prefersReducedMotion && (
+        <ReactLenis
+          root
+          ref={lenisRef}
+          options={{
+            autoRaf: false,
+            lerp: 0.08,
+            smoothWheel: true,
+          }}
+        />
+      )}
       {children}
-    </ReactLenis>
+    </>
   );
 }
 
