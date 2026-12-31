@@ -1,7 +1,8 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import {
   motion,
   AnimatePresence,
@@ -20,6 +21,10 @@ import ChatInput from "./inputs/ChatInput";
 import ChatWilsonHead from "@/components/ChatWilsonHead";
 import { useChatBot } from "@/context/ChatBotProvider";
 import { useChatHeadMood } from "@/hooks/useChatHeadMood";
+import {
+  useChatHeadSequence,
+  type ChatHeadSequence,
+} from "@/hooks/useChatHeadSequence";
 import Message from "./Message";
 import ChatMessageSkeleton from "@/components/skeletons/ChatMessageSkeleton";
 import { Button } from "@/components/ui/button";
@@ -27,11 +32,25 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useMobileMenuStore } from "@/stores/useMobileMenuStore";
 import { useViewModeStore } from "@/stores/useViewModeStore";
 import { cn } from "@/utils/cn";
+import { countChatWords } from "@/utils/revealChatWords";
 import axios from "axios";
 
 import { removeHTMLtags } from "@/utils/removeHTMLtags";
 
 const IS_DEV = process.env.NODE_ENV === "development";
+
+// Crossing 768px remounts the chat shell. The exiting shell unmounts after the
+// new one mounts, and a plain ref would be cleared by that late unmount.
+function keepConnectedRef<T extends HTMLElement>(
+  ref: { current: T | null },
+  node: T | null,
+) {
+  if (node) {
+    ref.current = node;
+    return;
+  }
+  if (ref.current && !ref.current.isConnected) ref.current = null;
+}
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea, input, select, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
@@ -102,6 +121,8 @@ function ChatBubble() {
   const is3D = useViewModeStore((state) => state.is3D);
   const [inputValue, setInputValue] = useState("");
   const [loading, setLoading] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+  const [talkBeat, setTalkBeat] = useState(0);
   const [hasSendError, setHasSendError] = useState(false);
   const [failedText, setFailedText] = useState<string | null>(null);
   const messagesListRef = useRef<HTMLDivElement>(null);
@@ -109,6 +130,8 @@ function ChatBubble() {
   const panelRef = useRef<HTMLDivElement>(null);
   const bubbleRef = useRef<HTMLButtonElement>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [inviteClick, setInviteClick] = useState(false);
+  const [inviteBubbleOpen, setInviteBubbleOpen] = useState(true);
   const prefersReducedMotion = usePrefersReducedMotion();
   const dragControls = useDragControls();
   const isDrawerOpen = isOpen && isMobile;
@@ -119,6 +142,7 @@ function ChatBubble() {
     isOpen,
     isChatUp: Boolean(isChatUp),
     loading,
+    speaking,
     hasSendError,
     inputValue,
     messageCount: messages.length,
@@ -159,6 +183,63 @@ function ChatBubble() {
     return () => window.removeEventListener("resize", checkMobile);
   }, [checkMobile]);
 
+  const inviteArmed = !isOpen && Boolean(isChatUp) && !hideOnHome3D;
+  const inviteHi = t("inviteHi");
+  const inviteChat = t("inviteChat");
+  const inviteAction = t("inviteAction");
+  const inviteSequence = useMemo<ChatHeadSequence>(
+    () => ({
+      id: "chat-invite",
+      steps: [
+        { type: "wait", ms: 900 },
+        { type: "say", text: inviteHi, holdMs: 2800 },
+        {
+          type: "say",
+          text: inviteChat,
+          holdMs: 4600,
+          actionLabel: inviteAction,
+        },
+        { type: "hide" },
+        { type: "wait", ms: 8000 },
+      ],
+    }),
+    [inviteAction, inviteChat, inviteHi],
+  );
+  const inviteMessage = useChatHeadSequence(inviteSequence, inviteArmed, true);
+  const showInviteBubble = Boolean(inviteMessage) && inviteBubbleOpen;
+
+  useEffect(() => {
+    setInviteBubbleOpen(true);
+  }, [inviteMessage]);
+
+  useEffect(() => {
+    if (!isMobile || !inviteMessage || inviteMessage.actionLabel) return;
+    const id = window.setTimeout(() => setInviteBubbleOpen(false), 3200);
+    return () => window.clearTimeout(id);
+  }, [inviteMessage, isMobile]);
+
+  useEffect(() => {
+    if (!inviteArmed || prefersReducedMotion || !inviteMessage) {
+      setInviteClick(false);
+      return;
+    }
+
+    setInviteClick(true);
+    const release = window.setTimeout(() => setInviteClick(false), 620);
+    return () => window.clearTimeout(release);
+  }, [inviteArmed, inviteMessage, prefersReducedMotion]);
+
+  const handleRevealWord = useCallback(() => {
+    setTalkBeat((beat) => beat + 1);
+    const list = messagesListRef.current;
+    if (!list) return;
+    list.scrollTo({ top: list.scrollHeight, behavior: "instant" });
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) setSpeaking(false);
+  }, [isOpen]);
+
   const scrollThread = useCallback(
     (behavior: ScrollBehavior) => {
       const list = messagesListRef.current;
@@ -196,6 +277,13 @@ function ChatBubble() {
     },
     [hasSendError, messages.length],
   );
+
+  const handleRevealEnd = useCallback(() => {
+    setSpeaking(false);
+    // Word reveal follows the latest line. A finished reply taller than the
+    // thread has to open at its first line, the same way a reopened chat does.
+    scrollThread(prefersReducedMotion ? "instant" : "smooth");
+  }, [prefersReducedMotion, scrollThread]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -358,6 +446,7 @@ function ChatBubble() {
   const sendText = async (raw: string, options?: { retry?: boolean }) => {
     const cleanInput = raw.replace(/<\/?[^>]+(>|$)/g, "").trim();
     if (!cleanInput || loading) return;
+    setSpeaking(false);
 
     if (!options?.retry) {
       addMessage(cleanInput, "user");
@@ -376,6 +465,10 @@ function ChatBubble() {
       } else {
         addMessage(t("technicalIssue"), "bot");
         setFailedText(null);
+      }
+      const reply = res.data?.res || t("technicalIssue");
+      if (!prefersReducedMotion && countChatWords(reply) > 0) {
+        setSpeaking(true);
       }
     } catch {
       setHasSendError(true);
@@ -430,7 +523,7 @@ function ChatBubble() {
         {isOpen && (
           <motion.div
             key={isMobile ? "chat-drawer" : "chat-panel"}
-            ref={panelRef}
+            ref={(node) => keepConnectedRef(panelRef, node)}
             role="dialog"
             aria-modal="true"
             aria-labelledby="chat-dialog-title"
@@ -513,13 +606,12 @@ function ChatBubble() {
               )}
               <div className="flex min-w-0 items-center gap-3">
                 <div className="relative shrink-0">
-                  <ChatWilsonHead
-                    mood={head.mood}
-                    talking={head.talking}
-                    look={head.look}
-                    size="header"
-                    label={t("pokeHead")}
-                    onPoke={chatUnavailable ? undefined : head.poke}
+                  <Image
+                    src="/Wilson.png"
+                    alt=""
+                    width={44}
+                    height={44}
+                    className="h-11 w-11 rounded-full object-cover"
                   />
                   <span
                     aria-hidden
@@ -571,6 +663,7 @@ function ChatBubble() {
                 <ChatWilsonHead
                   mood={head.mood}
                   talking={head.talking}
+                  talkBeat={talkBeat}
                   look={head.look}
                   size="companion"
                   label={t("pokeHead")}
@@ -579,7 +672,7 @@ function ChatBubble() {
               </div>
             )}
             <div
-              ref={messagesListRef}
+              ref={(node) => keepConnectedRef(messagesListRef, node)}
               data-lenis-prevent
               className={cn(
                 "flex min-h-0 flex-1 flex-col overflow-y-auto bg-gray-50 px-4 py-3 overscroll-contain dark:bg-primary-950 [@media(max-height:820px)]:py-2",
@@ -641,6 +734,7 @@ function ChatBubble() {
                       <ChatWilsonHead
                         mood={head.mood}
                         talking={head.talking}
+                        talkBeat={talkBeat}
                         look={head.look}
                         size="stage"
                         label={t("pokeHead")}
@@ -651,7 +745,9 @@ function ChatBubble() {
                   <div
                     className={cn(
                       "flex w-full flex-col gap-2",
-                      isMobile ? "mt-4" : "mt-3 [@media(max-height:820px)]:mt-1",
+                      isMobile
+                        ? "mt-4"
+                        : "mt-3 [@media(max-height:820px)]:mt-1",
                     )}
                     role="group"
                     aria-label={t("promptsLabel")}
@@ -694,6 +790,13 @@ function ChatBubble() {
                             }
                             showTime={!groupedWithNext}
                             compact={groupedWithPrev}
+                            reveal={
+                              speaking &&
+                              message.sender === "bot" &&
+                              idx === messages.length - 1
+                            }
+                            onRevealWord={handleRevealWord}
+                            onRevealEnd={handleRevealEnd}
                           />
                         </div>
                       );
@@ -787,18 +890,112 @@ function ChatBubble() {
           </motion.div>
         )}
       </AnimatePresence>
-      <div className="flex items-end gap-1">
+      <div className="flex flex-col items-end gap-1">
         {!isOpen && isChatUp ? (
-          <ChatWilsonHead
-            ref={bubbleRef}
-            mood={head.mood}
-            talking={head.talking}
-            look={head.look}
-            size="launcher"
-            label={t("openButton")}
-            onClick={toggleChat}
-            ariaExpanded={isOpen}
-          />
+          <>
+            <AnimatePresence mode="wait">
+              {showInviteBubble && inviteMessage ? (
+                <motion.div
+                  key={inviteMessage.text}
+                  role="status"
+                  aria-live="polite"
+                  className="relative mb-1 w-max max-w-[min(16rem,calc(100vw-6rem))] origin-bottom-right"
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : {
+                          opacity: 0,
+                          transform: "translate3d(0, 8px, 0) scale(0.94)",
+                        }
+                  }
+                  animate={
+                    prefersReducedMotion
+                      ? { opacity: 1 }
+                      : {
+                          opacity: 1,
+                          transform: "translate3d(0, 0, 0) scale(1)",
+                        }
+                  }
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : {
+                          opacity: 0,
+                          transform: "translate3d(0, 8px, 0) scale(0.94)",
+                        }
+                  }
+                  transition={{
+                    duration: prefersReducedMotion ? 0.2 : 0.28,
+                    ease: PANEL_EASE,
+                  }}
+                >
+                  <div className="relative rounded-2xl border border-gray-200 bg-white/95 px-3 py-2.5 shadow-[0_12px_32px_rgba(15,23,42,0.14)] backdrop-blur-md dark:border-white/10 dark:bg-primary-950/95">
+                    {isMobile ? (
+                      <button
+                        type="button"
+                        className="absolute top-0.5 right-0.5 inline-flex h-11 w-11 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 dark:text-primary-300 dark:hover:bg-primary-900"
+                        aria-label={t("inviteDismiss")}
+                        onClick={() => setInviteBubbleOpen(false)}
+                      >
+                        <FaTimes size={12} />
+                      </button>
+                    ) : null}
+                    <p
+                      className={cn(
+                        "text-xs leading-snug font-medium text-gray-800 dark:text-primary-50",
+                        isMobile && "pr-8",
+                      )}
+                    >
+                      {inviteMessage.text}
+                    </p>
+                    {inviteMessage.actionLabel ? (
+                      <Button
+                        type="button"
+                        variant="accent"
+                        size="sm"
+                        rounded="pill"
+                        onClick={toggleChat}
+                        className="mt-2"
+                      >
+                        {inviteMessage.actionLabel}
+                      </Button>
+                    ) : null}
+                  </div>
+                  <span
+                    aria-hidden
+                    className="absolute -bottom-1.5 right-6 h-3 w-3 rotate-45 border-r border-b border-gray-200 bg-white dark:border-white/10 dark:bg-primary-950"
+                  />
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
+            <div
+              className={cn(
+                "relative inline-flex",
+                inviteClick && "chat-launcher-invite",
+              )}
+            >
+              <span aria-hidden className="chat-invite-ring" />
+              {inviteMessage && !inviteBubbleOpen ? (
+                <span
+                  aria-hidden
+                  className="absolute top-1 left-1 z-10 size-2.5 rounded-full bg-accent-500 ring-2 ring-white dark:ring-primary-950"
+                />
+              ) : null}
+              <div className="chat-launcher-head relative">
+                <ChatWilsonHead
+                  ref={bubbleRef}
+                  mood={head.mood}
+                  talking={head.talking}
+                  talkBeat={talkBeat}
+                  look={head.look}
+                  size="launcher"
+                  label={t("openButton")}
+                  onClick={toggleChat}
+                  ariaExpanded={isOpen}
+                />
+              </div>
+            </div>
+          </>
         ) : (
           <Button
             ref={bubbleRef}

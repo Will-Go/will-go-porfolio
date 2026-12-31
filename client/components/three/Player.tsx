@@ -3,11 +3,27 @@
 import { useRef, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import {
   BOUNDARY_RADIUS,
   PLAYER_RADIUS,
   PLAYER_EYE_HEIGHT,
-  PLAYER_SPEED,
+  PLAYER_WALK_SPEED,
+  PLAYER_RUN_SPEED,
+  PLAYER_EXHAUSTED_SPEED,
+  PLAYER_GRAVITY,
+  PLAYER_JUMP_VELOCITY,
+  PLAYER_JUMP_COST,
+  PLAYER_COYOTE_TIME,
+  PLAYER_JUMP_BUFFER,
+  STAMINA_RUN_DRAIN,
+  STAMINA_IDLE_RECOVER,
+  STAMINA_WALK_RECOVER,
+  STAMINA_EXHAUSTED,
+  STAMINA_RUN_RESUME,
+  STAMINA_RECOVERING,
+  RUN_FOV,
+  WALK_FOV,
   WELCOME_ZONE,
   STATIONS,
   STATION_COLLIDER,
@@ -18,7 +34,13 @@ import {
   getStationBoxColliders,
 } from "./constants";
 import { moveWithBoxCollisions } from "./collision";
+import {
+  moodFromLocomotion,
+  staminaAfter,
+  type LocomotionGait,
+} from "./locomotion";
 import { useStationStore } from "@/stores/useStationStore";
+import { useLocomotionStore } from "@/stores/useLocomotionStore";
 
 const moveVec = new THREE.Vector3();
 const forwardVec = new THREE.Vector3();
@@ -39,6 +61,9 @@ const BOB_FREQUENCY = 9; // oscillations speed (radians/sec scale)
 const BOB_VERTICAL = 0.06; // peak vertical offset (meters)
 const BOB_LATERAL = 0.035; // peak side-to-side sway (meters)
 const BOB_RAMP = 6; // how fast the bob eases in when walking / out when idle
+const RUN_BOB_FREQUENCY = 13.5;
+const RUN_BOB_VERTICAL = 0.09;
+const RUN_BOB_LATERAL = 0.05;
 
 interface PlayerProps {
   onWelcomeZoneChange: (inside: boolean) => void;
@@ -46,6 +71,17 @@ interface PlayerProps {
   onSectionClick: (id: string) => void;
   onHoverChange: (id: string | null) => void;
   expandedPanel: string | null;
+}
+
+function isTypingTarget(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  return (
+    tag === "INPUT" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT" ||
+    target.isContentEditable
+  );
 }
 
 export default function Player({
@@ -56,6 +92,7 @@ export default function Player({
   expandedPanel,
 }: PlayerProps) {
   const { camera, gl, scene } = useThree();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const keys = useRef<Record<string, boolean>>({});
   const isLocked = useRef(false);
   const inWelcome = useRef(false);
@@ -64,12 +101,21 @@ export default function Player({
   // Logical (un-bobbed) player position — movement & collision act on this so
   // the bob offset never feeds back into the player's real position.
   const basePos = useRef(new THREE.Vector3());
+  const verticalVel = useRef(0);
+  const grounded = useRef(true);
+  const coyoteLeft = useRef(0);
+  const jumpBuffer = useRef(0);
+  const stamina = useRef(1);
+  const exhausted = useRef(false);
+  const recovering = useRef(false);
   const bobPhase = useRef(0);
   const bobIntensity = useRef(0);
   const hitTargets = useRef<THREE.Mesh[]>([]);
   const hoveredRef = useRef<string | null>(null);
   const expandedPanelRef = useRef(expandedPanel);
   expandedPanelRef.current = expandedPanel;
+  const reducedMotionRef = useRef(prefersReducedMotion);
+  reducedMotionRef.current = prefersReducedMotion;
 
   // Scroll-to-travel auto-walk state. `tourIndex` tracks the station we're
   // heading to / parked at along the ordered STATIONS path (-1 = spawn).
@@ -81,6 +127,34 @@ export default function Player({
   const targetPos = useRef(new THREE.Vector3());
   const startQuat = useRef(new THREE.Quaternion());
   const targetQuat = useRef(new THREE.Quaternion());
+
+  const publishLocomotion = (
+    gait: LocomotionGait,
+    nextStamina: number,
+    nextRecovering: boolean,
+    nextExhausted: boolean,
+    nextGrounded: boolean,
+  ) => {
+    useLocomotionStore.getState().setSnapshot({
+      gait,
+      stamina: nextStamina,
+      recovering: nextRecovering,
+      exhausted: nextExhausted,
+      grounded: nextGrounded,
+      mood: moodFromLocomotion({
+        gait,
+        stamina: nextStamina,
+        recovering: nextRecovering,
+        exhausted: nextExhausted,
+      }),
+    });
+    const hud = document.querySelector("[data-locomotion]");
+    if (hud instanceof HTMLElement) {
+      hud.dataset.playerX = basePos.current.x.toFixed(3);
+      hud.dataset.playerY = basePos.current.y.toFixed(3);
+      hud.dataset.playerZ = basePos.current.z.toFixed(3);
+    }
+  };
 
   // Create invisible hit targets over each station's computer table so the
   // center-ray can detect what the player is aiming at while pointer-locked.
@@ -124,6 +198,7 @@ export default function Player({
     );
     basePos.current.copy(camera.position);
     camera.rotation.set(-Math.PI / 50, 0, 0);
+    useLocomotionStore.getState().reset();
 
     const onLock = () => {
       isLocked.current = document.pointerLockElement === canvas;
@@ -159,6 +234,11 @@ export default function Player({
     };
 
     const onKey = (e: KeyboardEvent) => {
+      if (isTypingTarget(e.target)) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (!e.repeat) jumpBuffer.current = PLAYER_JUMP_BUFFER;
+      }
       keys.current[e.code] = true;
     };
 
@@ -166,17 +246,22 @@ export default function Player({
       keys.current[e.code] = false;
     };
 
+    const onBlur = () => {
+      keys.current = {};
+    };
+
     // Build the camera glide toward a station: stop a few units in front of
     // its desk and orient to face it. `dir` comes from the live camera pos, so
     // scrolling back automatically turns the camera around and walks it back.
     const beginTravel = (station: (typeof STATIONS)[number]) => {
-      startPos.current.copy(camera.position);
+      startPos.current.copy(basePos.current);
+      startPos.current.y = PLAYER_EYE_HEIGHT;
       startQuat.current.copy(camera.quaternion);
 
       travelDirVec.set(
-        station.position[0] - camera.position.x,
+        station.position[0] - basePos.current.x,
         0,
-        station.position[2] - camera.position.z,
+        station.position[2] - basePos.current.z,
       );
       if (travelDirVec.lengthSq() < 1e-6) {
         travelDirVec.set(0, 0, -1);
@@ -195,6 +280,9 @@ export default function Player({
 
       travelElapsed.current = 0;
       traveling.current = true;
+      verticalVel.current = 0;
+      grounded.current = true;
+      jumpBuffer.current = 0;
     };
 
     const onWheel = (e: WheelEvent) => {
@@ -220,6 +308,7 @@ export default function Player({
     document.addEventListener("mousemove", onMouse);
     window.addEventListener("keydown", onKey);
     window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", onBlur);
     window.addEventListener("wheel", onWheel, { passive: false });
 
     return () => {
@@ -228,17 +317,34 @@ export default function Player({
       document.removeEventListener("mousemove", onMouse);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("blur", onBlur);
       window.removeEventListener("wheel", onWheel);
       if (document.pointerLockElement === canvas) {
         document.exitPointerLock();
       }
+      useLocomotionStore.getState().reset();
     };
   }, [camera, gl, onLockChange, onSectionClick, onHoverChange]);
 
   useFrame(() => {
     const dt = Math.min(clock.current.getDelta(), 0.1);
-    const speed = PLAYER_SPEED * dt;
     const k = keys.current;
+    const panelOpen = Boolean(expandedPanelRef.current);
+    const perspective = camera as THREE.PerspectiveCamera;
+
+    const applyFov = (running: boolean) => {
+      if (!perspective.isPerspectiveCamera) return;
+      const target = reducedMotionRef.current
+        ? WALK_FOV
+        : running
+          ? RUN_FOV
+          : WALK_FOV;
+      const next = THREE.MathUtils.damp(perspective.fov, target, 8, dt);
+      if (Math.abs(next - perspective.fov) > 0.01) {
+        perspective.fov = next;
+        perspective.updateProjectionMatrix();
+      }
+    };
 
     // Scroll-to-travel glide takes over the camera while active, suspending
     // WASD movement and head-bob for the duration of the hop.
@@ -253,12 +359,36 @@ export default function Player({
         targetQuat.current,
         t,
       );
+      applyFov(false);
+
+      stamina.current = staminaAfter({
+        stamina: stamina.current,
+        dt,
+        running: false,
+        walking: true,
+        jumped: false,
+        runDrain: STAMINA_RUN_DRAIN,
+        jumpCost: PLAYER_JUMP_COST,
+        idleRecover: STAMINA_IDLE_RECOVER,
+        walkRecover: STAMINA_WALK_RECOVER,
+      });
+      if (stamina.current >= STAMINA_RUN_RESUME) exhausted.current = false;
+      recovering.current = stamina.current < STAMINA_RECOVERING;
+      publishLocomotion(
+        "walk",
+        stamina.current,
+        recovering.current,
+        exhausted.current,
+        true,
+      );
 
       if (raw >= 1) {
         traveling.current = false;
         basePos.current.copy(targetPos.current);
         bobPhase.current = 0;
         bobIntensity.current = 0;
+        verticalVel.current = 0;
+        grounded.current = true;
         // Re-sync mouse-look so free roam continues from the arrival heading.
         euler.current.setFromQuaternion(camera.quaternion);
         const arrived = STATIONS[tourIndex.current];
@@ -272,13 +402,49 @@ export default function Player({
     forwardVec.normalize();
     rightVec.crossVectors(forwardVec, camera.up).normalize();
 
+    const f = panelOpen
+      ? 0
+      : Number(Boolean(k.KeyW || k.ArrowUp)) -
+        Number(Boolean(k.KeyS || k.ArrowDown));
+    const s = panelOpen
+      ? 0
+      : Number(Boolean(k.KeyD || k.ArrowRight)) -
+        Number(Boolean(k.KeyA || k.ArrowLeft));
+    const wantsMove = f !== 0 || s !== 0;
+    const wantsRun = Boolean(k.ShiftLeft || k.ShiftRight);
+    const canRun =
+      wantsMove &&
+      wantsRun &&
+      !exhausted.current &&
+      stamina.current > STAMINA_EXHAUSTED;
+    const running = canRun;
+    const walking = wantsMove && !running;
+    const moveSpeed = exhausted.current
+      ? PLAYER_EXHAUSTED_SPEED
+      : running
+        ? PLAYER_RUN_SPEED
+        : PLAYER_WALK_SPEED;
+
+    if (jumpBuffer.current > 0) jumpBuffer.current -= dt;
+    if (grounded.current) coyoteLeft.current = PLAYER_COYOTE_TIME;
+    else coyoteLeft.current = Math.max(0, coyoteLeft.current - dt);
+
+    let jumped = false;
+    if (
+      !panelOpen &&
+      jumpBuffer.current > 0 &&
+      coyoteLeft.current > 0 &&
+      stamina.current >= PLAYER_JUMP_COST
+    ) {
+      verticalVel.current = PLAYER_JUMP_VELOCITY;
+      grounded.current = false;
+      coyoteLeft.current = 0;
+      jumpBuffer.current = 0;
+      jumped = true;
+    }
+
+    const speed = moveSpeed * dt;
     moveVec.set(0, 0, 0);
-    const f =
-      Number(Boolean(k.KeyW || k.ArrowUp)) -
-      Number(Boolean(k.KeyS || k.ArrowDown));
-    const s =
-      Number(Boolean(k.KeyD || k.ArrowRight)) -
-      Number(Boolean(k.KeyA || k.ArrowLeft));
     if (f) moveVec.addScaledVector(forwardVec, f * speed);
     if (s) moveVec.addScaledVector(rightVec, s * speed);
 
@@ -305,30 +471,80 @@ export default function Player({
 
     basePos.current.x = nextX;
     basePos.current.z = nextZ;
-    basePos.current.y = PLAYER_EYE_HEIGHT;
+
+    if (!grounded.current || jumped) {
+      verticalVel.current -= PLAYER_GRAVITY * dt;
+      basePos.current.y += verticalVel.current * dt;
+      if (basePos.current.y <= PLAYER_EYE_HEIGHT) {
+        basePos.current.y = PLAYER_EYE_HEIGHT;
+        verticalVel.current = 0;
+        grounded.current = true;
+      }
+    } else {
+      basePos.current.y = PLAYER_EYE_HEIGHT;
+    }
+
+    stamina.current = staminaAfter({
+      stamina: stamina.current,
+      dt,
+      running,
+      walking,
+      jumped,
+      runDrain: STAMINA_RUN_DRAIN,
+      jumpCost: PLAYER_JUMP_COST,
+      idleRecover: STAMINA_IDLE_RECOVER,
+      walkRecover: STAMINA_WALK_RECOVER,
+    });
+    if (stamina.current <= STAMINA_EXHAUSTED) exhausted.current = true;
+    if (stamina.current >= STAMINA_RUN_RESUME) exhausted.current = false;
+    recovering.current = stamina.current < STAMINA_RECOVERING && !running;
+
+    let gait: LocomotionGait = "idle";
+    if (!grounded.current) gait = verticalVel.current > 0.15 ? "jump" : "fall";
+    else if (running) gait = "run";
+    else if (walking) gait = "walk";
+
+    publishLocomotion(
+      gait,
+      stamina.current,
+      recovering.current,
+      exhausted.current,
+      grounded.current,
+    );
+    applyFov(running);
 
     // Head bob — runs on its own smooth time/phase, separate from the walking
     // movement. Intensity eases toward 1 while moving and back to 0 when idle.
-    const isMoving = f !== 0 || s !== 0;
+    const isMoving = wantsMove && grounded.current;
     const target = isMoving ? 1 : 0;
     bobIntensity.current +=
       (target - bobIntensity.current) * Math.min(1, dt * BOB_RAMP);
+    const bobFreq = running ? RUN_BOB_FREQUENCY : BOB_FREQUENCY;
+    const bobVert = reducedMotionRef.current
+      ? 0
+      : running
+        ? RUN_BOB_VERTICAL
+        : BOB_VERTICAL;
+    const bobLat = reducedMotionRef.current
+      ? 0
+      : running
+        ? RUN_BOB_LATERAL
+        : BOB_LATERAL;
     // Only advance the phase while there's meaningful intensity, and settle the
     // phase back to a neutral 0 once the bob has faded out.
     if (bobIntensity.current > 0.001) {
-      bobPhase.current += dt * BOB_FREQUENCY;
+      bobPhase.current += dt * bobFreq;
     } else {
       bobPhase.current = 0;
     }
-    const bobY =
-      Math.sin(bobPhase.current) * BOB_VERTICAL * bobIntensity.current;
+    const bobY = Math.sin(bobPhase.current) * bobVert * bobIntensity.current;
     // Lateral sway is half-frequency so it sways once per two vertical bobs.
     const bobSide =
-      Math.cos(bobPhase.current * 0.5) * BOB_LATERAL * bobIntensity.current;
+      Math.cos(bobPhase.current * 0.5) * bobLat * bobIntensity.current;
 
     camera.position.x = basePos.current.x + rightVec.x * bobSide;
     camera.position.z = basePos.current.z + rightVec.z * bobSide;
-    camera.position.y = PLAYER_EYE_HEIGHT + bobY;
+    camera.position.y = basePos.current.y + bobY;
 
     // Welcome zone detection — within radius AND facing the sign
     const dx = basePos.current.x - WELCOME_ZONE.x;

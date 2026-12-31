@@ -23,6 +23,8 @@ import { PathTrail } from "./PathTrail";
 import Player from "./Player";
 import { PanelContent } from "./PanelContent";
 import FloatingHeadOverlay from "./FloatingHeadOverlay";
+import LocomotionHud from "./LocomotionHud";
+import TouchLocomotionControls from "./TouchLocomotionControls";
 import StartIntroOverlay from "./StartIntroOverlay";
 import { ScrollDownHintIcon } from "./ScrollDownHintIcon";
 import { usePanelStore } from "@/stores/usePanelStore";
@@ -342,6 +344,20 @@ export default function ThreeExperience({
               {t("wasdToMove")}
             </span>
             <span className="w-px h-3 bg-accent-500/20" />
+            <span className="flex items-center gap-1.5">
+              <kbd className="px-1.5 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-200 text-xs">
+                Shift
+              </kbd>
+              {t("shiftToRun")}
+            </span>
+            <span className="w-px h-3 bg-accent-500/20" />
+            <span className="flex items-center gap-1.5">
+              <kbd className="px-1.5 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-200 text-xs">
+                Space
+              </kbd>
+              {t("spaceToJump")}
+            </span>
+            <span className="w-px h-3 bg-accent-500/20" />
             <span className="text-gray-300">{t("clickPanelsToExplore")}</span>
           </div>
         </div>
@@ -359,6 +375,9 @@ export default function ThreeExperience({
           </div>
         </div>
       )}
+
+      {introComplete && <LocomotionHud />}
+      {introComplete && !expandedPanel && <TouchLocomotionControls />}
 
       <FloatingHeadOverlay
         showInWorldBubble={showWelcome && !expandedPanel}

@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
+import { unstable_ViewTransition as ViewTransition } from "react";
 import { Canvas, events } from "@react-three/fiber";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
@@ -9,7 +10,8 @@ import { PanelContent } from "./PanelContent";
 import { getPanelHeadPlacement } from "./panelHeadPlacement";
 import { usePanelAnchorPosition } from "./hook/usePanelAnchorPosition";
 import { cn } from "@/utils/cn";
-import { unstable_ViewTransition as ViewTransition } from "react";
+import { useLocomotionStore } from "@/stores/useLocomotionStore";
+import type { HeadMood } from "./headMorphs";
 
 // Avoid scale on the head wrapper — CSS transform scale on a Canvas parent
 // fights ResizeObserver and makes the head appear to grow during scroll.
@@ -72,21 +74,26 @@ interface IFloatingHeadOverlayProps {
   locked?: boolean;
 }
 
-function FloatingHead({
-  locked,
-  variants,
-  className,
-}: {
+export interface FloatingHeadProps {
   locked?: boolean;
+  mood: HeadMood;
   variants: Variants;
   className?: string;
-}) {
+}
+
+function FloatingHead({
+  locked,
+  mood,
+  variants,
+  className,
+}: FloatingHeadProps) {
   return (
     <motion.div
       variants={variants}
       initial="initial"
       animate="animate"
       exit="exit"
+      data-head-mood={mood}
       className={cn("relative z-0 shrink-0", className)}
       style={className ? undefined : HEAD_SIZE}
     >
@@ -100,7 +107,11 @@ function FloatingHead({
         <Suspense fallback={null}>
           <ambientLight intensity={0.8} />
           <directionalLight position={[2, 3, 4]} intensity={1} />
-          <WilsonFloatingHead locked={locked} mood="idle" />
+          <WilsonFloatingHead
+            locked={locked}
+            mood={mood}
+            look={mood === "run" || mood === "surprised" ? "front" : "pointer"}
+          />
         </Suspense>
       </Canvas>
     </motion.div>
@@ -121,6 +132,7 @@ export default function FloatingHeadOverlay({
     isPanelAnchored ? activePanelZone : null,
   );
   const panelOpen = Boolean(activePanelZone);
+  const mood = useLocomotionStore((s) => s.mood);
 
   const identity = (
     <div
@@ -152,7 +164,11 @@ export default function FloatingHeadOverlay({
               transform: `translate(-50%, calc(-100% - ${PANEL_HEAD_GAP}px))`,
             }}
           >
-            <FloatingHead locked={locked} variants={panelHeadVariants} />
+            <FloatingHead
+              locked={locked}
+              mood={mood}
+              variants={panelHeadVariants}
+            />
           </div>
         )}
       </>
@@ -183,6 +199,7 @@ export default function FloatingHeadOverlay({
         <ViewTransition name="Wilson-avatar">
           <FloatingHead
             locked={locked}
+            mood={mood}
             variants={viewportHeadVariants}
             className="h-[112px] w-[80px] md:h-[200px] md:w-[140px]"
           />
