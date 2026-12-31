@@ -1,7 +1,4 @@
-import {
-  type IUuidFormatOptions,
-  type UuidBulkSeparator,
-} from "./types";
+import { type IUuidFormatOptions, type UuidBulkSeparator } from "./types";
 
 export function formatUuid(
   canonical: string,
@@ -28,7 +25,5 @@ export function joinUuids(
 }
 
 export function isGuidStyle(options: IUuidFormatOptions): boolean {
-  return (
-    options.uppercase && options.braces && options.hyphens && !options.urn
-  );
+  return options.uppercase && options.braces && options.hyphens && !options.urn;
 }

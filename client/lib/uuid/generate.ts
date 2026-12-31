@@ -54,8 +54,7 @@ function getV1ClockSeq(): number {
 
 function nextGregorianTimestamp(): bigint {
   const now = BigInt(Date.now()) * BigInt(10000) + GREGORIAN_OFFSET;
-  const timestamp =
-    now <= lastV1Timestamp ? lastV1Timestamp + BigInt(1) : now;
+  const timestamp = now <= lastV1Timestamp ? lastV1Timestamp + BigInt(1) : now;
   lastV1Timestamp = timestamp;
   return timestamp;
 }
@@ -83,7 +82,10 @@ function fromGregorian(timestamp: bigint, version: 1 | 6): string {
 }
 
 function generateV4(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
     return crypto.randomUUID();
   }
   const bytes = randomBytes(16);

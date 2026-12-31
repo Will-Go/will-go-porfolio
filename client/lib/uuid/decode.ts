@@ -1,9 +1,4 @@
-import {
-  normalizeUuid,
-  readU16BE,
-  readU32BE,
-  uuidToBytes,
-} from "./bytes";
+import { normalizeUuid, readU16BE, readU32BE, uuidToBytes } from "./bytes";
 import { MAX_UUID, NIL_UUID, type IUuidDecodeResult } from "./types";
 
 const GREGORIAN_OFFSET = BigInt("122192928000000000");
