@@ -561,3 +561,107 @@ html {
     transform: translateY(-50%) !important;
   }
 }
+
+/*
+  Shared 3D shadow-box surfaces. Matches the outline Button lip:
+  no top border, side edges, 3px bottom shelf.
+  Use surface-3d on cards/panels/dialogs, surface-3d-chip on chips,
+  surface-3d-circle on circular frames, surface-3d-nav on the navbar pill,
+  surface-3d-accent on selected/accent surfaces.
+  The navbar pill uses a shorter lip so the floating bar stays light.
+  Leave hairline dividers, focus rings, and QR frame artwork as they are.
+*/
+@layer utilities {
+  .surface-3d,
+  .surface-3d-chip,
+  .surface-3d-circle,
+  .surface-3d-nav {
+    border-style: solid;
+    border-top-width: 0;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-right-color: rgb(0 0 0 / 0.16);
+    border-left-color: rgb(0 0 0 / 0.16);
+    border-bottom-color: rgb(0 0 0 / 0.3);
+    box-shadow:
+      inset 0 -1px 0 0 rgb(0 0 0 / 0.08),
+      0 3px 0 0 #bdbdbd,
+      0 8px 16px -10px rgb(0 0 0 / 0.22);
+  }
+
+  .surface-3d-nav {
+    box-shadow:
+      inset 0 -1px 0 0 rgb(0 0 0 / 0.06),
+      0 2px 0 0 #bdbdbd,
+      0 6px 14px -10px rgb(0 0 0 / 0.18);
+  }
+
+  .surface-3d-chip {
+    box-shadow:
+      inset 0 -1px 0 0 rgb(0 0 0 / 0.08),
+      0 2px 0 0 #bdbdbd,
+      0 6px 12px -8px rgb(0 0 0 / 0.2);
+  }
+
+  .surface-3d-accent {
+    border-style: solid;
+    border-width: 1px;
+    border-top-color: rgb(255 255 255 / 0.35);
+    border-right-color: rgb(1 49 153 / 0.5);
+    border-left-color: rgb(1 49 153 / 0.5);
+    border-bottom-color: #002966;
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.32),
+      inset 0 -1px 0 0 rgb(0 0 0 / 0.22),
+      0 3px 0 0 #012a99,
+      0 8px 16px -8px rgb(1 65 255 / 0.45);
+  }
+
+  .dark .surface-3d,
+  .dark.surface-3d,
+  .dark .surface-3d-chip,
+  .dark.surface-3d-chip,
+  .dark .surface-3d-circle,
+  .dark.surface-3d-circle,
+  .dark .surface-3d-nav,
+  .dark.surface-3d-nav {
+    border-top-width: 0;
+    border-right-color: rgb(255 255 255 / 0.16);
+    border-left-color: rgb(255 255 255 / 0.16);
+    border-bottom-color: rgb(0 0 0 / 0.8);
+    box-shadow:
+      inset 0 -1px 0 0 rgb(0 0 0 / 0.55),
+      0 3px 0 0 #5c5c5c,
+      0 10px 20px -8px rgb(0 0 0 / 0.75);
+  }
+
+  .dark .surface-3d-nav,
+  .dark.surface-3d-nav {
+    box-shadow:
+      inset 0 -1px 0 0 rgb(0 0 0 / 0.4),
+      0 2px 0 0 #5c5c5c,
+      0 8px 16px -8px rgb(0 0 0 / 0.55);
+  }
+
+  .dark .surface-3d-chip,
+  .dark.surface-3d-chip {
+    box-shadow:
+      inset 0 -1px 0 0 rgb(0 0 0 / 0.55),
+      0 2px 0 0 #5c5c5c,
+      0 8px 14px -8px rgb(0 0 0 / 0.7);
+  }
+
+  .dark .surface-3d-accent,
+  .dark.surface-3d-accent {
+    border-top-color: rgb(255 255 255 / 0.4);
+    border-right-color: rgb(255 255 255 / 0.15);
+    border-left-color: rgb(255 255 255 / 0.15);
+    border-bottom-color: rgb(0 0 0 / 0.45);
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.28),
+      inset 0 -1px 0 0 rgb(0 0 0 / 0.35),
+      0 3px 0 0 #011a66,
+      0 10px 20px -8px rgb(0 0 0 / 0.7);
+  }
+}

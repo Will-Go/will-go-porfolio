@@ -285,7 +285,7 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
           overDarkScene && "dark",
           isMobileScrolledCompact
             ? "top-2 py-0"
-            : cn("py-2", isCompactNav || panelOpen ? "top-3" : "top-5"),
+            : cn("py-1.5", isCompactNav || panelOpen ? "top-3" : "top-5"),
           panelOpen ? "overflow-hidden" : "overflow-visible",
           panelOpen
             ? cn(
@@ -295,10 +295,8 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
             : isMobileScrolledCompact
               ? "border-0 bg-transparent shadow-none ring-0 backdrop-blur-none"
               : cn(
-                  "bg-white/20 shadow-lg shadow-black/5 backdrop-blur-2xl backdrop-saturate-150 dark:bg-white/5 dark:shadow-black/40",
-                  !isOpen &&
-                    "border border-white/30 ring-1 ring-inset ring-white/40 dark:border-white/10 dark:ring-white/10",
-                  isOpen && "border border-transparent ring-0 dark:bg-black/60",
+                  "surface-3d-nav bg-white/20 backdrop-blur-2xl backdrop-saturate-150 dark:bg-white/5",
+                  isOpen && "dark:bg-black/60",
                   scrolled && !isOpen && "bg-white/30 dark:bg-white/8",
                 ),
         )}
@@ -308,14 +306,14 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
             "flex w-full min-w-0 items-center",
             panelOpen ? "overflow-hidden" : "overflow-visible",
             panelOpen
-              ? "justify-center px-2 py-2"
+              ? "h-11 justify-center px-1.5"
               : isMobileScrolledCompact
                 ? "h-11 justify-between gap-2 px-2 py-0"
-                : "h-11 justify-between px-4 py-2.5",
+                : "h-11 justify-between px-3.5",
           )}
         >
           <Link
-            className="group flex shrink-0 items-center overflow-hidden rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="group flex shrink-0 items-center overflow-visible rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             aria-label={t("brandHome", { name: t("brand.name") })}
             onClick={(event) => {
               setIsOpen(false);
@@ -328,18 +326,17 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
           >
             <div
               className={cn(
-                "flex shrink-0 items-center justify-center rounded-full border transition-colors duration-200",
-                isMobileScrolledCompact ? "h-11 w-11" : "h-11 w-11",
+                "surface-3d-circle flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors duration-200",
                 panelOpen
                   ? cn(
-                      "dark:border-white/20 dark:bg-white/10 dark:group-hover:border-white/40 dark:group-hover:bg-white/20",
+                      "dark:bg-white/10 dark:group-hover:bg-white/20",
                       overThemedPanel
-                        ? "border-gray-300 bg-white group-hover:bg-gray-200"
-                        : "border-white/20 bg-white/10 group-hover:border-white/40 group-hover:bg-white/20",
+                        ? "bg-white group-hover:bg-gray-200"
+                        : "bg-white/10 group-hover:bg-white/20",
                     )
                   : isMobileScrolledCompact
-                    ? "border-white/25 bg-white/15 group-hover:border-accent-400/50 group-hover:bg-accent-500/80 dark:border-white/15 dark:bg-white/10 dark:group-hover:bg-accent-400/80"
-                    : "border-white/30 bg-white/25 group-hover:border-accent-400/50 group-hover:bg-accent-500/80 dark:border-white/15 dark:bg-white/10 dark:group-hover:bg-accent-400/80",
+                    ? "bg-white/15 group-hover:bg-accent-500/80 dark:bg-white/10 dark:group-hover:bg-accent-400/80"
+                    : "bg-white/25 group-hover:bg-accent-500/80 dark:bg-white/10 dark:group-hover:bg-accent-400/80",
               )}
             >
               <FaCode
@@ -445,19 +442,19 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
             }}
             transition={NAV_CONTENT_SPRING}
             className={cn(
-              "flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2",
+              "flex min-w-0 shrink-0 items-center gap-2",
               panelOpen ? "overflow-hidden" : "overflow-visible",
             )}
             style={{ pointerEvents: panelOpen ? "none" : "auto" }}
           >
             {!isMobileScrolledCompact && (
-              <div className="hidden items-center sm:flex">
-                <LanguageSwitcher />
+              <div className="hidden items-center gap-2 overflow-visible sm:flex">
+                <LanguageSwitcher compact />
                 <span
                   aria-hidden
-                  className="mx-1.5 h-3.5 w-px bg-white/30 dark:bg-white/15"
+                  className="h-3.5 w-px bg-white/30 dark:bg-white/15"
                 />
-                <ThemeToggle />
+                <ThemeToggle compact />
               </div>
             )}
 
@@ -465,9 +462,9 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
               <Button
                 asChild
                 variant="accent"
-                size="xl"
+                size="default"
                 rounded="pill"
-                className="hidden px-4 text-[13px] font-semibold tracking-wide md:inline-flex"
+                className="hidden px-3.5 text-[13px] font-semibold tracking-wide md:inline-flex"
               >
                 <Link href="/contact" onClick={() => setIs3D(false)}>
                   {t("contact")}
@@ -489,31 +486,13 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
               aria-expanded={isOpen}
               aria-label={isOpen ? t("closeMenu") : t("openMenu")}
             >
-              <AnimatePresence mode="wait" initial={false}>
+              <span className="flex">
                 {isOpen ? (
-                  <motion.span
-                    key="close"
-                    initial={{ opacity: 0, rotate: -90 }}
-                    animate={{ opacity: 1, rotate: 0 }}
-                    exit={{ opacity: 0, rotate: 90 }}
-                    transition={{ duration: 0.15 }}
-                    className="flex"
-                  >
-                    <RxCross2 className="text-lg" />
-                  </motion.span>
+                  <RxCross2 className="text-lg" />
                 ) : (
-                  <motion.span
-                    key="menu"
-                    initial={{ opacity: 0, rotate: 90 }}
-                    animate={{ opacity: 1, rotate: 0 }}
-                    exit={{ opacity: 0, rotate: -90 }}
-                    transition={{ duration: 0.15 }}
-                    className="flex"
-                  >
-                    <FaBars className="text-base" />
-                  </motion.span>
+                  <FaBars className="text-base" />
                 )}
-              </AnimatePresence>
+              </span>
             </Button>
           </motion.div>
         </div>
@@ -615,11 +594,11 @@ export default function Navbar({ isMobileOrTablet = false }: INavbarProps) {
                 }}
                 className="mt-auto flex items-center justify-between border-t border-white/25 pt-6 dark:border-white/10"
               >
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-2">
                   <LanguageSwitcher />
                   <span
                     aria-hidden
-                    className="mx-1 h-3.5 w-px bg-white/30 dark:bg-white/15"
+                    className="h-3.5 w-px bg-white/30 dark:bg-white/15"
                   />
                   <ThemeToggle />
                 </div>

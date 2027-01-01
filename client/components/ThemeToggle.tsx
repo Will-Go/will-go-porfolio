@@ -7,7 +7,11 @@ import { FaMoon, FaSun } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 
-export function ThemeToggle() {
+export interface ThemeToggleProps {
+  compact?: boolean;
+}
+
+export function ThemeToggle({ compact = false }: ThemeToggleProps) {
   const { setTheme, theme } = useTheme();
   const t = useTranslations("navigation");
   const [mounted, setMounted] = useState(false);
@@ -19,7 +23,13 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="w-10 h-10 rounded-xl bg-primary-800/20 border border-primary-700/30"></div>
+      <div
+        className={
+          compact
+            ? "surface-3d size-9 rounded-2xl bg-white dark:bg-primary-900"
+            : "surface-3d size-11 rounded-2xl bg-white dark:bg-primary-900"
+        }
+      ></div>
     );
   }
 
@@ -27,7 +37,7 @@ export function ThemeToggle() {
     <Button
       type="button"
       variant="outline"
-      size="iconLg"
+      size={compact ? "icon" : "iconLg"}
       rounded="xl"
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       className="relative text-primary-800 dark:text-primary-200"
@@ -42,9 +52,9 @@ export function ThemeToggle() {
           transition={{ duration: 0.2 }}
         >
           {theme === "dark" ? (
-            <FaSun className="text-lg" />
+            <FaSun className={compact ? "text-base" : "text-lg"} />
           ) : (
-            <FaMoon className="text-lg" />
+            <FaMoon className={compact ? "text-base" : "text-lg"} />
           )}
         </motion.div>
       </AnimatePresence>

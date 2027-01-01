@@ -16,7 +16,13 @@ const languages = [
   { value: "es", label: "Español" },
 ];
 
-export default function LanguageSwitcher() {
+export interface LanguageSwitcherProps {
+  compact?: boolean;
+}
+
+export default function LanguageSwitcher({
+  compact = false,
+}: LanguageSwitcherProps) {
   const locale = useLocale();
   const t = useTranslations("navigation");
   const [isPending, startTransition] = useTransition();
@@ -25,6 +31,7 @@ export default function LanguageSwitcher() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const optionSize = compact && !isPhone ? "default" : "xl";
 
   const onSelectChange = (value: string) => {
     const nextLocale = value as Locale;
@@ -117,8 +124,7 @@ export default function LanguageSwitcher() {
           }
           transition={{ duration: 0.2, ease: "easeOut" }}
           className={cn(
-            "z-[60] bg-white/95 dark:bg-primary-950/95 backdrop-blur-xl",
-            "border border-gray-200/50 dark:border-primary-800/30 shadow-2xl shadow-black/10 overflow-hidden",
+            "surface-3d z-[60] overflow-visible bg-white/95 backdrop-blur-xl dark:bg-primary-950/95",
             isPhone
               ? cn(
                   "fixed inset-x-0 bottom-0 rounded-t-2xl bg-white p-3 pb-[max(1rem,env(safe-area-inset-bottom))] dark:bg-primary-950",
@@ -133,7 +139,7 @@ export default function LanguageSwitcher() {
                 key={value}
                 type="button"
                 variant={locale === value ? "secondary" : "ghost"}
-                size="xl"
+                size={optionSize}
                 rounded="lg"
                 role="option"
                 lang={value}
@@ -157,22 +163,25 @@ export default function LanguageSwitcher() {
   );
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div className="relative overflow-visible" ref={dropdownRef}>
       <Button
         ref={buttonRef}
         type="button"
         variant="outline"
-        size="xl"
+        size={compact ? "default" : "xl"}
         rounded="xl"
         onClick={() => !isPending && setIsOpen(!isOpen)}
         aria-disabled={isPending}
         aria-label={`${t("language")}: ${activeLanguage?.label ?? locale}`}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        className="gap-2 px-3"
+        className={cn("gap-2 px-3", compact && "gap-1.5 px-2.5")}
       >
         <HiOutlineGlobeAlt
-          className={cn("text-lg", isPending && "animate-pulse")}
+          className={cn(
+            compact ? "text-base" : "text-lg",
+            isPending && "animate-pulse",
+          )}
         />
         <span className="hidden lg:block font-display">
           {activeLanguage?.label}
