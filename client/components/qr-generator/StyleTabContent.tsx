@@ -23,7 +23,7 @@ export default function StyleTabContent() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3 pb-2">
         {QR_SHAPE_PRESETS.map((preset) => (
           <Button
             key={preset.id}

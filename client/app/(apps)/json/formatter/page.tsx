@@ -411,7 +411,7 @@ export default function JsonFormatterPage() {
 
           {/* Controls */}
           <div className={cn(APP_SURFACE_PAD, "mb-6")}>
-            <div className="flex flex-wrap gap-3 items-center justify-center">
+            <div className="flex flex-wrap items-center justify-center gap-3 pb-2">
               <Button
                 variant="accent"
                 size="xl"
@@ -455,7 +455,7 @@ export default function JsonFormatterPage() {
                   <SelectTrigger className="min-h-11 w-[130px]">
                     <SelectValue placeholder={t("indentPlaceholder")} />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="surface-3d overflow-visible border-0 bg-white dark:bg-primary-950">
                     <SelectItem value="2">
                       {t("spaces", { count: 2 })}
                     </SelectItem>
@@ -485,7 +485,7 @@ export default function JsonFormatterPage() {
           {/* Success Display */}
           {formatted && !error && (
             <Reveal>
-              <Alert className="mb-6 border-green-500 text-green-700 dark:text-green-400">
+              <Alert className="mb-6 text-green-700 outline outline-2 outline-offset-2 outline-green-500 dark:text-green-400">
                 <CheckCircle2 className="h-4 w-4 text-green-500" />
                 <AlertTitle>{t("validJson")}</AlertTitle>
                 <AlertDescription>{t("successMessage")}</AlertDescription>
@@ -572,7 +572,7 @@ export default function JsonFormatterPage() {
                           <h3 className="text-sm font-semibold mb-2 text-gray-700 dark:text-primary-300">
                             {t("interactiveTitle")}
                           </h3>
-                          <div className="p-3 bg-white dark:bg-primary-950 rounded-md border border-neutral-200 dark:border-neutral-800 overflow-x-auto text-sm font-mono">
+                          <div className="surface-3d overflow-x-auto rounded-md bg-white p-3 pb-4 text-sm font-mono dark:bg-primary-950">
                             <JsonTree
                               data={formatted}
                               collapsed={collapsedPaths}
@@ -586,7 +586,7 @@ export default function JsonFormatterPage() {
                           <h3 className="text-sm font-semibold mb-2 text-gray-700 dark:text-primary-300">
                             {t("formattedTitle")}
                           </h3>
-                          <div className="p-3 bg-white text-neutral-950 dark:bg-primary-950 dark:text-neutral-50 rounded-md overflow-x-auto text-sm font-mono border border-neutral-200 dark:border-neutral-800">
+                          <div className="surface-3d overflow-x-auto rounded-md bg-white p-3 pb-4 text-sm font-mono text-neutral-950 dark:bg-primary-950 dark:text-neutral-50">
                             <div className="flex">
                               <LineNumbers
                                 count={getFormattedOutput().split("\n").length}

@@ -16,15 +16,15 @@ export function Tooltip({
   content,
   className,
   side = "top",
-  sideOffset = 4,
+  sideOffset = 12,
 }: TooltipProps) {
   const [isVisible, setIsVisible] = React.useState(false);
 
   const sideClasses = {
-    top: "bottom-full left-1/2 -translate-x-1/2 mb-1",
-    bottom: "top-full left-1/2 -translate-x-1/2 mt-1",
-    left: "right-full top-1/2 -translate-y-1/2 mr-1",
-    right: "left-full top-1/2 -translate-y-1/2 ml-1",
+    top: "bottom-full left-1/2 -translate-x-1/2 mb-3",
+    bottom: "top-full left-1/2 -translate-x-1/2 mt-3",
+    left: "right-full top-1/2 -translate-y-1/2 mr-3",
+    right: "left-full top-1/2 -translate-y-1/2 ml-3",
   };
 
   const arrowClasses = {
@@ -46,7 +46,7 @@ export function Tooltip({
       {isVisible && (
         <div
           className={cn(
-            "absolute z-50 px-2 py-1 text-xs text-white bg-gray-900 rounded shadow-lg whitespace-nowrap pointer-events-none",
+            "dark surface-3d-chip absolute z-50 px-2 py-1 text-xs text-white bg-gray-900 rounded-md whitespace-nowrap pointer-events-none",
             sideClasses[side],
             className,
           )}

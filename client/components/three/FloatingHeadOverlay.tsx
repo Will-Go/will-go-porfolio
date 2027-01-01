@@ -187,7 +187,7 @@ export default function FloatingHeadOverlay({
             exit="exit"
             className="pointer-events-auto fixed inset-x-4 top-40 z-50 md:relative md:inset-auto md:right-16 md:bottom-2 md:w-[min(22rem,calc(100vw-5.5rem))] md:overscroll-contain"
           >
-            <div className="relative max-h-[22vh] overflow-y-auto rounded-xl border border-white/15 bg-black/70 p-3 text-white backdrop-blur-md max-md:[&_.welcome-detail]:hidden md:max-h-none md:rounded-2xl md:border-accent-500/20 md:bg-black/50 md:p-4 md:shadow-[0_0_40px_rgba(1,65,255,0.08)] md:backdrop-blur-xl">
+            <div className="dark surface-3d relative max-h-[22vh] overflow-y-auto rounded-xl bg-black/80 p-3 pb-4 text-white backdrop-blur-md max-md:[&_.welcome-detail]:hidden md:max-h-none md:rounded-2xl md:bg-black/70 md:p-4 md:pb-5 md:backdrop-blur-xl">
               <PanelContent zone="welcome" />
             </div>
             <div className="absolute -bottom-2 right-8 hidden h-3 w-3 rotate-45 border-r border-b border-accent-500/20 bg-black/50 backdrop-blur-xl md:block" />

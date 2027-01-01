@@ -247,10 +247,10 @@ export function Station({
         >
           <span
             className={cn(
-              "flex items-center justify-center w-5 h-5 rounded-full border text-[10px] font-bold",
+              "dark surface-3d-circle flex items-center justify-center w-5 h-5 rounded-full text-[10px] font-bold",
               visited
-                ? "bg-green-500/30 border-green-500/50 text-green-300"
-                : "bg-accent-500/30 border-accent-500/50 text-accent-300",
+                ? "bg-green-500/30 text-green-300"
+                : "bg-accent-500/30 text-accent-300",
             )}
           >
             {visited ? <FaCheck className="text-[9px]" /> : station.step}

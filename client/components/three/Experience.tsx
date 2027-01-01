@@ -234,10 +234,8 @@ export default function ThreeExperience({
         <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 pointer-events-none">
           <div
             className={cn(
-              "w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all duration-200",
-              hoveredSection
-                ? "border-accent-400 bg-accent-500/15 scale-125"
-                : "border-white/40",
+              "dark surface-3d-circle w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200",
+              hoveredSection ? "bg-accent-500/15 scale-125" : "bg-black/40",
             )}
           >
             <div
@@ -329,30 +327,30 @@ export default function ThreeExperience({
             <span>{t("scrollDownToAdvance")}</span>
           </div>
 
-          <div className="hidden max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-lg border border-white/15 bg-black/70 px-5 py-2.5 text-xs text-gray-300 backdrop-blur-md lg:flex">
+          <div className="dark surface-3d hidden max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-lg bg-black/80 px-5 py-2.5 pb-3 text-xs text-gray-300 backdrop-blur-md lg:flex">
             <span className="flex items-center gap-1.5">
-              <kbd className="px-1.5 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-200 text-xs">
+              <kbd className="dark surface-3d-chip px-1.5 py-0.5 rounded bg-accent-500/10 text-accent-200 text-xs">
                 {t("clickKey")}
               </kbd>
               {t("clickToLook")}
             </span>
             <span className="w-px h-3 bg-accent-500/20" />
             <span className="flex items-center gap-1.5">
-              <kbd className="px-1.5 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-200 text-xs">
+              <kbd className="dark surface-3d-chip px-1.5 py-0.5 rounded bg-accent-500/10 text-accent-200 text-xs">
                 WASD
               </kbd>
               {t("wasdToMove")}
             </span>
             <span className="w-px h-3 bg-accent-500/20" />
             <span className="flex items-center gap-1.5">
-              <kbd className="px-1.5 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-200 text-xs">
+              <kbd className="dark surface-3d-chip px-1.5 py-0.5 rounded bg-accent-500/10 text-accent-200 text-xs">
                 Shift
               </kbd>
               {t("shiftToRun")}
             </span>
             <span className="w-px h-3 bg-accent-500/20" />
             <span className="flex items-center gap-1.5">
-              <kbd className="px-1.5 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-200 text-xs">
+              <kbd className="dark surface-3d-chip px-1.5 py-0.5 rounded bg-accent-500/10 text-accent-200 text-xs">
                 Space
               </kbd>
               {t("spaceToJump")}
@@ -366,9 +364,9 @@ export default function ThreeExperience({
       {/* ESC hint when locked. Same clearance as the controls hint, so it stays off the name. */}
       {locked && (
         <div className="pointer-events-none fixed bottom-[11.5rem] left-1/2 z-40 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 md:bottom-8 md:left-4 md:right-[16.5rem] md:flex md:w-auto md:max-w-none md:translate-x-0 md:justify-center xl:left-1/2 xl:right-auto xl:max-w-[calc(100vw-2rem)] xl:-translate-x-1/2">
-          <div className="flex max-w-full flex-wrap items-center justify-center gap-2 rounded-lg border border-accent-500/10 bg-black/70 px-3 py-1.5 text-center text-xs text-gray-300 backdrop-blur-sm">
+          <div className="dark surface-3d flex max-w-full flex-wrap items-center justify-center gap-2 rounded-lg bg-black/80 px-3 py-1.5 pb-2 text-center text-xs text-gray-300 backdrop-blur-sm">
             {t("press")}{" "}
-            <kbd className="px-1 py-0.5 rounded bg-accent-500/10 border border-accent-500/20 text-accent-200">
+            <kbd className="dark surface-3d-chip px-1 py-0.5 rounded bg-accent-500/10 text-accent-200">
               ESC
             </kbd>{" "}
             {t("releaseCursor")}

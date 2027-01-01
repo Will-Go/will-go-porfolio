@@ -30,7 +30,7 @@ export default function VersionPills({
     <div
       role="radiogroup"
       aria-label={label}
-      className="flex gap-2 overflow-x-auto pb-1 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible md:snap-none"
+      className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible md:snap-none"
     >
       {UUID_VERSIONS.map((item, index) => {
         const active = item.id === value;

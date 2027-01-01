@@ -54,9 +54,9 @@ function About() {
     <div className="flex w-full max-w-none flex-col items-center gap-3 text-center md:px-8">
       <Reveal animationType="slideDown" duration={1} easing="backOut">
         <div className="max-w-4xl text-center">
-          <div className="flex items-center justify-center gap-3">
-            <FaUser className="text-3xl text-accent-500" />
-            <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-gray-800 via-accent-500 to-gray-900 dark:from-primary-100 dark:via-accent-400 dark:to-primary-200 bg-clip-text text-transparent">
+          <div className="mx-auto flex w-full max-w-[calc(100vw-13rem)] flex-wrap items-center justify-center gap-3 sm:max-w-[calc(100vw-18rem)]">
+            <FaUser className="shrink-0 text-3xl text-accent-500" />
+            <h2 className="min-w-0 w-fit max-w-full text-balance bg-gradient-to-r from-gray-800 via-accent-500 to-gray-900 bg-clip-text text-3xl font-bold text-transparent md:text-4xl dark:from-primary-100 dark:via-accent-400 dark:to-primary-200">
               {t("title")}
             </h2>
           </div>
@@ -98,7 +98,7 @@ function About() {
                   {CORE_STACK.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-accent-500/20 bg-gradient-to-r from-accent-500/10 to-accent-500/5 px-2.5 py-1 text-xs font-medium text-accent-700 transition-all duration-300 hover:border-accent-500/50 hover:bg-accent-500/20 dark:border-accent-500/30 dark:from-accent-500/20 dark:to-accent-500/10 dark:text-accent-200 md:px-3 md:py-1.5 cursor-default"
+                      className="surface-3d-chip rounded-full bg-gradient-to-r from-accent-500/10 to-accent-500/5 px-2.5 py-1 text-xs font-medium text-accent-700 transition-all duration-300 hover:bg-accent-500/20 dark:from-accent-500/20 dark:to-accent-500/10 dark:text-accent-200 md:px-3 md:py-1.5 cursor-default"
                     >
                       {tech}
                     </span>
@@ -117,7 +117,7 @@ function About() {
           easing="easeOut"
           className="lg:col-span-2"
         >
-          <div className="grid h-full grid-cols-2 gap-2 md:gap-3">
+          <div className="grid h-full grid-cols-2 gap-3">
             {stats.map((stat, index) => (
               <Reveal
                 key={index}
@@ -126,7 +126,7 @@ function About() {
                 duration={0.5}
                 easing="backOut"
               >
-                <div className="group flex h-full cursor-default flex-col items-center justify-center rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-center transition-all duration-300 hover:border-accent-500/50 dark:border-primary-800/40 dark:bg-primary-900/30 md:p-4">
+                <div className="group flex h-full cursor-default flex-col items-center justify-center rounded-lg surface-3d bg-gray-50 px-3 py-2 text-center transition-all duration-300 dark:bg-primary-900/30 md:p-4">
                   <div className="text-base mb-1 md:mb-1.5 md:text-lg group-hover:scale-110 transition-transform duration-300">
                     {stat.icon}
                   </div>

@@ -36,10 +36,10 @@ export interface NameBasedFieldsProps {
 }
 
 const FIELD_CLASS = cn(
-  "w-full min-h-11 px-4 py-3 bg-gray-50 dark:bg-primary-950/50 border rounded-xl text-base",
-  "text-gray-900 dark:text-primary-100 placeholder-gray-400 dark:placeholder-primary-500",
-  "focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent",
-  "border-gray-200 dark:border-primary-700 transition-[box-shadow,border-color] duration-150",
+  "surface-3d w-full min-h-11 rounded-xl bg-gray-50 px-4 py-3 text-base",
+  "text-gray-900 dark:bg-primary-950/50 dark:text-primary-100 placeholder-gray-400 dark:placeholder-primary-500",
+  "focus:outline-none focus:ring-2 focus:ring-accent-500",
+  "transition-[box-shadow,border-color] duration-150",
 );
 
 export default function NameBasedFields({
@@ -80,7 +80,7 @@ export default function NameBasedFields({
             <SelectTrigger id="uuid-namespace" className="min-h-11 w-full">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="surface-3d overflow-visible border-0 bg-white dark:bg-primary-950">
               <SelectItem value="dns">{labels.dns}</SelectItem>
               <SelectItem value="url">{labels.url}</SelectItem>
               <SelectItem value="oid">{labels.oid}</SelectItem>
@@ -131,7 +131,8 @@ export default function NameBasedFields({
             className={cn(
               FIELD_CLASS,
               "font-mono",
-              customError && "border-red-500 focus:ring-red-500",
+              customError &&
+                "outline outline-2 outline-offset-2 outline-red-500 focus:outline-2 focus:outline-red-500 focus:ring-red-500",
             )}
           />
           {customError && (

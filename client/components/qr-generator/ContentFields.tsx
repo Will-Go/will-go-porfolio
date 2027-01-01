@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { cn } from "@/utils/cn";
-import { FIELD_CLASS, LABEL_CLASS } from "@/components/qr-generator/styles";
+import { LABEL_CLASS } from "@/components/qr-generator/styles";
 import { useQrGeneratorStore } from "@/stores/useQrGeneratorStore";
 
 export default function ContentFields() {
@@ -10,6 +10,11 @@ export default function ContentFields() {
   const type = useQrGeneratorStore((state) => state.contentType);
   const form = useQrGeneratorStore((state) => state.form);
   const patchForm = useQrGeneratorStore((state) => state.patchForm);
+  const fieldClass = cn(
+    "surface-3d w-full rounded-xl bg-gray-50 px-4 py-3 text-gray-900 placeholder-gray-400",
+    "focus:outline-none focus:ring-2 focus:ring-accent-500",
+    "dark:bg-primary-950/50 dark:text-primary-100 dark:placeholder-primary-500",
+  );
 
   if (type === "text") {
     return (
@@ -24,7 +29,7 @@ export default function ContentFields() {
           value={form.text}
           onChange={(event) => patchForm("text", event.target.value)}
           placeholder={t("placeholders.text")}
-          className={cn(FIELD_CLASS, "resize-y min-h-30")}
+          className={cn(fieldClass, "min-h-30 resize-y")}
         />
         <p className="text-sm text-gray-600 dark:text-primary-300">
           {t("textCount", { count: form.text.length })}
@@ -46,7 +51,7 @@ export default function ContentFields() {
         value={form.url}
         onChange={(event) => patchForm("url", event.target.value)}
         placeholder={t("placeholders.websiteUrl")}
-        className={cn(FIELD_CLASS, "min-h-11")}
+        className={cn(fieldClass, "min-h-11")}
       />
       <p className="text-sm text-gray-600 dark:text-primary-300">
         {t("autoGenerate")}

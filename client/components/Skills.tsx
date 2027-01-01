@@ -79,10 +79,10 @@ function Skills() {
 
       <Reveal animationType="slideDown" duration={1} easing="backOut">
         <div className="max-w-4xl text-center">
-          <div className="flex items-center justify-center gap-3">
-            <FaCode className="text-3xl text-accent-500" />
+          <div className="mx-auto flex w-full max-w-[calc(100vw-13rem)] flex-wrap items-center justify-center gap-3 sm:max-w-[calc(100vw-18rem)]">
+            <FaCode className="shrink-0 text-3xl text-accent-500" />
             <h2
-              className="bg-gradient-to-r from-gray-800 via-accent-500 to-gray-900 bg-clip-text text-3xl font-bold text-transparent md:text-4xl dark:from-primary-100 dark:via-accent-400 dark:to-primary-200"
+              className="min-w-0 w-fit max-w-full text-balance bg-gradient-to-r from-gray-800 via-accent-500 to-gray-900 bg-clip-text text-3xl font-bold text-transparent md:text-4xl dark:from-primary-100 dark:via-accent-400 dark:to-primary-200"
               ref={refSkills}
             >
               {t("skills.title")}
@@ -143,7 +143,7 @@ function Skills() {
             <>
               {displayedSkills.length > 0 ? (
                 <>
-                  <div className="grid grid-cols-2 justify-items-center gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+                  <div className="grid grid-cols-2 justify-items-center gap-3 pb-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
                     {displayedSkills.map((techSkill, i) => (
                       <SkillChip
                         key={i}
@@ -189,7 +189,7 @@ function Skills() {
           )}
 
           {!isError && showLoading && (
-            <div className="grid grid-cols-2 justify-items-center gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+            <div className="grid grid-cols-2 justify-items-center gap-3 pb-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
               {Array.from({ length: displayLimit }).map((_, i) => (
                 <SkillChipSkeleton key={i} index={i} />
               ))}
@@ -204,7 +204,7 @@ function Skills() {
         <div className="flex items-center gap-2 text-sm">
           <span
             aria-live="polite"
-            className="rounded-full border border-accent-500/30 bg-accent-500/10 px-3 py-1 text-gray-900 dark:bg-accent-500/20 dark:text-blue-200"
+            className="surface-3d-chip rounded-full bg-accent-500/10 px-3 py-1.5 text-gray-900 dark:bg-accent-500/20 dark:text-blue-200"
           >
             {isError
               ? t("skills.technologiesUnavailable")

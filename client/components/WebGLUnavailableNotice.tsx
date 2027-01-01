@@ -83,8 +83,8 @@ export default function WebGLUnavailableNotice() {
         </Button>
       }
     >
-      <div className="flex flex-col gap-3 text-left text-sm text-gray-800 dark:text-gray-100">
-        <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col gap-3 pb-1 text-left text-sm text-gray-800 dark:text-gray-100">
+        <div className="flex flex-wrap gap-2 pb-1">
           {settingsUrl && (
             <Button
               type="button"

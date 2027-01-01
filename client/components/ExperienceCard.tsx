@@ -29,10 +29,7 @@ export default function ExperienceCard({
   const t = useTranslations("common");
 
   return (
-    <Card
-      className="group hover:border-accent-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-accent-500/10 w-full"
-      {...motionProps}
-    >
+    <Card className="group transition-all duration-300 w-full" {...motionProps}>
       <div className="p-6 space-y-6">
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
@@ -54,30 +51,34 @@ export default function ExperienceCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t("companyWebsite", { name })}
-                className="relative group/company block"
+                className="relative group/company block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
-                <div className="relative overflow-hidden rounded-xl border border-gray-200 dark:border-primary-600/30">
-                  <Image
-                    alt=""
-                    className="w-20 h-20 md:w-24 md:h-24 object-cover transition-all duration-300 group-hover/company:scale-110"
-                    src={imageUrl}
-                    width={96}
-                    height={96}
-                  />
-                  <div className="absolute inset-0  group-hover/company:bg-accent-500/20 transition-all duration-300 flex items-center justify-center">
-                    <FaExternalLinkAlt className="text-white text-sm" />
+                <div className="relative overflow-visible rounded-xl surface-3d">
+                  <div className="relative overflow-hidden rounded-xl">
+                    <Image
+                      alt=""
+                      className="w-20 h-20 md:w-24 md:h-24 object-cover transition-all duration-300 group-hover/company:scale-110"
+                      src={imageUrl}
+                      width={96}
+                      height={96}
+                    />
+                    <div className="absolute inset-0  group-hover/company:bg-accent-500/20 transition-all duration-300 flex items-center justify-center">
+                      <FaExternalLinkAlt className="text-white text-sm" />
+                    </div>
                   </div>
                 </div>
               </Link>
             ) : (
-              <div className="rounded-xl overflow-hidden">
-                <Image
-                  alt={t("companyLogo", { name })}
-                  className="w-20 h-20 md:w-24 md:h-24 object-cover"
-                  src={imageUrl}
-                  width={96}
-                  height={96}
-                />
+              <div className="relative overflow-visible rounded-xl surface-3d">
+                <div className="overflow-hidden rounded-xl">
+                  <Image
+                    alt={t("companyLogo", { name })}
+                    className="w-20 h-20 md:w-24 md:h-24 object-cover"
+                    src={imageUrl}
+                    width={96}
+                    height={96}
+                  />
+                </div>
               </div>
             )}
           </div>
@@ -102,7 +103,7 @@ export default function ExperienceCard({
             {technologies.map((technology, i) => (
               <span
                 key={i}
-                className="px-3 py-1.5 text-xs font-medium bg-gradient-to-r from-gray-100/80 to-gray-50/80 dark:from-primary-900/80 dark:to-primary-800/80 border border-gray-200 dark:border-primary-700/60 rounded-full text-gray-700 dark:text-primary-200 hover:border-accent-500/60 hover:text-accent-700 dark:hover:text-accent-200 transition-all duration-300 cursor-default"
+                className="surface-3d-chip px-3 py-1.5 text-xs font-medium bg-gradient-to-r from-gray-100/80 to-gray-50/80 dark:from-primary-900/80 dark:to-primary-800/80 rounded-full text-gray-700 dark:text-primary-200 hover:text-accent-700 dark:hover:text-accent-200 transition-all duration-300 cursor-default"
               >
                 {technology}
               </span>

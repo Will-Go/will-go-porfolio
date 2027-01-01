@@ -6,7 +6,7 @@ export function ScrollDownHintIcon() {
   return (
     <motion.span
       aria-hidden
-      className="relative flex h-9 w-6 shrink-0 flex-col items-center justify-center rounded-lg border-2 border-accent-400/70 bg-transparent"
+      className="dark surface-3d-accent relative flex h-9 w-6 shrink-0 flex-col items-center justify-center rounded-lg bg-transparent"
     >
       <span className="mb-1 h-1.5 w-1 rounded-full bg-accent-400" />
       <motion.span

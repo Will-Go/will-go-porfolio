@@ -4,6 +4,9 @@ import Link from "next/link";
 const INLINE_PATTERN = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
 const UNORDERED_ITEM = /^\s*[-*]\s+(.+)$/;
 const ORDERED_ITEM = /^\s*\d+\.\s+(.+)$/;
+const TABLE_SEPARATOR_CELL = /^:?-{3,}:?$/;
+
+type TableAlign = "left" | "center" | "right";
 
 function safeHref(href: string): string | null {
   const trimmed = href.trim();
@@ -74,6 +77,125 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
+function splitTableRow(line: string): string[] | null {
+  const trimmed = line.trim();
+  if (!trimmed.includes("|")) return null;
+
+  let body = trimmed;
+  if (body.startsWith("|")) body = body.slice(1);
+  if (body.endsWith("|") && !body.endsWith("\\|")) body = body.slice(0, -1);
+
+  const cells: string[] = [];
+  let current = "";
+  for (let index = 0; index < body.length; index += 1) {
+    const char = body[index];
+    if (char === "\\" && body[index + 1] === "|") {
+      current += "|";
+      index += 1;
+      continue;
+    }
+    if (char === "|") {
+      cells.push(current.trim());
+      current = "";
+      continue;
+    }
+    current += char;
+  }
+  cells.push(current.trim());
+  return cells.length > 0 ? cells : null;
+}
+
+function isTableSeparator(line: string): boolean {
+  const cells = splitTableRow(line);
+  if (!cells || cells.length === 0) return false;
+  return cells.every((cell) =>
+    TABLE_SEPARATOR_CELL.test(cell.replace(/\s/g, "")),
+  );
+}
+
+function tableAlign(cell: string): TableAlign {
+  const compact = cell.replace(/\s/g, "");
+  const left = compact.startsWith(":");
+  const right = compact.endsWith(":");
+  if (left && right) return "center";
+  if (right) return "right";
+  return "left";
+}
+
+export function hasChatTable(text: string): boolean {
+  const lines = stripHtml(text).replace(/\r\n/g, "\n").split("\n");
+  return lines.some((_, index) => isTableStart(lines, index));
+}
+
+function isTableStart(lines: string[], index: number): boolean {
+  const header = splitTableRow(lines[index] ?? "");
+  const separator = splitTableRow(lines[index + 1] ?? "");
+  return Boolean(
+    header &&
+    separator &&
+    isTableSeparator(lines[index + 1] ?? "") &&
+    separator.length === header.length,
+  );
+}
+
+function alignClass(align: TableAlign): string {
+  if (align === "center") return "text-center";
+  if (align === "right") return "text-right";
+  return "text-left";
+}
+
+function renderTable(
+  header: string[],
+  aligns: TableAlign[],
+  rows: string[][],
+  key: number,
+): ReactNode {
+  return (
+    <div
+      key={`table-${key}`}
+      className="surface-3d my-2 max-w-full min-w-0 rounded-lg bg-current/5 pb-1"
+    >
+      <div
+        data-lenis-prevent
+        className="max-w-full min-w-0 overflow-x-auto [scrollbar-width:thin]"
+      >
+        <table className="w-full table-fixed border-collapse text-[13px] leading-snug !text-inherit">
+          <thead>
+            <tr>
+              {header.map((cell, cellIndex) => (
+                <th
+                  key={`th-${key}-${cellIndex}`}
+                  scope="col"
+                  className={`border border-current/25 bg-current/10 px-2 py-1.5 align-top font-semibold break-words !text-inherit ${alignClass(aligns[cellIndex] ?? "left")}`}
+                >
+                  {renderInline(cell, `th-${key}-${cellIndex}`)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, rowIndex) => (
+              <tr key={`tr-${key}-${rowIndex}`}>
+                {header.map((_, cellIndex) => (
+                  <td
+                    key={`td-${key}-${rowIndex}-${cellIndex}`}
+                    className={`border border-current/25 px-2 py-1.5 align-top break-words !text-inherit ${alignClass(aligns[cellIndex] ?? "left")}`}
+                  >
+                    {renderInline(
+                      row[cellIndex] ?? "",
+                      `td-${key}-${rowIndex}-${cellIndex}`,
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 export function parseChatMarkdown(text: string): ReactNode {
   const lines = stripHtml(text).replace(/\r\n/g, "\n").split("\n");
   const blocks: ReactNode[] = [];
@@ -82,6 +204,26 @@ export function parseChatMarkdown(text: string): ReactNode {
 
   while (index < lines.length) {
     const line = lines[index] ?? "";
+
+    if (isTableStart(lines, index)) {
+      const header = splitTableRow(line) ?? [];
+      const aligns = (splitTableRow(lines[index + 1] ?? "") ?? []).map(
+        tableAlign,
+      );
+      index += 2;
+      const rows: string[][] = [];
+      while (index < lines.length) {
+        const current = lines[index] ?? "";
+        if (current.trim() === "") break;
+        const cells = splitTableRow(current);
+        if (!cells) break;
+        rows.push(cells);
+        index += 1;
+      }
+      blocks.push(renderTable(header, aligns, rows, key));
+      key += 1;
+      continue;
+    }
 
     if (UNORDERED_ITEM.test(line) || ORDERED_ITEM.test(line)) {
       const ordered = ORDERED_ITEM.test(line);
@@ -127,7 +269,8 @@ export function parseChatMarkdown(text: string): ReactNode {
       if (
         current.trim() === "" ||
         UNORDERED_ITEM.test(current) ||
-        ORDERED_ITEM.test(current)
+        ORDERED_ITEM.test(current) ||
+        isTableStart(lines, index)
       ) {
         break;
       }

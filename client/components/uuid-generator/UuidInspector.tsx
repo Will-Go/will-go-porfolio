@@ -107,13 +107,13 @@ export default function UuidInspector({
           spellCheck={false}
           aria-invalid={Boolean(pasteError)}
           className={cn(
-            "w-full min-h-11 px-4 py-3 bg-gray-50 dark:bg-primary-950/50 border rounded-xl",
+            "min-h-11 w-full rounded-xl bg-gray-50 px-4 py-3 dark:bg-primary-950/50",
             "font-mono text-base text-gray-900 dark:text-primary-100",
             "placeholder-gray-400 dark:placeholder-primary-500",
-            "focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent",
+            "surface-3d focus:outline-none focus:ring-2",
             pasteError
-              ? "border-red-500 focus:ring-red-500"
-              : "border-gray-200 dark:border-primary-700",
+              ? "outline outline-2 outline-offset-2 outline-red-500 focus:outline-2 focus:outline-red-500 focus:ring-red-500"
+              : "focus:ring-accent-500",
           )}
         />
         {pasteError && (
@@ -132,7 +132,7 @@ export default function UuidInspector({
           {rows.map((row) => (
             <div
               key={row.label}
-              className="rounded-xl bg-gray-50 dark:bg-primary-950/40 px-4 py-3"
+              className="surface-3d rounded-xl bg-gray-50 px-4 py-3 dark:bg-primary-950/40"
             >
               <dt className="text-xs uppercase tracking-[0.12em] text-gray-500 dark:text-primary-500">
                 {row.label}

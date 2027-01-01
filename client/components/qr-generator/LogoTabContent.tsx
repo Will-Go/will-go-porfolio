@@ -33,7 +33,7 @@ export default function LogoTabContent() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3 pb-2">
         <LogoChoice
           selected={logoPreset === "none"}
           onClick={() => setLogoPreset("none")}
@@ -75,7 +75,7 @@ export default function LogoTabContent() {
           </LogoChoice>
         )}
       </div>
-      <div>
+      <div className="pb-2">
         <input
           ref={fileRef}
           type="file"

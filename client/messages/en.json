@@ -242,6 +242,7 @@
     "emptyTitle": "Hi, I'm Wilson",
     "emptyBody": "Ask about my projects, stack, or experience. I usually reply in a moment.",
     "promptsLabel": "Suggested questions",
+    "threadLabel": "Chat messages",
     "prompts": {
       "work": "What have you built?",
       "stack": "What's your stack?",

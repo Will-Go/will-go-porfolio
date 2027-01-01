@@ -64,3 +64,18 @@
 .dark .tiptap p.is-editor-empty:first-child::before {
   color: var(--color-primary-300);
 }
+
+/* #7b4fe0 is 3.45:1 on the dark bot bubble. This violet clears 4.5:1. */
+.dark .chat-markdown:not(.chat-markdown-user) a {
+  color: #c4b5fd;
+}
+
+/* Purple links disappear on the blue user bubble. */
+.chat-markdown-user a {
+  color: #fff;
+}
+
+/* Keep the 3D table shelf visible inside the bubble. */
+.chat-markdown .surface-3d {
+  margin-bottom: 0.5rem;
+}

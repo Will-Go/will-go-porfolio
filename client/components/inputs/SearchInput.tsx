@@ -28,7 +28,7 @@ const SearchInput = ({
       <input
         type="text"
         className={cn(
-          "block min-h-11 w-full pl-10 pr-3 py-3 border border-gray-200 dark:border-primary-800 rounded-xl leading-5 bg-white/80 dark:bg-primary-900/50 backdrop-blur-sm shadow-sm placeholder-gray-600 focus:outline-none focus:placeholder-gray-500 focus:ring-2 focus:ring-accent-500 focus:border-transparent sm:text-sm text-gray-900 dark:text-primary-100 transition-all duration-300",
+          "block min-h-11 w-full pl-10 pr-3 py-3 surface-3d rounded-xl leading-5 bg-white/80 dark:bg-primary-900/50 backdrop-blur-sm placeholder-gray-600 focus:outline-none focus:placeholder-gray-500 focus:ring-2 focus:ring-focus focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:text-sm text-gray-900 dark:text-primary-100 transition-all duration-300",
           className,
         )}
         value={value}

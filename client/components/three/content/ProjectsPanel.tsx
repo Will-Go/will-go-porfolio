@@ -36,7 +36,7 @@ export function ProjectsPanel() {
 
       {projects.length > 0 && (
         <div className="text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-accent-500/30 bg-accent-500/10 px-4 py-2 dark:bg-accent-500/20">
+          <div className="surface-3d-chip inline-flex items-center gap-2 rounded-full bg-accent-500/10 px-4 py-2 pb-2.5 dark:bg-accent-500/20">
             <FaGithub className="text-accent-400" />
             <span className="text-sm text-gray-600 dark:text-primary-300">
               {t(hasFetchError ? "projects.fallbackCount" : "projects.count", {

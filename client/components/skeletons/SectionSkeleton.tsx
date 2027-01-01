@@ -17,11 +17,11 @@ const SectionSkeleton = ({ label }: SectionSkeletonProps) => {
         <Skeleton className="mx-auto h-4 w-2/3" />
         <Skeleton className="mx-auto h-4 w-3/4" />
       </div>
-      <div className="mt-4 grid w-full grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+      <div className="mt-4 grid w-full grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
         {Array.from({ length: 6 }).map((_, i) => (
           <Skeleton
             key={i}
-            className="mx-auto h-20 w-full max-w-[140px] rounded-2xl"
+            className="surface-3d-chip mx-auto h-20 w-full max-w-[140px] rounded-2xl"
           />
         ))}
       </div>

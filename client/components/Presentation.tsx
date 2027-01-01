@@ -30,7 +30,7 @@ export default function Presentation() {
                   alt={t("navigation.brand.name")}
                   width={200}
                   height={200}
-                  className="relative rounded-full w-40 h-40 md:w-52 md:h-52 object-cover border-2 border-white/20 dark:border-primary-800/50 shadow-2xl transition-transform duration-500 group-hover:scale-105"
+                  className="relative rounded-full w-40 h-40 md:w-52 md:h-52 object-cover surface-3d-circle transition-transform duration-500 group-hover:scale-105"
                   priority
                 />
               </div>
@@ -41,13 +41,13 @@ export default function Presentation() {
         {/* Text Content */}
         <div className="space-y-6 max-w-3xl mx-auto">
           <Reveal animationType="fadeUp" delay={0.2} duration={1}>
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold font-display tracking-tight leading-[1.1] text-gray-900 dark:text-white">
+            <h1 className="mx-auto w-fit max-w-[calc(100vw-13rem)] text-balance text-4xl font-bold font-display tracking-tight leading-[1.1] text-gray-900 sm:max-w-[calc(100vw-18rem)] sm:text-5xl lg:text-7xl dark:text-white">
               {t("home.name")}
             </h1>
           </Reveal>
 
           <Reveal animationType="fadeUp" delay={0.4} duration={1}>
-            <h2 className="text-lg sm:text-xl lg:text-2xl text-gray-700 dark:text-primary-300 font-medium">
+            <h2 className="mx-auto w-fit max-w-[calc(100vw-13rem)] text-balance text-lg font-medium text-gray-700 sm:max-w-[calc(100vw-18rem)] sm:text-xl lg:text-2xl dark:text-primary-300">
               {t("home.title")}
             </h2>
           </Reveal>

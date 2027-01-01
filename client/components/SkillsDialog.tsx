@@ -86,7 +86,7 @@ const SkillsDialog = ({ isOpen, setIsOpen }: SkillsDialogProps) => {
         {!isLoading && !isError && (
           <>
             {filteredSkills.length > 0 ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 justify-items-center px-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 justify-items-center px-4 pb-1">
                 {filteredSkills.map((techSkill, i) => (
                   <SkillChip
                     key={i}
@@ -118,7 +118,7 @@ const SkillsDialog = ({ isOpen, setIsOpen }: SkillsDialogProps) => {
         )}
 
         {isLoading && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 justify-items-center">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 justify-items-center pb-1">
             {Array.from({ length: 12 }).map((_, i) => (
               <SkillChipSkeleton key={i} index={i} />
             ))}

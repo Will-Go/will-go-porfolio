@@ -21,7 +21,7 @@ const ProjectsSectionSkeleton = ({ label }: ProjectsSectionSkeletonProps) => {
           <Skeleton className="mx-auto h-4 w-5/6" />
           <Skeleton className="mx-auto h-4 w-2/3" />
         </div>
-        <Skeleton className="h-9 w-52 rounded-full" />
+        <Skeleton className="surface-3d-chip h-9 w-52 rounded-full" />
       </div>
 
       <div className="mt-8 w-full md:mt-10">

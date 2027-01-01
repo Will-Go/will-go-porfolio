@@ -17,7 +17,7 @@ const ProjectCardSkeleton = ({ index = 0 }: ProjectCardSkeletonProps) => {
       }}
       className="h-full w-full"
     >
-      <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-gray-200/80 bg-white/95 p-4 dark:border-primary-700/40 dark:bg-primary-900/70 sm:p-5">
+      <div className="relative flex h-full flex-col overflow-visible rounded-xl surface-3d bg-white/95 p-4 dark:bg-primary-900/70 sm:p-5">
         <div className="mb-3 flex items-start justify-between gap-2">
           <Skeleton className="h-5 w-2/3" />
           <Skeleton className="h-3 w-6" />
@@ -36,17 +36,17 @@ const ProjectCardSkeleton = ({ index = 0 }: ProjectCardSkeletonProps) => {
         <div className="mt-auto space-y-3">
           <div className="space-y-2">
             <Skeleton className="h-3 w-20" />
-            <div className="flex flex-wrap gap-1">
-              <Skeleton className="h-4 w-14 rounded-full" />
-              <Skeleton className="h-4 w-16 rounded-full" />
-              <Skeleton className="h-4 w-12 rounded-full" />
+            <div className="flex flex-wrap gap-2">
+              <Skeleton className="surface-3d-chip h-5 w-14 rounded-full" />
+              <Skeleton className="surface-3d-chip h-5 w-16 rounded-full" />
+              <Skeleton className="surface-3d-chip h-5 w-12 rounded-full" />
             </div>
           </div>
           <div className="space-y-2">
             <Skeleton className="h-3 w-24" />
-            <div className="flex flex-wrap gap-1">
-              <Skeleton className="h-4 w-12 rounded-full" />
-              <Skeleton className="h-4 w-16 rounded-full" />
+            <div className="flex flex-wrap gap-2">
+              <Skeleton className="surface-3d-chip h-5 w-12 rounded-full" />
+              <Skeleton className="surface-3d-chip h-5 w-16 rounded-full" />
             </div>
           </div>
           <Skeleton className="h-0.5 w-full" />

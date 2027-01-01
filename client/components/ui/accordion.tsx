@@ -21,7 +21,7 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("border-b last:border-b-0", className)}
+      className={cn("border-b pb-2 last:border-b-0 last:pb-0", className)}
       {...props}
     />
   );
@@ -68,7 +68,7 @@ function AccordionContent({
       className="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
       {...props}
     >
-      <div className={cn("pt-0 pb-4", className)}>{children}</div>
+      <div className={cn("px-2 pt-1 pb-5", className)}>{children}</div>
     </AccordionPrimitive.Content>
   );
 }

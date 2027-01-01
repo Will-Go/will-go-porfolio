@@ -57,7 +57,7 @@ function ChatInput({
       editorProps: {
         attributes: {
           class:
-            "w-full focus:outline-none placeholder-gray-500 dark:placeholder-primary-400! text-sm leading-6 focus:shadow-none! max-h-[120px] overflow-y-auto whitespace-pre-wrap break-words break-all word-break px-1 py-1.5",
+            "min-h-11 w-full focus:outline-none placeholder-gray-500 dark:placeholder-primary-400! text-sm leading-6 focus:shadow-none! max-h-[120px] overflow-y-auto whitespace-pre-wrap break-words break-all word-break px-1 py-1.5",
           style:
             "white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word; word-wrap: break-word;",
           role: "textbox",

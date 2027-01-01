@@ -12,7 +12,7 @@ export default function FrameTabContent() {
   const setFrame = useQrGeneratorStore((state) => state.setFrame);
 
   return (
-    <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
+    <div className="grid grid-cols-4 gap-3 pb-2 sm:grid-cols-6">
       {QR_FRAMES.map((item) => (
         <Button
           key={item.id}

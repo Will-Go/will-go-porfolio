@@ -61,10 +61,10 @@ export default function Page() {
   ];
 
   return (
-    <div className="relative min-h-screen px-6 pt-28 pb-24 md:p-24 selection:text-black selection:bg-slate-300 overflow-x-hidden animate-fade-in">
+    <div className="relative min-h-screen pt-24 pb-40 pl-6 pr-[7.5rem] md:pt-24 md:pb-44 md:pl-24 md:pr-32 selection:text-black selection:bg-slate-300 overflow-x-hidden animate-fade-in">
       {" "}
       {/* Hero Section */}
-      <section className="relative flex flex-col justify-center items-center min-h-[80vh] md:flex-row gap-8 lg:gap-12 w-full max-w-7xl mx-auto">
+      <section className="relative flex flex-col justify-center items-center min-h-[80vh] pb-48 md:flex-row md:pb-0 gap-8 lg:gap-12 w-full max-w-7xl mx-auto">
         {/* IMAGE SECTION - Now on the left */}
         <div className="relative flex-shrink-0 order-2 md:order-1">
           {" "}
@@ -87,7 +87,7 @@ export default function Page() {
                     }
                     width={280}
                     height={280}
-                    className="relative rounded-full w-48 h-48 sm:w-64 sm:h-64 lg:w-72 lg:h-72 object-cover border-4 border-gray-200 dark:border-primary-800/50 shadow-2xl group-hover:scale-105 transition-transform duration-300"
+                    className="surface-3d-circle relative rounded-full w-48 h-48 sm:w-64 sm:h-64 lg:w-72 lg:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
                     priority
                   />
                   <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-accent-500/10 to-transparent"></div>
@@ -176,7 +176,7 @@ export default function Page() {
                 easing="backOut"
                 distance={50}
               >
-                <Card className="h-full">
+                <Card className="surface-3d h-full overflow-visible">
                   <div className="flex h-full flex-col items-center gap-3 p-2 text-center">
                     <Button
                       asChild
@@ -217,7 +217,7 @@ export default function Page() {
       {/* Call to Action Section */}
       <section className="relative w-full max-w-4xl mx-auto py-16 text-center">
         <Reveal delay={0.5}>
-          <Card className="backdrop-blur-sm bg-white/40 dark:bg-primary-900/40 border-accent-500/10 dark:border-accent-500/30">
+          <Card className="surface-3d overflow-visible backdrop-blur-sm bg-white/40 dark:bg-primary-900/40">
             <div className="p-8 md:p-12 space-y-6">
               <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-gray-900 via-accent-500 to-gray-800 dark:from-primary-100 dark:via-accent-400 dark:to-primary-200 bg-clip-text text-transparent">
                 {t("contact.cta.title")}

@@ -34,7 +34,9 @@ function getMetrics(width: number) {
     cardWidth: isPhone
       ? Math.min(width - 40, 340)
       : Math.min(Math.max(width * 0.3, 340), 400),
-    spacing: Math.min(Math.max(width * 0.2, 90), 260),
+    spacing: isPhone
+      ? Math.min(Math.max(width * 0.12, 36), 56)
+      : Math.min(Math.max(width * 0.2, 90), 260),
     maxDots: Math.max(1, Math.floor((width - CONTROLS_CHROME) / CONTROL_SIZE)),
   };
 }
@@ -173,7 +175,7 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
       tabIndex={0}
     >
       <div
-        className="relative mx-auto w-full"
+        className="relative mx-auto w-full overflow-x-clip"
         style={{ perspective: "1200px" }}
       >
         <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -184,7 +186,7 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
         {/* Every slide shares one grid cell, so the stage is as tall as the
             tallest card and nothing inside a card is clipped. */}
         <motion.div
-          className="relative grid w-full grid-cols-1 justify-items-center transform-3d"
+          className="relative grid w-full grid-cols-1 justify-items-center overflow-x-clip transform-3d"
           drag={hasControls ? "x" : false}
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={0.12}
@@ -203,7 +205,7 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
                 data-carousel-slide
                 data-active={isCenter}
                 className={cn(
-                  "col-start-1 row-start-1 max-w-full",
+                  "col-start-1 row-start-1 max-w-full pb-1",
                   !isCenter && "cursor-pointer",
                   isHidden && "pointer-events-none",
                 )}

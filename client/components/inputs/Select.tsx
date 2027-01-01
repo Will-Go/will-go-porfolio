@@ -34,7 +34,7 @@ export const Select = ({
       <SelectTrigger className={cn("w-full", className)}>
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent className="surface-3d overflow-visible border-0 bg-white dark:bg-primary-950">
         {options.map((option) => (
           <SelectItem key={String(option.value)} value={String(option.value)}>
             {option.label}

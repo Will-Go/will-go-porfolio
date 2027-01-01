@@ -23,7 +23,7 @@ export default function ColorField({
   return (
     <div>
       <p className={LABEL_CLASS}>{label}</p>
-      <div className="flex items-center gap-2 rounded-xl border border-gray-200 dark:border-primary-700 bg-white dark:bg-primary-950/40 px-3 py-2">
+      <div className="surface-3d flex min-h-11 items-center gap-3 rounded-xl bg-white px-3 py-2 dark:bg-primary-950/40">
         <input
           data-testid={`${testId}-hex`}
           value={value}
@@ -40,7 +40,7 @@ export default function ColorField({
           type="color"
           value={isValidHexColor(value) ? value : "#000000"}
           onChange={(event) => onPicker(event.target.value)}
-          className="size-8 cursor-pointer rounded-md border border-gray-200 dark:border-primary-700 bg-transparent p-0"
+          className="surface-3d-chip size-11 min-h-11 min-w-11 cursor-pointer rounded-md bg-transparent p-0"
         />
       </div>
     </div>

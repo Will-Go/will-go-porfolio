@@ -36,8 +36,8 @@ export default function AppsPage() {
   ];
 
   return (
-    <div className="relative px-6 pt-28 pb-16 selection:bg-slate-300 selection:text-black md:px-12">
-      <div className="mx-auto max-w-5xl space-y-10">
+    <div className="relative pt-24 pb-40 pl-6 pr-[7.5rem] selection:bg-slate-300 selection:text-black md:pt-28 md:pb-44 md:pl-12 md:pr-32">
+      <div className="mx-auto max-w-5xl space-y-6 md:space-y-10">
         <header className="max-w-2xl space-y-3">
           <h1 className="font-display text-3xl font-semibold tracking-tight text-gray-950 md:text-4xl dark:text-white">
             {t("title")}
@@ -47,7 +47,7 @@ export default function AppsPage() {
           </p>
         </header>
 
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
           {apps.map((app) => (
             <li key={app.href}>
               <Button
@@ -57,7 +57,7 @@ export default function AppsPage() {
                 className="h-full min-h-11 w-full flex-col items-start justify-start gap-0 whitespace-normal p-6 text-left"
               >
                 <Link href={app.href}>
-                  <span className="mb-4 flex size-11 items-center justify-center rounded-lg border border-gray-200 text-gray-800 dark:border-white/15 dark:text-white">
+                  <span className="surface-3d mb-4 flex size-11 items-center justify-center rounded-lg bg-white text-gray-800 dark:bg-white/[0.03] dark:text-white">
                     {app.icon}
                   </span>
                   <h2 className="font-display text-xl font-semibold text-gray-950 dark:text-white">

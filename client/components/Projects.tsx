@@ -23,12 +23,12 @@ function Projects() {
     <div className="flex w-full max-w-none flex-col items-center md:px-4">
       <div className="relative z-10 flex w-full shrink-0 flex-col items-center gap-2 text-center">
         <Reveal animationType="slideDown" duration={1} easing="backOut">
-          <div className="flex items-center justify-center gap-3">
+          <div className="mx-auto flex w-full max-w-[calc(100vw-13rem)] flex-wrap items-center justify-center gap-3 sm:max-w-[calc(100vw-18rem)]">
             <FaGithub
               aria-hidden
               className="shrink-0 text-3xl text-accent-500"
             />
-            <h2 className="bg-gradient-to-r from-gray-800 via-accent-500 to-gray-900 bg-clip-text text-3xl font-bold text-transparent md:text-4xl dark:from-primary-100 dark:via-accent-400 dark:to-primary-200">
+            <h2 className="min-w-0 w-fit max-w-full text-balance bg-gradient-to-r from-gray-800 via-accent-500 to-gray-900 bg-clip-text text-3xl font-bold text-transparent md:text-4xl dark:from-primary-100 dark:via-accent-400 dark:to-primary-200">
               {t("projects.title")}
             </h2>
           </div>
@@ -43,7 +43,7 @@ function Projects() {
             duration={0.6}
             easing="easeOut"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent-500/30 bg-accent-500/10 px-3 py-1 dark:bg-accent-500/20">
+            <div className="surface-3d-chip inline-flex items-center gap-2 rounded-full bg-accent-500/10 px-3 py-1.5 dark:bg-accent-500/20">
               {hasFetchError ? (
                 <FaExclamationTriangle
                   aria-hidden

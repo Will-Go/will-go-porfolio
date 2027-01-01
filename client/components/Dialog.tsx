@@ -77,14 +77,20 @@ function Dialog({
           size={size}
         >
           <DialogHeader
-            className={cn(showCloseButton && "px-6 sm:pr-8 sm:pl-0", className)}
+            className={cn(
+              showCloseButton && "px-6 pr-14 sm:pr-14 sm:pl-0",
+              className,
+            )}
           >
             {title && <DialogTitle>{title}</DialogTitle>}
             {description && (
               <DialogDescription>{description}</DialogDescription>
             )}
           </DialogHeader>
-          <div className="flex-1 overflow-y-auto overscroll-contain min-h-0 px-1 -mx-1 py-1 -my-1">
+          <div
+            data-lenis-prevent
+            className="flex-1 overflow-y-auto overscroll-contain min-h-0 px-2 -mx-2 pt-2 pb-3 -mb-1"
+          >
             {children}
           </div>
           {(footer || showFooterCloseButton) && (

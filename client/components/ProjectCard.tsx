@@ -57,17 +57,17 @@ export default function ProjectCard({
   return (
     <Card
       className={cn(
-        "group relative flex h-full w-full flex-col overflow-hidden border p-0 transition-colors duration-500",
+        "group relative flex h-full w-full flex-col overflow-visible p-0 transition-colors duration-500",
         isActive
-          ? "border-accent-500/50 bg-white shadow-[0_24px_60px_-20px_rgba(1,65,255,0.35)] dark:border-accent-500/40 dark:bg-primary-900 dark:shadow-[0_24px_60px_-20px_rgba(1,65,255,0.25)]"
-          : "cursor-pointer border-gray-200/80 bg-white/95 hover:border-accent-500/30 dark:border-primary-700/40 dark:bg-primary-900/70",
+          ? "surface-3d-accent bg-white dark:bg-primary-900"
+          : "cursor-pointer bg-white/95 dark:bg-primary-900/70",
       )}
       {...motionProps}
     >
       <div
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-500",
+          "pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] opacity-0 transition-opacity duration-500",
           isActive && "opacity-100",
         )}
       >
@@ -163,11 +163,11 @@ export default function ProjectCard({
                     : t("projects.projectCard.categories")}
                 </span>
               </div>
-              <div className="flex flex-wrap gap-1">
+              <div className="flex flex-wrap gap-2">
                 {categories.map((category, i) => (
                   <span
                     key={i}
-                    className="inline-flex items-center rounded-full border border-blue-200/80 bg-blue-50/90 px-2 py-0.5 text-xs font-medium text-blue-800 transition-colors duration-300 dark:border-blue-700/50 dark:bg-blue-950/40 dark:text-blue-200"
+                    className="surface-3d-chip inline-flex items-center rounded-full bg-blue-50/90 px-2 py-1 text-xs font-medium text-blue-800 transition-colors duration-300 dark:bg-blue-950/40 dark:text-blue-200"
                   >
                     {(isSpanish && CATEGORY_LABELS_ES[category]) ||
                       firstLetterCap(category)}
@@ -190,13 +190,13 @@ export default function ProjectCard({
                     : t("projects.projectCard.technologies")}
                 </span>
               </div>
-              <div className="flex flex-wrap gap-1">
+              <div className="flex flex-wrap gap-2">
                 {technologies
                   .slice(0, MAX_TECHNOLOGIES)
                   .map((technology, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center rounded-full border border-gray-200/80 bg-gray-50/90 px-2 py-0.5 text-xs font-medium text-gray-700 transition-colors duration-300 dark:border-primary-700/50 dark:bg-primary-950/50 dark:text-primary-200"
+                      className="surface-3d-chip inline-flex items-center rounded-full bg-gray-50/90 px-2 py-1 text-xs font-medium text-gray-700 transition-colors duration-300 dark:bg-primary-950/50 dark:text-primary-200"
                     >
                       {firstLetterCap(technology)}
                     </span>

@@ -28,7 +28,7 @@ export default function SkillsSortOptions({
     <div
       role="group"
       aria-labelledby={labelId}
-      className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
+      className="flex flex-wrap items-center justify-center gap-2"
     >
       <span
         id={labelId}
@@ -36,7 +36,7 @@ export default function SkillsSortOptions({
       >
         {t("sortOrder")}
       </span>
-      <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         {SORT_OPTIONS.map((option) => (
           <Button
             key={option}

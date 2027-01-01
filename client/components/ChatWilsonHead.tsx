@@ -26,7 +26,8 @@ const SIZE_CLASS = {
   header: "h-14 w-12",
   stage:
     "h-[156px] w-[120px] max-[767px]:h-[128px] max-[767px]:w-[104px] [@media(max-height:820px)]:h-[112px] [@media(max-height:820px)]:w-[86px]",
-  companion: "h-[136px] w-[104px]",
+  companion:
+    "h-[136px] w-[104px] max-[767px]:h-[80px] max-[767px]:w-[64px] max-[767px]:[@media(max-height:700px)]:h-[64px] max-[767px]:[@media(max-height:700px)]:w-[52px]",
 } as const;
 
 // Pulled back so the neck stays inside the canvas when the head looks down,
@@ -98,10 +99,11 @@ const ChatWilsonHead = forwardRef<HTMLButtonElement, ChatWilsonHeadProps>(
             width={size === "stage" || size === "companion" ? 96 : 40}
             height={size === "stage" || size === "companion" ? 96 : 40}
             className={cn(
-              "mx-auto rounded-full object-cover",
-              size === "stage" || size === "companion"
-                ? "mt-6 h-20 w-20"
-                : "h-10 w-10",
+              "surface-3d-circle mx-auto rounded-full object-cover",
+              size === "stage" && "mt-6 h-20 w-20",
+              size === "companion" &&
+                "mt-4 h-16 w-16 max-[767px]:mt-2 max-[767px]:h-12 max-[767px]:w-12",
+              size !== "stage" && size !== "companion" && "h-10 w-10",
             )}
           />
         )}

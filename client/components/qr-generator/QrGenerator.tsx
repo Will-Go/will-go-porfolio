@@ -213,9 +213,9 @@ export default function QrGenerator() {
         </Reveal>
 
         <Reveal animationType="fadeUp" delay={0.15} duration={0.8}>
-          <div className={cn(APP_SURFACE, "overflow-hidden")}>
-            <div className="border-b border-gray-200 px-2 py-2 overflow-x-auto dark:border-white/10">
-              <div className="flex items-center gap-1 min-w-max">
+          <div className={cn(APP_SURFACE, "overflow-visible")}>
+            <div className="overflow-x-auto border-b border-gray-200 px-3 pt-3 pb-4 dark:border-white/10">
+              <div className="flex min-w-max items-center gap-3 pb-1">
                 {types.map((item) => {
                   const active = contentType === item.id;
                   return (
@@ -239,7 +239,7 @@ export default function QrGenerator() {
             </div>
 
             <div className="grid grid-cols-1 gap-5 p-4 md:p-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-              <div className="order-1 min-w-0 rounded-xl border border-gray-200 bg-white px-5 py-4 dark:border-white/10 dark:bg-transparent md:px-6 lg:col-start-1 lg:row-start-1">
+              <div className="surface-3d order-1 min-w-0 rounded-xl bg-white px-5 py-4 dark:bg-transparent md:px-6 lg:col-start-1 lg:row-start-1">
                 <div className="space-y-3">
                   <ContentFields />
                 </div>
@@ -259,7 +259,7 @@ export default function QrGenerator() {
                       />
                     </FrameShell>
                   ) : (
-                    <div className="flex size-[168px] items-center justify-center rounded-xl border border-gray-200 bg-gray-50 md:size-[220px] dark:border-white/10 dark:bg-white/[0.03]">
+                    <div className="surface-3d flex size-[168px] items-center justify-center rounded-xl bg-gray-50 md:size-[220px] dark:bg-white/[0.03]">
                       <div
                         className="size-[128px] opacity-40 md:size-[180px]"
                         aria-hidden="true"
@@ -274,7 +274,7 @@ export default function QrGenerator() {
                   ref={formatMenuRef}
                   className="relative w-full max-w-[168px] md:max-w-[240px]"
                 >
-                  <div className="flex gap-1">
+                  <div className="flex gap-3 pb-2">
                     <Button
                       type="button"
                       variant="outline"
@@ -282,7 +282,7 @@ export default function QrGenerator() {
                       rounded="xl"
                       disabled={!canGenerate || isDownloading}
                       onClick={() => handleDownload(downloadFormat)}
-                      className="flex-1 rounded-r-none"
+                      className="min-h-11 flex-1"
                     >
                       <FaDownload />
                       {isDownloading ? t("downloading") : downloadLabel}
@@ -296,13 +296,12 @@ export default function QrGenerator() {
                       aria-expanded={formatMenuOpen}
                       disabled={!canGenerate || isDownloading}
                       onClick={() => setFormatMenuOpen((open) => !open)}
-                      className="rounded-l-none"
                     >
                       <FaChevronDown className="mx-auto" />
                     </Button>
                   </div>
                   {formatMenuOpen && (
-                    <div className="absolute left-0 right-0 z-10 mt-2 overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-white/10 dark:bg-primary-950">
+                    <div className="surface-3d absolute left-0 right-0 z-10 mt-3 flex flex-col gap-2 overflow-visible rounded-xl bg-white p-2 pb-3 dark:bg-primary-950">
                       {(
                         [
                           ["png", t("downloadPng")],
@@ -314,13 +313,13 @@ export default function QrGenerator() {
                           key={id}
                           type="button"
                           variant="outline"
-                          size="sm"
+                          size="xl"
                           rounded="lg"
                           onClick={() => {
                             setDownloadFormat(id);
                             void handleDownload(id);
                           }}
-                          className="w-full justify-start px-4"
+                          className="min-h-11 w-full justify-start px-4"
                         >
                           {label}
                         </Button>
@@ -344,7 +343,7 @@ export default function QrGenerator() {
                 <Accordion type="single" collapsible defaultValue="design">
                   <AccordionItem
                     value="design"
-                    className="rounded-xl border border-gray-200 bg-white px-5 last:border-b last:border-gray-200 dark:border-white/10 dark:last:border-white/10 dark:bg-transparent md:px-6"
+                    className="surface-3d overflow-visible rounded-xl bg-white px-5 last:border-b-0 dark:bg-transparent md:px-6"
                   >
                     <AccordionTrigger
                       data-testid="qr-accordion-design"
@@ -352,8 +351,8 @@ export default function QrGenerator() {
                     >
                       {t("design")}
                     </AccordionTrigger>
-                    <AccordionContent className="pb-5">
-                      <div className="flex items-center gap-6 border-b border-gray-200 dark:border-primary-800">
+                    <AccordionContent className="overflow-visible pt-4 pb-6">
+                      <div className="flex flex-wrap items-center gap-3 overflow-visible border-b border-gray-200 pt-1 pb-3 dark:border-primary-800">
                         {designTabs.map((tab) => (
                           <Button
                             key={tab.id}
@@ -372,7 +371,7 @@ export default function QrGenerator() {
                         ))}
                       </div>
 
-                      <div className="pt-5">
+                      <div className="overflow-visible pt-5 pb-1">
                         {designTab === "frame" && <FrameTabContent />}
                         {designTab === "logo" && <LogoTabContent />}
                         {designTab === "style" && <StyleTabContent />}

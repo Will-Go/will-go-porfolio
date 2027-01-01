@@ -12,9 +12,9 @@ function Experience() {
     <div className="flex flex-col items-center justify-center gap-6 px-0 py-4 md:px-4 md:py-8">
       <Reveal animationType="slideDown" duration={1} easing="backOut">
         <div className="max-w-4xl text-center">
-          <div className="flex items-center justify-center gap-3">
-            <FaBriefcase className="text-3xl text-accent-500" />
-            <h2 className="bg-linear-to-r from-gray-800 via-accent-500 to-gray-900 bg-clip-text text-3xl font-bold text-transparent md:text-4xl dark:from-primary-100 dark:via-accent-400 dark:to-primary-200">
+          <div className="mx-auto flex w-full max-w-[calc(100vw-13rem)] flex-wrap items-center justify-center gap-3 sm:max-w-[calc(100vw-18rem)]">
+            <FaBriefcase className="shrink-0 text-3xl text-accent-500" />
+            <h2 className="min-w-0 w-fit max-w-full text-balance bg-linear-to-r from-gray-800 via-accent-500 to-gray-900 bg-clip-text text-3xl font-bold text-transparent md:text-4xl dark:from-primary-100 dark:via-accent-400 dark:to-primary-200">
               {tExperience("title")}
             </h2>
           </div>

@@ -51,7 +51,7 @@ export default function FormatToggles({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3 pb-2">
         <p className="text-sm font-semibold tracking-[0.14em] uppercase text-gray-500 dark:text-primary-400">
           {labels.title}
         </p>
@@ -106,7 +106,7 @@ export default function FormatToggles({
           <legend className="text-sm font-medium text-gray-800 dark:text-primary-200 mb-2">
             {labels.separator}
           </legend>
-          <div className="flex gap-2">
+          <div className="flex gap-3 pb-2">
             {(
               [
                 ["newline", labels.newline],

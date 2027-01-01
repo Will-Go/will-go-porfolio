@@ -43,7 +43,7 @@ export default function CountControl({
       >
         {labels.label}
       </label>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-3 pb-2">
         <Button
           type="button"
           variant="outline"
@@ -73,13 +73,12 @@ export default function CountControl({
           aria-invalid={Boolean(error)}
           aria-describedby="uuid-count-helper"
           className={cn(
-            "w-full min-h-11 px-4 text-center text-base font-mono rounded-xl",
-            "bg-gray-50 dark:bg-primary-950/50 border text-gray-900 dark:text-primary-100",
-            "focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent",
-            "disabled:opacity-50 disabled:cursor-not-allowed",
+            "min-h-11 w-full rounded-xl bg-gray-50 px-4 text-center font-mono text-base text-gray-900 dark:bg-primary-950/50 dark:text-primary-100",
+            "surface-3d focus:outline-none focus:ring-2",
+            "disabled:cursor-not-allowed disabled:opacity-50",
             error
-              ? "border-red-500 focus:ring-red-500"
-              : "border-gray-200 dark:border-primary-700",
+              ? "outline outline-2 outline-offset-2 outline-red-500 focus:outline-2 focus:outline-red-500 focus:ring-red-500"
+              : "focus:ring-accent-500",
           )}
         />
         <Button
@@ -106,7 +105,7 @@ export default function CountControl({
           {error}
         </p>
       )}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-3 pb-2">
         {PRESETS.map((preset) => {
           const active = numericValue === preset;
           return (

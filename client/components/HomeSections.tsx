@@ -14,16 +14,23 @@ import SectionSkeleton from "@/components/skeletons/SectionSkeleton";
 import { cn } from "@/utils/cn";
 
 // Sections grow with their content. The padding keeps content clear of the
-// fixed navbar above and, on phones, of the chat button below.
+// fixed navbar above and of the chat launcher below.
+// Top padding is at least 6rem so a snapped heading stays below the navbar
+// (about 4.8rem) with room to spare after section navigation.
+// Bottom padding clears the Wilson head (~7.5rem) plus the 1rem corner inset
+// and an 8px gap, so the last chips and controls can scroll fully above it.
 const sectionShellClass =
-  "relative flex min-h-dvh w-full flex-col items-center justify-center pt-16 pb-24 snap-start md:pt-24 md:pb-12";
+  "relative flex min-h-dvh w-full flex-col items-center justify-center overflow-visible pt-24 pb-40 snap-start max-md:justify-start md:pt-28 md:pb-44";
+
+// Tall sections keep chips and cards out of the launcher column on the right.
+const launcherClearClass = "pr-[6.5rem] md:pr-28";
 
 const fadeShellClass = "flex w-full flex-col justify-center";
 
 export default function HomeSections() {
   return (
     <>
-      <div className="relative animate-fade-in overflow-x-clip px-4 pb-16 selection:bg-slate-300 selection:text-black md:px-8 md:pb-8">
+      <div className="relative animate-fade-in overflow-x-clip px-4 pb-16 selection:bg-slate-300 selection:text-black md:px-8 md:pb-16">
         <div
           aria-hidden
           className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
@@ -31,11 +38,7 @@ export default function HomeSections() {
           <HeroMorphOrb />
         </div>
         <div className="relative flex flex-col">
-          <section
-            id="home"
-            data-snap-section
-            className={cn(sectionShellClass, "max-md:pt-24")}
-          >
+          <section id="home" data-snap-section className={sectionShellClass}>
             <FadeInOut
               distance={80}
               threshold={2}
@@ -51,7 +54,11 @@ export default function HomeSections() {
               </Reveal>
             </FadeInOut>
           </section>
-          <section id="about" data-snap-section className={sectionShellClass}>
+          <section
+            id="about"
+            data-snap-section
+            className={cn(sectionShellClass, launcherClearClass)}
+          >
             <FadeInOut distance={20} threshold={2} className={fadeShellClass}>
               <Reveal
                 animationType="fadeIn"
@@ -66,7 +73,7 @@ export default function HomeSections() {
           <section
             id="projects"
             data-snap-section
-            className={cn(sectionShellClass, "md:pt-20 md:pb-8")}
+            className={cn(sectionShellClass, launcherClearClass)}
           >
             <FadeInOut distance={20} threshold={0.1} className={fadeShellClass}>
               <Reveal
@@ -81,7 +88,11 @@ export default function HomeSections() {
               </Reveal>
             </FadeInOut>
           </section>
-          <section id="skills" data-snap-section className={sectionShellClass}>
+          <section
+            id="skills"
+            data-snap-section
+            className={cn(sectionShellClass, launcherClearClass)}
+          >
             <FadeInOut distance={30} threshold={0.1} className={fadeShellClass}>
               <Reveal
                 animationType="slideLeft"
@@ -99,7 +110,7 @@ export default function HomeSections() {
           <section
             id="education"
             data-snap-section
-            className={sectionShellClass}
+            className={cn(sectionShellClass, launcherClearClass)}
           >
             <FadeInOut distance={30} threshold={0.1} className={fadeShellClass}>
               <Reveal
@@ -116,7 +127,7 @@ export default function HomeSections() {
           <section
             id="experience"
             data-snap-section
-            className="relative flex min-h-dvh w-full flex-col items-center justify-center pt-16 pb-8 snap-start md:pt-20"
+            className={cn(sectionShellClass, launcherClearClass)}
           >
             <div className="relative w-full">
               <Experience />

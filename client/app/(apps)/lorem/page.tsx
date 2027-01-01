@@ -99,7 +99,7 @@ export default function LoremPage() {
         >
           <div className={APP_SURFACE_PAD}>
             <div className="space-y-4">
-              <div className="flex flex-col  sm:flex-row gap-4 items-center sm:items-end">
+              <div className="flex flex-col items-center gap-4 pb-2 sm:flex-row sm:items-end">
                 <div className="flex-1 w-full">
                   <label
                     htmlFor="word-count"
@@ -116,12 +116,12 @@ export default function LoremPage() {
                     onChange={handleInputChange}
                     onKeyPress={handleKeyPress}
                     className={cn(
-                      "w-full px-4 py-3 bg-gray-50 dark:bg-primary-900/50 border rounded-lg text-gray-900 dark:text-primary-100 placeholder-gray-400 dark:placeholder-primary-500",
-                      "focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent",
+                      "min-h-11 w-full rounded-lg bg-gray-50 px-4 py-3 text-gray-900 placeholder-gray-400 dark:bg-primary-900/50 dark:text-primary-100 dark:placeholder-primary-500",
+                      "surface-3d focus:outline-none focus:ring-2",
                       "transition-all duration-200",
                       inputError
-                        ? "border-red-500 focus:ring-red-500"
-                        : "border-gray-200 dark:border-primary-700",
+                        ? "outline outline-2 outline-offset-2 outline-red-500 focus:outline-2 focus:outline-red-500 focus:ring-red-500"
+                        : "focus:ring-accent-500",
                     )}
                     placeholder={t("wordCountPlaceholder")}
                   />
@@ -142,7 +142,7 @@ export default function LoremPage() {
                 </Button>
               </div>
 
-              <div className="flex items-center justify-between border-t border-gray-200 pt-2 dark:border-white/10">
+              <div className="flex items-center justify-between border-t border-gray-200 pt-3 dark:border-white/10">
                 <p className="text-sm text-gray-500 dark:text-primary-400">
                   {t("currentCount")}{" "}
                   <span className="font-semibold text-accent-600 dark:text-accent-400">
@@ -184,7 +184,7 @@ export default function LoremPage() {
                 </div>
               </div>
 
-              <div className="min-h-[200px] rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-black/20">
+              <div className="surface-3d min-h-[200px] rounded-lg bg-gray-50 p-4 dark:bg-black/20">
                 <p className="text-gray-700 dark:text-primary-300 leading-relaxed whitespace-pre-wrap break-words">
                   {generatedText || t("placeholderText")}
                 </p>

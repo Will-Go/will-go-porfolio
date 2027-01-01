@@ -69,7 +69,7 @@ export default function ExperienceTimeline({
           style={{ scaleY: lineScaleY, opacity: lineOpacity }}
         />
 
-        <div className="absolute left-1/2 z-10 hidden h-4 w-4 -translate-x-1/2 -translate-y-2 rounded-full border-4 border-gray-50 bg-accent-500 md:block dark:border-primary-950" />
+        <div className="absolute left-1/2 z-10 hidden h-4 w-4 -translate-x-1/2 -translate-y-2 rounded-full surface-3d-circle bg-accent-500 md:block" />
 
         <div className="flex flex-col gap-6">
           {experiences.map((experience, index) => {
@@ -94,7 +94,7 @@ export default function ExperienceTimeline({
           })}
         </div>
 
-        <div className="absolute bottom-0 left-1/2 hidden h-8 w-8 translate-y-8 -translate-x-1/2 items-center justify-center rounded-full border-2 border-accent-500 bg-gray-50 md:flex dark:bg-primary-900">
+        <div className="absolute bottom-0 left-1/2 hidden h-8 w-8 translate-y-8 -translate-x-1/2 items-center justify-center rounded-full surface-3d-circle bg-gray-50 md:flex dark:bg-primary-900">
           <FaRoad className="text-sm text-accent-500" />
         </div>
       </div>
@@ -139,7 +139,7 @@ function TimelineItem({
     <div className="relative">
       <motion.div
         data-motion-reveal
-        className="absolute top-8 left-1/2 z-20 hidden h-5 w-5 -translate-x-1/2 rounded-full border-4 border-gray-50 bg-accent-400 shadow-lg shadow-accent-500/30 md:block dark:border-primary-950"
+        className="absolute top-8 left-1/2 z-20 hidden h-5 w-5 -translate-x-1/2 rounded-full surface-3d-circle bg-accent-400 md:block"
         style={{ scale: dotScale, opacity: dotOpacity }}
       />
 

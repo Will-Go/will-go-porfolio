@@ -131,7 +131,7 @@ export function SkillsPanel() {
       <SkillsDialog isOpen={isDialogOpen} setIsOpen={setIsDialogOpen} />
 
       <div className="flex items-center gap-2 text-sm">
-        <span className="rounded-full border border-accent-500/30 bg-accent-500/70 px-3 py-1 text-black! dark:bg-accent-500/20 dark:text-blue-200!">
+        <span className="surface-3d-chip rounded-full bg-accent-500/70 px-3 py-1 pb-1.5 text-black! dark:bg-accent-500/20 dark:text-blue-200!">
           {t("skills.technologies", { count: skills.length })}
         </span>
       </div>

@@ -50,7 +50,7 @@ export function StationClickHint({
         >
           <ClickCursorIcon />
         </motion.div>
-        <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-accent-500/35 text-white text-xs font-medium whitespace-nowrap shadow-[0_0_16px_rgba(1,65,255,0.2)]">
+        <span className="dark surface-3d-chip px-3 py-1 pb-1.5 rounded-full bg-black/70 backdrop-blur-md text-white text-xs font-medium whitespace-nowrap">
           {label}
         </span>
       </motion.div>

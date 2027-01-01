@@ -54,7 +54,7 @@ function Footer({ isMobileOrTablet = false }: IFooterProps) {
       <div className="absolute inset-0 bg-gradient-to-t  dark:from-primary-950/80! to-transparent"></div>
       <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-1/6 h-0.5 transition-all duration-300 ease-in-out group-hover/footer:w-5/6 bg-gradient-to-r from-transparent  via-accent-500! to-transparent"></div>
 
-      <div className="relative max-w-6xl mx-auto px-6 pt-12 pb-24 md:pb-12">
+      <div className="relative max-w-6xl mx-auto pt-12 pb-40 pl-6 pr-[7.5rem] md:pb-44 md:pr-32">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
           {/* Brand Section */}
           <Reveal animationType="fadeRight" duration={0.8} easing="easeOut">
@@ -133,7 +133,7 @@ function Footer({ isMobileOrTablet = false }: IFooterProps) {
                         {icon}
                         {/* Tooltip */}
                         <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 md:left-auto md:-right-2 md:translate-x-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                          <div className="bg-gray-900 dark:bg-primary-900 text-white dark:text-primary-200 text-xs px-2 py-1 rounded border border-gray-700 dark:border-primary-700/60 whitespace-nowrap">
+                          <div className="surface-3d-chip bg-gray-900 dark:bg-primary-900 text-white dark:text-primary-200 text-xs px-2 py-1 rounded whitespace-nowrap">
                             {label}
                           </div>
                           <div className="absolute top-full left-1/2 transform -translate-x-1/2 md:left-auto md:right-3.5 md:translate-x-0 w-2 h-2 bg-gray-900 dark:bg-primary-900 border-r border-b border-gray-700 dark:border-primary-700/60 rotate-45 -mt-1"></div>

@@ -21,7 +21,9 @@ function sameSnapshot(
     current.exhausted === next.exhausted &&
     current.grounded === next.grounded &&
     current.mood === next.mood &&
-    Math.abs(current.stamina - next.stamina) < 0.004
+    Math.abs(current.stamina - next.stamina) < 0.004 &&
+    !(next.stamina >= 1 && current.stamina < 1) &&
+    !(next.stamina <= 0 && current.stamina > 0)
   );
 }
 

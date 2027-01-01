@@ -19,21 +19,21 @@ export default function ProtectedPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br bg-primary dark:bg-transparent! from-primary-950 via-primary-900 to-accent-900/40 flex items-center justify-center p-4 sm:p-6">
+    <div className="dark min-h-screen bg-gradient-to-br bg-primary from-primary-950 via-primary-900 to-accent-900/40 flex items-center justify-center p-4 sm:p-6">
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6 }}
         className="w-full max-w-lg sm:max-w-2xl"
       >
-        <div className="bg-gradient-to-br from-primary-900/80 via-primary-950/90 to-accent-900/20 backdrop-blur-lg border border-primary-700/60 rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl ring-4 ring-accent-800/30">
+        <div className="surface-3d bg-gradient-to-br from-primary-900/80 via-primary-950/90 to-accent-900/20 backdrop-blur-lg rounded-2xl sm:rounded-3xl p-6 pb-8 sm:p-8 sm:pb-10">
           {/* Header */}
           <div className="text-center mb-6 sm:mb-8">
             <motion.div
               initial={{ scale: 0, rotate: -180 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-              className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-accent-500/20 to-green-500/20 rounded-full mb-4 sm:mb-6"
+              className="surface-3d-circle inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-accent-500/20 to-green-500/20 rounded-full mb-4 sm:mb-6"
             >
               <FaCrown className="text-accent-400 text-2xl sm:text-3xl" />
             </motion.div>
@@ -53,7 +53,7 @@ export default function ProtectedPage() {
             className="space-y-6"
           >
             {/* Welcome Message */}
-            <div className="bg-primary-900/40 rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-primary-800/40 text-center">
+            <div className="surface-3d bg-primary-900/40 rounded-xl sm:rounded-2xl p-4 pb-5 sm:p-6 sm:pb-7 text-center">
               <h2 className="text-lg sm:text-xl font-semibold text-primary-100 mb-3">
                 {t("thankYou")}
               </h2>
@@ -63,7 +63,7 @@ export default function ProtectedPage() {
             </div>
 
             {/* Connect Section */}
-            <div className="bg-accent-900/20 rounded-xl p-4 sm:p-6 border border-accent-800/30 text-center">
+            <div className="surface-3d bg-accent-900/20 rounded-xl p-4 pb-5 sm:p-6 sm:pb-7 text-center">
               <h3 className="text-lg sm:text-xl font-medium text-accent-200 mb-4">
                 {t("letsConnect")}
               </h3>

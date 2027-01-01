@@ -40,7 +40,7 @@ export default async function Layout({
           <main id="main-content" className="min-h-screen" tabIndex={-1}>
             {children}
           </main>
-          <ChatBubble />
+          <ChatBubble isMobileOrTablet={isMobileOrTablet} />
         </ChatBotProvider>
 
         <Footer isMobileOrTablet={isMobileOrTablet} />

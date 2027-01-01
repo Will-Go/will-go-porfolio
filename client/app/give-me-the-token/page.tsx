@@ -98,7 +98,7 @@ export default function AuthTokenPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br bg-primary dark:bg-transparent! from-primary-950 via-primary-900 to-accent-900/40 flex items-center justify-center p-4 sm:p-6">
+    <div className="dark min-h-screen bg-gradient-to-br bg-primary from-primary-950 via-primary-900 to-accent-900/40 flex items-center justify-center p-4 sm:p-6">
       {/* Back Button */}
       <Button
         asChild
@@ -124,14 +124,14 @@ export default function AuthTokenPage() {
         transition={{ duration: 0.6 }}
         className="w-full max-w-sm sm:max-w-md"
       >
-        <div className="bg-gradient-to-br from-primary-900/80 via-primary-950/90 to-accent-900/20 backdrop-blur-lg border border-primary-700/60 rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl ring-4 ring-accent-800/30">
+        <div className="surface-3d bg-gradient-to-br from-primary-900/80 via-primary-950/90 to-accent-900/20 backdrop-blur-lg rounded-2xl sm:rounded-3xl p-6 pb-8 sm:p-8 sm:pb-10">
           {/* Header */}
           <div className="text-center mb-6 sm:mb-8">
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-              className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-accent-500/20 rounded-full mb-3 sm:mb-4"
+              className="surface-3d-circle inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-accent-500/20 rounded-full mb-3 sm:mb-4"
             >
               <FaLock className="text-accent-400 text-xl sm:text-2xl" />
             </motion.div>
@@ -147,7 +147,7 @@ export default function AuthTokenPage() {
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-red-400 text-xs sm:text-sm text-center mb-4 bg-red-500/10 border border-red-500/20 rounded-lg p-2 sm:p-3"
+              className="surface-3d text-red-400 text-xs sm:text-sm text-center mb-4 bg-red-500/10 ring-1 ring-red-500/50 rounded-lg p-2 pb-3 sm:p-3 sm:pb-4"
             >
               {error}
             </motion.div>
@@ -167,14 +167,14 @@ export default function AuthTokenPage() {
                   type={showCode ? "text" : "password"}
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
-                  className="w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-primary-900/50 border border-primary-800 rounded-lg sm:rounded-xl text-primary-100 placeholder-primary-500 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all duration-200 text-sm sm:text-base"
+                  className="surface-3d min-h-11 w-full px-3 py-2.5 pr-14 sm:px-4 sm:py-3 sm:pr-14 bg-primary-900/50 rounded-lg sm:rounded-xl text-primary-100 placeholder-primary-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-all duration-200 text-sm sm:text-base"
                   placeholder={t("placeholder")}
                   disabled={loading}
                 />
                 <Button
                   type="button"
                   variant="outline"
-                  size="icon"
+                  size="iconLg"
                   rounded="full"
                   onClick={() => setShowCode(!showCode)}
                   className="absolute right-1 top-1/2 -translate-y-1/2 text-primary-400"

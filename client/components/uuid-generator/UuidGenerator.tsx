@@ -258,7 +258,7 @@ export default function UuidGenerator() {
               </span>
             </Button>
 
-            <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-3 pb-2">
               <CopyAction
                 text={primaryFormatted}
                 label={t("copy")}
@@ -394,7 +394,7 @@ export default function UuidGenerator() {
                 <h2 className="text-lg font-semibold text-gray-800 dark:text-primary-100">
                   {t("bulk.title")}
                 </h2>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-3 pb-2">
                   <CopyAction
                     text={bulkText}
                     label={t("copyAll")}
@@ -410,7 +410,7 @@ export default function UuidGenerator() {
                 readOnly
                 value={bulkText}
                 aria-label={t("bulk.title")}
-                className="w-full min-h-[200px] max-h-[400px] rounded-xl border border-gray-200 dark:border-primary-800 bg-gray-50 dark:bg-primary-950/40 p-4 font-mono text-sm text-gray-800 dark:text-primary-100"
+                className="surface-3d min-h-[200px] max-h-[400px] w-full rounded-xl bg-gray-50 p-4 font-mono text-sm text-gray-800 dark:bg-primary-950/40 dark:text-primary-100"
               />
             </section>
           </Reveal>
@@ -464,7 +464,7 @@ export default function UuidGenerator() {
               {t(`about.${version}.body`)}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="rounded-xl bg-gray-50 dark:bg-primary-950/40 p-4">
+              <div className="surface-3d rounded-xl bg-gray-50 p-4 dark:bg-primary-950/40">
                 <h3 className="text-sm font-semibold text-gray-800 dark:text-primary-200">
                   {t("about.use")}
                 </h3>
@@ -472,7 +472,7 @@ export default function UuidGenerator() {
                   {t(`about.${version}.use`)}
                 </p>
               </div>
-              <div className="rounded-xl bg-gray-50 dark:bg-primary-950/40 p-4">
+              <div className="surface-3d rounded-xl bg-gray-50 p-4 dark:bg-primary-950/40">
                 <h3 className="text-sm font-semibold text-gray-800 dark:text-primary-200">
                   {t("about.avoid")}
                 </h3>

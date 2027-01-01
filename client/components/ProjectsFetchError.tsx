@@ -19,7 +19,7 @@ export default function ProjectsFetchError({
     <div
       role="alert"
       className={cn(
-        "flex w-full max-w-2xl flex-col items-center gap-3 rounded-xl border border-red-300 bg-white px-4 py-3 text-center sm:flex-row sm:text-left dark:border-red-500/40 dark:bg-primary-900",
+        "surface-3d flex w-full max-w-2xl flex-col items-center gap-3 overflow-visible rounded-xl bg-white px-4 py-3 text-center sm:flex-row sm:text-left dark:bg-primary-900",
         className,
       )}
     >
