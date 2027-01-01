@@ -4,17 +4,22 @@ import { motion } from "framer-motion";
 import { Html } from "@react-three/drei";
 import { ClickCursorIcon } from "./ClickCursorIcon";
 
-interface IStationClickHintProps {
+export interface IStationClickHintProps {
   visible: boolean;
   label: string;
+  position?: [number, number, number];
 }
 
-export function StationClickHint({ visible, label }: IStationClickHintProps) {
+export function StationClickHint({
+  visible,
+  label,
+  position = [0, 1.35, 0.85],
+}: IStationClickHintProps) {
   if (!visible) return null;
 
   return (
     <Html
-      position={[0, 1.35, 0.85]}
+      position={position}
       center
       distanceFactor={7}
       zIndexRange={[1350, 1350]}

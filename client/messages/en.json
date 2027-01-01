@@ -360,10 +360,18 @@
     "moveRight": "Move right",
     "scrollToTravel": "to travel between stations",
     "scrollDownToAdvance": "scroll down to advance",
-    "clickPanelsToExplore": "follow the path & click the computers",
+    "clickPanelsToExplore": "follow the path & click each station",
     "clickComputer": "Click the computer",
+    "clickStation": {
+      "welcome": "Click the computer",
+      "about": "Click the portrait",
+      "projects": "Click the showcase",
+      "skills": "Click the workbench",
+      "education": "Click the bookshelf",
+      "experience": "Click the career desk"
+    },
     "press": "Press",
-    "releaseCursor": "to release cursor & click the computers",
+    "releaseCursor": "to release cursor & click each station",
     "welcome": {
       "title": "Welcome",
       "greeting": "{welcome}!",

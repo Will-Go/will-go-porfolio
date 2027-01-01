@@ -26,12 +26,12 @@ import {
   WALK_FOV,
   WELCOME_ZONE,
   STATIONS,
-  STATION_COLLIDER,
   SCROLL_ARRIVAL_DISTANCE,
   SCROLL_TRAVEL_DURATION,
   SCROLL_LOOK_Y,
   SCROLL_COOLDOWN,
   getStationBoxColliders,
+  getStationWorldCollider,
 } from "./constants";
 import { moveWithBoxCollisions } from "./collision";
 import {
@@ -160,16 +160,17 @@ export default function Player({
   // center-ray can detect what the player is aiming at while pointer-locked.
   useEffect(() => {
     const targets = STATIONS.map((station) => {
+      const collider = getStationWorldCollider(station.id);
       const geo = new THREE.BoxGeometry(
-        STATION_COLLIDER.halfWidth * 2,
-        STATION_COLLIDER.height,
-        STATION_COLLIDER.halfDepth * 2,
+        collider.halfWidth * 2 + 0.35,
+        collider.height + 0.2,
+        collider.halfDepth * 2 + 0.35,
       );
       const mat = new THREE.MeshBasicMaterial({ visible: false });
       const mesh = new THREE.Mesh(geo, mat);
       mesh.position.set(
         station.position[0],
-        STATION_COLLIDER.centerY,
+        collider.centerY,
         station.position[2],
       );
       mesh.userData.sectionId = station.id;

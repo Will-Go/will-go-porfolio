@@ -360,10 +360,18 @@
     "moveRight": "Mover a la derecha",
     "scrollToTravel": "para viajar entre estaciones",
     "scrollDownToAdvance": "desplázate abajo para avanzar",
-    "clickPanelsToExplore": "sigue el camino y haz clic en las computadoras",
+    "clickPanelsToExplore": "sigue el camino y haz clic en cada estación",
     "clickComputer": "Haz clic en la computadora",
+    "clickStation": {
+      "welcome": "Haz clic en la computadora",
+      "about": "Haz clic en el retrato",
+      "projects": "Haz clic en la vitrina",
+      "skills": "Haz clic en el banco de trabajo",
+      "education": "Haz clic en la estantería",
+      "experience": "Haz clic en el escritorio"
+    },
     "press": "Presiona",
-    "releaseCursor": "para soltar el cursor y hacer clic en las computadoras",
+    "releaseCursor": "para soltar el cursor y hacer clic en cada estación",
     "welcome": {
       "title": "Bienvenido",
       "greeting": "¡{welcome}!",

@@ -9,6 +9,7 @@ import type * as THREE from "three";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/utils/cn";
 import VoxelComputerTable from "./VoxelComputerTable";
+import StationProp, { type StationPropId } from "./StationProp";
 import { StationClickHint } from "./StationClickHint";
 import {
   FaHome,
@@ -22,7 +23,10 @@ import {
 import {
   COMPUTER_Y,
   STATION_CIRCLE_RADIUS,
-  STATION_COLLIDER,
+  getStationCollider,
+  getStationFront,
+  getStationWorldCollider,
+  getStationYaw,
   type IStation,
 } from "./constants";
 
@@ -42,6 +46,26 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   experience: FaBriefcase,
 };
 
+export interface IStationProps {
+  station: IStation;
+  title: string;
+  hovered: boolean;
+  visited: boolean;
+  isNext: boolean;
+  panelOpen: boolean;
+  onClick: () => void;
+}
+
+function isStationPropId(id: string): id is StationPropId {
+  return (
+    id === "about" ||
+    id === "projects" ||
+    id === "skills" ||
+    id === "education" ||
+    id === "experience"
+  );
+}
+
 export function Station({
   station,
   title,
@@ -50,18 +74,15 @@ export function Station({
   isNext,
   panelOpen,
   onClick,
-}: {
-  station: IStation;
-  title: string;
-  hovered: boolean;
-  visited: boolean;
-  isNext: boolean;
-  panelOpen: boolean;
-  onClick: () => void;
-}) {
+}: IStationProps) {
   const tHint = useTranslations("threeExperience");
   const { camera } = useThree();
   const tableRef = useRef<THREE.Group>(null);
+  const collider = getStationCollider(station.id);
+  const worldCollider = getStationWorldCollider(station.id);
+  const yaw = getStationYaw(station.id);
+  const front = getStationFront(station.id);
+  const hintDistance = collider.halfDepth + 0.45;
   const floorMaterialRef = useRef<THREE.MeshBasicMaterial>(null);
   const ringMaterialRef = useRef<THREE.MeshBasicMaterial>(null);
   const playerInZoneRef = useRef(false);
@@ -166,32 +187,45 @@ export function Station({
         />
       </mesh>
 
-      <VoxelComputerTable
-        ref={tableRef}
-        onClick={onClick}
-        onPointerOver={handleOver}
-        onPointerOut={handleOut}
-      />
+      <group rotation-y={yaw}>
+        {isStationPropId(station.id) ? (
+          <StationProp
+            ref={tableRef}
+            stationId={station.id}
+            onClick={onClick}
+            onPointerOver={handleOver}
+            onPointerOut={handleOut}
+          />
+        ) : (
+          <VoxelComputerTable
+            ref={tableRef}
+            onClick={onClick}
+            onPointerOver={handleOver}
+            onPointerOut={handleOut}
+          />
+        )}
+      </group>
 
       {/* Invisible collision volume — resolved in Player.tsx */}
-      <mesh position={[0, STATION_COLLIDER.centerY, 0]} visible={false}>
+      <mesh position={[0, worldCollider.centerY, 0]} visible={false}>
         <boxGeometry
           args={[
-            STATION_COLLIDER.halfWidth * 2,
-            STATION_COLLIDER.height,
-            STATION_COLLIDER.halfDepth * 2,
+            worldCollider.halfWidth * 2,
+            worldCollider.height,
+            worldCollider.halfDepth * 2,
           ]}
         />
       </mesh>
 
       <StationClickHint
         visible={showClickHint}
-        label={tHint("clickComputer")}
+        label={tHint(`clickStation.${station.id}`)}
+        position={[front[0] * hintDistance, 1.35, front[1] * hintDistance]}
       />
 
       {/* Step + title label */}
       <Html
-        position={[0, 2.7, 0]}
+        position={[0, Math.max(2.7, collider.height + 0.45), 0]}
         center
         distanceFactor={9}
         zIndexRange={[1400, 1400]}

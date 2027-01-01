@@ -39,14 +39,69 @@ export const SCROLL_COOLDOWN = 0.12; // s; ignore extra wheel deltas mid-gesture
 // voxel_computer_table.glb placement (tuned for the model's native scale)
 export const COMPUTER_SCALE = 0.35;
 export const COMPUTER_Y = 0;
+export const STATION_PROP_SCALE = 1;
 
-// Station desk collision — XZ footprint around each VoxelComputerTable
-export const STATION_COLLIDER = {
+export interface IStationCollider {
+  halfWidth: number;
+  halfDepth: number;
+  height: number;
+  centerY: number;
+}
+
+// Welcome keeps the original desk volume. The other stations use the
+// measured footprint of their Blender props, plus a little padding.
+export const STATION_COLLIDER: IStationCollider = {
   halfWidth: 1.2,
   halfDepth: 1.2,
   height: 2,
   centerY: 1,
-} as const;
+};
+
+export const STATION_COLLIDERS: Record<string, IStationCollider> = {
+  welcome: STATION_COLLIDER,
+  about: { halfWidth: 0.95, halfDepth: 0.5, height: 2.15, centerY: 1.075 },
+  projects: { halfWidth: 1.15, halfDepth: 0.58, height: 1.85, centerY: 0.925 },
+  skills: { halfWidth: 1.05, halfDepth: 0.52, height: 1.95, centerY: 0.975 },
+  education: { halfWidth: 1.08, halfDepth: 0.48, height: 2.35, centerY: 1.175 },
+  experience: { halfWidth: 1.16, halfDepth: 0.56, height: 1.7, centerY: 0.85 },
+};
+
+export function getStationCollider(stationId: string): IStationCollider {
+  return STATION_COLLIDERS[stationId] ?? STATION_COLLIDER;
+}
+
+// Spawn sits on +Z of Welcome. Each later station faces the previous one so
+// the prop front greets the player arriving along the path.
+const STATION_SPAWN: [number, number, number] = [0, 0, 20.5];
+
+export function getStationYaw(stationId: string): number {
+  const index = STATIONS.findIndex((station) => station.id === stationId);
+  if (index < 0) return 0;
+  const station = STATIONS[index];
+  const from = index === 0 ? STATION_SPAWN : STATIONS[index - 1].position;
+  const dx = from[0] - station.position[0];
+  const dz = from[2] - station.position[2];
+  // Prop front is +Z. rotation.y = atan2(dx, dz) turns +Z toward (dx, dz).
+  return Math.atan2(dx, dz);
+}
+
+export function getStationFront(stationId: string): [number, number] {
+  const yaw = getStationYaw(stationId);
+  return [Math.sin(yaw), Math.cos(yaw)];
+}
+
+export function getStationWorldCollider(stationId: string): IStationCollider {
+  const collider = getStationCollider(stationId);
+  const yaw = getStationYaw(stationId);
+  const c = Math.abs(Math.cos(yaw));
+  const s = Math.abs(Math.sin(yaw));
+  return {
+    halfWidth: c * collider.halfWidth + s * collider.halfDepth,
+    halfDepth: s * collider.halfWidth + c * collider.halfDepth,
+    height: collider.height,
+    centerY: collider.centerY,
+  };
+}
 
 export interface IStationBoxCollider {
   centerX: number;
@@ -88,12 +143,15 @@ export const STATIONS: IStation[] = [
 ];
 
 export function getStationBoxColliders(): IStationBoxCollider[] {
-  return STATIONS.map((station) => ({
-    centerX: station.position[0],
-    centerZ: station.position[2],
-    halfWidth: STATION_COLLIDER.halfWidth,
-    halfDepth: STATION_COLLIDER.halfDepth,
-  }));
+  return STATIONS.map((station) => {
+    const collider = getStationWorldCollider(station.id);
+    return {
+      centerX: station.position[0],
+      centerZ: station.position[2],
+      halfWidth: collider.halfWidth,
+      halfDepth: collider.halfDepth,
+    };
+  });
 }
 
 // Welcome zone — anchored to the welcome station so the floating-head bubble
